@@ -1,0 +1,845 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="version" content="VI.0" />
+    <link rel="icon" href="data:," />
+    <title>MF · Mesoforte · VI.0</title>
+    <style>
+      :root {
+        --mint: #9fe8c8;
+        --copper: #e0a878;
+        --ink: #0a120e;
+        --glass: rgba(16, 28, 22, 0.55);
+        --glass-edge: rgba(159, 232, 200, 0.28);
+        --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+        --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0; height: 100%; overflow: hidden;
+        background:
+          radial-gradient(120% 90% at 50% 0%, #12241b 0%, #0a120e 55%, #060a08 100%);
+        color: var(--mint);
+        font-family: var(--sans);
+        touch-action: none;
+        -webkit-user-select: none; user-select: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button { font-family: inherit; cursor: pointer; }
+
+      /* ---------- playfield: two stacked layer canvases + touch rings ---------- */
+      #stage { position: fixed; inset: 0; }
+      #stage canvas {
+        position: absolute; inset: 0; width: 100%; height: 100%;
+        display: block; pointer-events: none;
+        transition: opacity 0.45s ease;
+      }
+      #wigCanvas  { z-index: 1; }
+      #mfCanvas   { z-index: 2; }
+      #touchCanvas{ z-index: 5; transition: none; }
+      #stage canvas.front { opacity: 1; }
+      #stage canvas.back  { opacity: 0.30; }
+
+      #pauseVeil {
+        position: absolute; inset: 0; z-index: 4;
+        display: none; align-items: center; justify-content: center;
+        background: rgba(6, 10, 8, 0.35);
+        backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);
+      }
+      #pauseVeil.on { display: flex; }
+      #pauseVeil span {
+        width: 96px; height: 96px; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        background: var(--glass); border: 1px solid var(--glass-edge);
+        backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+        color: var(--mint); font-size: 30px; letter-spacing: 2px;
+        box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+      }
+
+      /* ---------- glass ---------- */
+      .glass {
+        background: var(--glass);
+        border: 1px solid var(--glass-edge);
+        backdrop-filter: blur(14px) saturate(1.2);
+        -webkit-backdrop-filter: blur(14px) saturate(1.2);
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255,255,255,0.06);
+      }
+
+      /* ---------- HUD ---------- */
+      #hud {
+        position: fixed; z-index: 10;
+        top: calc(env(safe-area-inset-top, 0px) + 12px);
+        left: 12px; right: 12px;
+        display: flex; justify-content: space-between; align-items: flex-start;
+        gap: 8px; pointer-events: none;
+      }
+      .pill {
+        border-radius: 999px; padding: 8px 16px;
+        display: flex; align-items: center; gap: 9px;
+        min-height: 44px; white-space: nowrap;
+      }
+      #recDot {
+        width: 11px; height: 11px; border-radius: 50%;
+        background: rgba(159,232,200,0.25); flex: none;
+        transition: background 0.2s;
+      }
+      body.recording #recDot {
+        background: #ff4b3e;
+        box-shadow: 0 0 10px rgba(255, 75, 62, 0.9);
+        animation: pulse 1.1s ease-in-out infinite;
+      }
+      @keyframes pulse { 50% { opacity: 0.35; } }
+      #recTime { font-variant-numeric: tabular-nums; font-size: 15px; letter-spacing: 0.04em; }
+      #hudCenter { font-family: var(--serif); font-style: italic; padding: 6px 20px; }
+      #nextDyn { font-size: 19px; color: var(--copper); }
+      #hudCenter .arrow { font-style: normal; font-size: 15px; opacity: 0.65; }
+      #curDyn { font-size: 30px; line-height: 1; color: var(--mint); }
+      #scorePill .star { color: var(--copper); font-size: 16px; }
+      #scoreVal { font-size: 17px; font-variant-numeric: tabular-nums; }
+
+      #frontTag {
+        position: fixed; z-index: 10;
+        top: calc(env(safe-area-inset-top, 0px) + 66px);
+        left: 50%; transform: translateX(-50%);
+        border-radius: 999px; padding: 4px 13px;
+        font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase;
+        color: rgba(224, 200, 170, 0.9); pointer-events: none;
+      }
+      #frontTag b { color: var(--copper); font-weight: 600; }
+      #frontTag .ver { color: var(--mint); font-weight: 700; letter-spacing: 0.18em; }
+
+      /* ---------- version VI.0 — everywhere ---------- */
+      .ver {
+        font-family: var(--serif); font-style: italic; font-weight: 700;
+        color: var(--copper); letter-spacing: 0.06em; white-space: nowrap;
+      }
+      #hud .ver { font-size: 15px; }
+      #hud .ver-sep { width: 1px; height: 18px; background: rgba(159,232,200,0.28); flex: none; }
+      #hudCenter .ver { font-size: 17px; padding-right: 2px; border-right: 1px solid rgba(224,168,120,0.35); }
+      #scorePill .ver { font-size: 13px; opacity: 0.95; }
+      #tiltRow .ver { font-size: 14px; padding-left: 2px; }
+      #ladder::after {
+        content: "VI.0"; display: block; text-align: center;
+        font-family: var(--serif); font-style: italic; font-weight: 700;
+        font-size: 11px; letter-spacing: 0.08em; color: var(--copper);
+        padding: 2px 0 4px; order: 99;
+      }
+      #versionWatermark {
+        position: fixed; z-index: 0; left: 50%; top: 46%;
+        transform: translate(-50%, -50%);
+        font-family: var(--serif); font-style: italic; font-weight: 700;
+        font-size: min(28vw, 220px); line-height: 1; letter-spacing: -0.02em;
+        color: rgba(159,232,200,0.045); pointer-events: none; white-space: nowrap;
+      }
+      #verFoot {
+        position: fixed; z-index: 10;
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 18px);
+        left: 50%; transform: translateX(-50%);
+        border-radius: 999px; padding: 7px 16px;
+        font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+        color: rgba(224,200,170,0.92); pointer-events: none; white-space: nowrap;
+      }
+      #verFoot b { color: var(--copper); font-family: var(--serif); font-style: italic; font-size: 14px; letter-spacing: 0.04em; text-transform: none; }
+      #pauseVeil { flex-direction: column; gap: 14px; }
+      #pauseVeil .veil-ver {
+        font-family: var(--serif); font-style: italic; font-weight: 700;
+        font-size: 18px; letter-spacing: 0.12em; color: var(--copper);
+      }
+
+      /* ---------- dynamics ladder ---------- */
+      #ladder {
+        position: fixed; z-index: 10;
+        left: 12px; top: 50%; transform: translateY(-50%);
+        display: flex; flex-direction: column-reverse; gap: 6px;
+        border-radius: 20px; padding: 8px 7px;
+      }
+      #ladder button {
+        width: 52px; min-height: 38px; border-radius: 12px;
+        border: 1px solid transparent; background: transparent;
+        color: rgba(159, 232, 200, 0.55);
+        font-family: var(--serif); font-style: italic; font-size: 17px;
+        transition: all 0.18s ease;
+      }
+      #ladder button.tgt { border-color: var(--copper); color: var(--copper); box-shadow: 0 0 0 1px rgba(224,168,120,0.35), 0 0 14px rgba(224,168,120,0.18); }
+      #ladder button.cur { background: rgba(159, 232, 200, 0.20); color: #eafff5; box-shadow: inset 0 0 0 1px rgba(159,232,200,0.45); }
+      #ladder button.cur.tgt { background: rgba(224, 168, 120, 0.28); }
+
+      /* ---------- bottom controls ---------- */
+      #controls {
+        position: fixed; z-index: 10;
+        left: 12px; right: 12px;
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+        display: flex; justify-content: space-between; align-items: flex-end; gap: 10px;
+      }
+      #leftStack { display: flex; flex-direction: column; gap: 10px; }
+      #tiltRow {
+        border-radius: 999px; padding: 8px 16px 8px 14px;
+        display: flex; align-items: center; gap: 10px;
+      }
+      #tiltRow .glyph { color: var(--copper); font-size: 19px; line-height: 1; }
+      #dynSlider {
+        -webkit-appearance: none; appearance: none;
+        width: min(38vw, 190px); height: 36px; background: transparent; margin: 0;
+      }
+      #dynSlider::-webkit-slider-runnable-track {
+        height: 4px; border-radius: 2px;
+        background: linear-gradient(90deg, rgba(159,232,200,0.25), var(--copper));
+      }
+      #dynSlider::-webkit-slider-thumb {
+        -webkit-appearance: none; appearance: none;
+        width: 26px; height: 26px; border-radius: 50%; margin-top: -11px;
+        background: radial-gradient(circle at 35% 30%, #f4c9a0, var(--copper) 70%);
+        border: 1px solid rgba(255,255,255,0.35);
+        box-shadow: 0 2px 10px rgba(0,0,0,0.5), 0 0 12px rgba(224,168,120,0.35);
+      }
+      #dynSlider::-moz-range-track {
+        height: 4px; border-radius: 2px;
+        background: linear-gradient(90deg, rgba(159,232,200,0.25), var(--copper));
+      }
+      #dynSlider::-moz-range-thumb {
+        width: 25px; height: 25px; border-radius: 50%;
+        background: radial-gradient(circle at 35% 30%, #f4c9a0, var(--copper) 70%);
+        border: 1px solid rgba(255,255,255,0.35);
+        box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+      }
+      #btnRow { display: flex; gap: 10px; }
+      .gbtn {
+        width: 56px; height: 56px; border-radius: 50%; flex: none;
+        display: flex; align-items: center; justify-content: center;
+        color: var(--mint); font-size: 21px; line-height: 1;
+        transition: transform 0.08s ease, box-shadow 0.2s ease, color 0.2s;
+      }
+      .gbtn:active { transform: scale(0.92); }
+      #recBtn { color: rgba(255, 120, 105, 0.85); font-size: 17px; }
+      body.recording #recBtn {
+        color: #ff4b3e;
+        box-shadow: 0 0 0 1px rgba(255,75,62,0.5), 0 0 18px rgba(255,75,62,0.35), inset 0 1px 0 rgba(255,255,255,0.06);
+      }
+      #recBtn.nudge { animation: nudge 0.45s ease; }
+      @keyframes nudge {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-4px) scale(1.08); }
+        60% { transform: translateX(4px) scale(1.08); }
+      }
+      #tiltBtn.on { color: var(--copper); box-shadow: 0 0 0 1px rgba(224,168,120,0.55), 0 0 16px rgba(224,168,120,0.30); }
+
+      /* ---------- stroke pads ---------- */
+      #pads { display: flex; gap: 14px; align-items: flex-end; }
+      .pad {
+        width: 92px; height: 92px; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        color: var(--mint); font-size: 38px; line-height: 1;
+        transition: transform 0.08s ease, background 0.15s ease;
+      }
+      .pad:active, .pad.hit { transform: scale(0.93); background: rgba(159, 232, 200, 0.16); }
+      .pad small {
+        position: absolute; margin-top: 52px;
+        font-size: 10px; letter-spacing: 0.18em; color: rgba(159,232,200,0.5);
+        font-family: var(--sans);
+      }
+      .pad { position: relative; }
+
+      @media (max-width: 900px) {
+        #verFoot { display: none; }
+      }
+      @media (max-width: 640px) {
+        /* Stack: aim/cluster row above, stroke pads bottom-right — nothing clips */
+        #controls { flex-direction: column; align-items: stretch; gap: 12px; }
+        #hudCenter .ver { display: none; }
+        #scorePill .ver { display: none; }
+        #leftStack { order: 1; }
+        #pads { order: 2; align-self: flex-end; }
+        .pad { width: 84px; height: 84px; font-size: 34px; }
+        .gbtn { width: 52px; height: 52px; }
+        #dynSlider { width: min(44vw, 190px); }
+        #ladder button { width: 46px; min-height: 36px; font-size: 15px; }
+        #curDyn { font-size: 25px; }
+        #nextDyn { font-size: 16px; }
+        .pill { padding: 7px 13px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #stage canvas { transition: none; }
+        body.recording #recDot { animation: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="versionWatermark" aria-hidden="true">VI.0</div>
+
+    <!-- Playfield: Wiggles canvas + MF canvas stacked, touch-ring canvas on top -->
+    <div id="stage" aria-hidden="true">
+      <canvas id="wigCanvas" class="back"></canvas>
+      <canvas id="mfCanvas" class="front"></canvas>
+      <canvas id="touchCanvas"></canvas>
+      <div id="pauseVeil"><span>❚❚</span><span class="veil-ver">MF · VI.0</span></div>
+    </div>
+
+    <!-- HUD — VI.0 -->
+    <div id="hud">
+      <div class="pill glass"><span id="recDot"></span><span id="recTime">0:00</span><span class="ver-sep" aria-hidden="true"></span><span class="ver" aria-label="Version VI.0">VI.0</span></div>
+      <div class="pill glass" id="hudCenter">
+        <span class="ver">VI.0</span>
+        <span id="nextDyn">mf</span><span class="arrow">→</span><span id="curDyn">mf</span>
+      </div>
+      <div class="pill glass" id="scorePill"><span class="star">✦</span><span id="scoreVal">0</span><span class="ver">VI.0</span></div>
+    </div>
+    <div id="frontTag" class="glass"><span class="ver">VI.0</span> · front · <b id="frontName">MF</b></div>
+    <div id="verFoot" class="glass">MF · Mesoforte · <b>VI.0</b></div>
+
+    <!-- Dynamics ladder — VI.0 -->
+    <nav id="ladder" class="glass" aria-label="Dynamics ladder — MF VI.0"></nav>
+
+    <!-- Controls -->
+    <div id="controls">
+      <div id="leftStack">
+        <div id="tiltRow" class="glass">
+          <span class="glyph" aria-hidden="true">⌁</span>
+          <input id="dynSlider" type="range" min="0" max="5" step="0.01" value="3"
+                 aria-label="Dynamic level, pianissimo to fortissimo — MF VI.0" />
+          <span class="ver" aria-label="Version VI.0">VI.0</span>
+        </div>
+        <div id="btnRow">
+          <button id="recBtn" class="gbtn glass" aria-label="Toggle recording (R)">●</button>
+          <button id="brakeBtn" class="gbtn glass" aria-label="Brake: swap front layer (B)">◐</button>
+          <button id="pauseBtn" class="gbtn glass" aria-label="Pause or resume (P)">❚❚</button>
+          <button id="tiltBtn" class="gbtn glass" aria-label="Enable tilt control">↺</button>
+        </div>
+      </div>
+      <div id="pads">
+        <button id="padL" class="pad glass" aria-label="Left wrist stroke (A)">↙<small>LEFT</small></button>
+        <button id="padR" class="pad glass" aria-label="Right wrist stroke (L)">↘<small>RIGHT</small></button>
+      </div>
+    </div>
+
+    <script>
+      "use strict";
+      /* ================= MF · Mesoforte · VI.0 — a pianist system ================= */
+      var VERSION = "VI.0";
+      var DYNS  = ["pp", "p", "mp", "mf", "f", "ff"];
+      var GAINS = [0.05, 0.10, 0.18, 0.30, 0.50, 0.80];        // loudness per dynamic
+      var FREQS = [196.00, 220.00, 261.63, 293.66, 329.63, 392.00]; // pitch rises with dynamic
+      var PTS   = [10, 20, 30, 40, 50, 60];
+      var WIG_PTS = 40;
+      var COLS = 9, ROWS = 9;
+
+      var stage    = document.getElementById("stage");
+      var mfCv     = document.getElementById("mfCanvas");
+      var wigCv    = document.getElementById("wigCanvas");
+      var tchCv    = document.getElementById("touchCanvas");
+      var mfCtx    = mfCv.getContext("2d");
+      var wigCtx   = wigCv.getContext("2d");
+      var tchCtx   = tchCv.getContext("2d");
+      var veil     = document.getElementById("pauseVeil");
+
+      var W = 0, H = 0, TW = 40, TH = 20, OX = 0, OY = 0, DPR = 1;
+
+      var state = {
+        px: 4, py: 4,          // player tile
+        rx: 4, ry: 4,          // player render position (grid coords, lerped)
+        lastStroke: null,      // "L" | "R" | null — strokes must alternate
+        dynVal: 3,             // 0..5 continuous; index = round()
+        recording: false,
+        recElapsed: 0,         // seconds
+        score: 0,
+        front: "mf",           // "mf" | "wig"
+        paused: false,
+        tiltOn: false,
+        gameTime: 0,
+        wiggleUntil: 0,        // token wiggle animation deadline (gameTime)
+        shakeUntil: 0,
+        note: { x: 1, y: 1, dyn: 3, born: 0 },
+        floats: []             // {gx, gy, text, color, t0}
+      };
+
+      /* ---------------- audio ---------------- */
+      var AC = null;
+      function audio() {
+        if (!AC) {
+          var Ctor = window.AudioContext || window.webkitAudioContext;
+          if (!Ctor) return null;
+          AC = new Ctor();
+        }
+        if (AC.state === "suspended") AC.resume();
+        return AC;
+      }
+      function tone(freq, gain, dur, type, slideTo) {
+        var ac = audio(); if (!ac) return;
+        var t = ac.currentTime;
+        var o = ac.createOscillator(), g = ac.createGain();
+        o.type = type || "triangle";
+        o.frequency.setValueAtTime(freq, t);
+        if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(Math.max(gain, 0.0002), t + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        o.connect(g); g.connect(ac.destination);
+        o.start(t); o.stop(t + dur + 0.05);
+      }
+      function playDynamic(idx) { tone(FREQS[idx], GAINS[idx], 0.7, "triangle"); }
+      function playWiggle()     { tone(520, 0.28, 0.35, "sine", 880); }
+      function playMiss()       { tone(110, 0.07, 0.18, "sine"); }
+
+      /* ---------------- geometry ---------------- */
+      function iso(gx, gy) {
+        return { x: OX + (gx - gy) * TW / 2, y: OY + (gx + gy) * TH / 2 };
+      }
+      function resize() {
+        DPR = Math.min(window.devicePixelRatio || 1, 2);
+        W = stage.clientWidth; H = stage.clientHeight;
+        [mfCv, wigCv, tchCv].forEach(function (cv) {
+          cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+        });
+        mfCtx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        wigCtx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        tchCtx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        TW = Math.min(W * 0.96 / ((COLS + ROWS) / 2), H * 0.60 / ((COLS + ROWS) / 4));
+        TH = TW / 2;
+        OX = W / 2;
+        OY = (H - (COLS + ROWS) * TH / 2) / 2 + H * 0.02;
+      }
+      window.addEventListener("resize", resize);
+
+      function diamond(ctx, gx, gy, fill, stroke) {
+        var c = iso(gx, gy);
+        ctx.beginPath();
+        ctx.moveTo(c.x, c.y - TH / 2);
+        ctx.lineTo(c.x + TW / 2, c.y);
+        ctx.lineTo(c.x, c.y + TH / 2);
+        ctx.lineTo(c.x - TW / 2, c.y);
+        ctx.closePath();
+        if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+        if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.stroke(); }
+      }
+      function drawGrid(ctx, base) {
+        for (var y = 0; y < ROWS; y++) {
+          for (var x = 0; x < COLS; x++) {
+            var alt = (x + y) % 2 === 0;
+            diamond(ctx, x, y,
+              alt ? "rgba(159,232,200," + (base * 0.055) + ")" : "rgba(159,232,200," + (base * 0.028) + ")",
+              "rgba(159,232,200," + (base * 0.13) + ")");
+          }
+        }
+      }
+
+      /* ---------------- wiggles ribbon ---------------- */
+      var trail = []; // past head positions, grid coords
+      function wigHead() {
+        var t = state.gameTime;
+        return {
+          x: ((t * 0.85) % (COLS + 4)) - 2,
+          y: (ROWS - 1) / 2 + Math.sin(t * 0.70) * 2.1 + Math.sin(t * 0.23) * 0.8
+        };
+      }
+      function wigHeadTile() {
+        var h = wigHead();
+        var tx = Math.round(h.x), ty = Math.round(h.y);
+        if (tx < 0 || tx >= COLS || ty < 0 || ty >= ROWS) return null;
+        return { x: tx, y: ty };
+      }
+
+      /* ---------------- notes ---------------- */
+      function spawnNote() {
+        var x, y;
+        do {
+          x = Math.floor(Math.random() * COLS);
+          y = Math.floor(Math.random() * ROWS);
+        } while (x === state.px && y === state.py);
+        state.note = { x: x, y: y, dyn: Math.floor(Math.random() * 6), born: state.gameTime };
+        updateLadder(); updateCenter();
+      }
+      function addFloat(gx, gy, text, color) {
+        state.floats.push({ gx: gx, gy: gy, text: text, color: color, t0: state.gameTime });
+        if (state.floats.length > 8) state.floats.shift();
+      }
+      function recHint() {
+        addFloat(state.px, state.py - 0.6, "●", "#ff4b3e");
+        var b = document.getElementById("recBtn");
+        b.classList.remove("nudge"); void b.offsetWidth; b.classList.add("nudge");
+      }
+
+      /* ---------------- scoring ---------------- */
+      function curIdx() { return Math.max(0, Math.min(5, Math.round(state.dynVal))); }
+
+      function afterMove() {
+        var idx = curIdx();
+        // MF layer
+        if (state.front === "mf" && state.px === state.note.x && state.py === state.note.y) {
+          if (!state.recording) { recHint(); return; }
+          if (idx === state.note.dyn) {
+            state.score += PTS[idx];
+            playDynamic(idx);
+            addFloat(state.px, state.py - 0.6, "+" + PTS[idx], "#9fe8c8");
+            spawnNote();
+          } else {
+            playMiss();
+            state.shakeUntil = state.gameTime + 0.3;
+            addFloat(state.px, state.py - 0.6, DYNS[state.note.dyn] + "?", "#e0a878");
+          }
+          updateScore();
+          return;
+        }
+        // Wiggles layer
+        if (state.front === "wig") {
+          var ht = wigHeadTile();
+          if (ht && ht.x === state.px && ht.y === state.py) {
+            if (!state.recording) { recHint(); return; }
+            state.score += WIG_PTS;
+            playWiggle();
+            addFloat(state.px, state.py - 0.6, "+" + WIG_PTS, "#e0a878");
+            updateScore();
+          }
+        }
+      }
+
+      /* ---------------- movement: alternate wrist strokes ---------------- */
+      function stroke(side) {
+        if (state.paused) return;
+        audio(); // unlock on gesture
+        if (side === state.lastStroke) {
+          state.wiggleUntil = state.gameTime + 0.32; // same side: wiggle only, no move
+          return;
+        }
+        state.lastStroke = side;
+        if (side === "L") state.py = (state.py + 1) % ROWS;        // ↙ down-left
+        else              state.px = (state.px + 1) % COLS;        // ↘ down-right
+        afterMove();
+      }
+
+      /* ---------------- layers / pause / record ---------------- */
+      function setFront(layer) {
+        state.front = layer;
+        mfCv.className  = layer === "mf"  ? "front" : "back";
+        wigCv.className = layer === "wig" ? "front" : "back";
+        document.getElementById("frontName").textContent = layer === "mf" ? "MF" : "Wiggles";
+      }
+      function brake() { setFront(state.front === "mf" ? "wig" : "mf"); }
+      function togglePause() {
+        state.paused = !state.paused;
+        veil.classList.toggle("on", state.paused);
+        if (!state.paused) brake(); // resuming also switches the layer
+      }
+      function toggleRecord() {
+        state.recording = !state.recording;
+        document.body.classList.toggle("recording", state.recording);
+        audio();
+      }
+
+      /* ---------------- HUD / ladder ---------------- */
+      var ladderEl = document.getElementById("ladder");
+      var ladderBtns = [];
+      DYNS.forEach(function (d, i) {
+        var b = document.createElement("button");
+        b.textContent = d;
+        b.setAttribute("aria-label", "Set dynamic " + d);
+        b.addEventListener("click", function () {
+          state.dynVal = i;
+          state.tiltOn = false;
+          document.getElementById("tiltBtn").classList.remove("on");
+          document.getElementById("dynSlider").value = i;
+          updateLadder(); updateCenter();
+          b.blur();
+        });
+        ladderEl.appendChild(b);
+        ladderBtns.push(b);
+      });
+      function updateLadder() {
+        var idx = curIdx();
+        ladderBtns.forEach(function (b, i) {
+          b.classList.toggle("cur", i === idx);
+          b.classList.toggle("tgt", i === state.note.dyn);
+        });
+      }
+      function updateCenter() {
+        document.getElementById("nextDyn").textContent = DYNS[state.note.dyn];
+        document.getElementById("curDyn").textContent = DYNS[curIdx()];
+      }
+      function updateScore() {
+        document.getElementById("scoreVal").textContent = state.score;
+      }
+      function fmtTime(s) {
+        var m = Math.floor(s / 60), ss = Math.floor(s % 60);
+        return m + ":" + (ss < 10 ? "0" : "") + ss;
+      }
+
+      /* ---------------- drawing: MF layer ---------------- */
+      function drawMF(ctx) {
+        ctx.clearRect(0, 0, W, H);
+        drawGrid(ctx, 1);
+
+        // note
+        var n = state.note;
+        var age = state.gameTime - n.born;
+        var pulse = 1 + Math.sin(state.gameTime * 3.2) * 0.06;
+        var spawnScale = Math.min(1, age / 0.35);
+        diamond(ctx, n.x, n.y, "rgba(224,168,120,0.16)", "rgba(224,168,120,0.55)");
+        var nc = iso(n.x, n.y);
+        ctx.save();
+        ctx.translate(nc.x, nc.y - TH * 0.55);
+        ctx.scale(pulse * spawnScale, pulse * spawnScale);
+        ctx.beginPath();
+        ctx.arc(0, 0, TW * 0.30, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(20,14,8,0.72)";
+        ctx.fill();
+        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = "#e0a878";
+        ctx.shadowColor = "rgba(224,168,120,0.8)";
+        ctx.shadowBlur = 14;
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = "#f0c9a2";
+        ctx.font = "italic 700 " + Math.round(TW * 0.34) + "px Georgia, 'Times New Roman', serif";
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(DYNS[n.dyn], 0, 1);
+        ctx.restore();
+
+        // player token (shows current dynamic)
+        var wig = 0;
+        if (state.gameTime < state.wiggleUntil) {
+          var k = (state.wiggleUntil - state.gameTime) / 0.32;
+          wig = Math.sin(state.gameTime * 55) * 6 * k;
+        }
+        if (state.gameTime < state.shakeUntil) {
+          var k2 = (state.shakeUntil - state.gameTime) / 0.3;
+          wig += Math.sin(state.gameTime * 70) * 3.5 * k2;
+        }
+        var pc = iso(state.rx, state.ry);
+        ctx.save();
+        ctx.translate(pc.x + wig, pc.y - TH * 0.55);
+        // soft shadow on tile
+        ctx.beginPath();
+        ctx.ellipse(-wig, TH * 0.55, TW * 0.26, TH * 0.26, 0, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(0,0,0,0.35)";
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(0, 0, TW * 0.34, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(14,26,20,0.66)";
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#9fe8c8";
+        ctx.shadowColor = "rgba(159,232,200,0.85)";
+        ctx.shadowBlur = 16;
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = "#eafff5";
+        ctx.font = "italic 700 " + Math.round(TW * 0.38) + "px Georgia, 'Times New Roman', serif";
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(DYNS[curIdx()], 0, 1);
+        ctx.restore();
+
+        drawFloats(ctx);
+      }
+
+      function drawFloats(ctx) {
+        ctx.save();
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        for (var i = state.floats.length - 1; i >= 0; i--) {
+          var f = state.floats[i];
+          var age = state.gameTime - f.t0;
+          if (age > 1.1) { state.floats.splice(i, 1); continue; }
+          var p = iso(f.gx, f.gy);
+          ctx.globalAlpha = 1 - age / 1.1;
+          ctx.fillStyle = f.color;
+          ctx.font = "italic 700 " + Math.round(TW * 0.36) + "px Georgia, 'Times New Roman', serif";
+          ctx.fillText(f.text, p.x, p.y - age * 34);
+        }
+        ctx.restore();
+      }
+
+      /* ---------------- drawing: Wiggles layer ---------------- */
+      function drawWig(ctx) {
+        ctx.clearRect(0, 0, W, H);
+        drawGrid(ctx, 0.55);
+
+        var ht = wigHeadTile();
+        if (ht) diamond(ctx, ht.x, ht.y, "rgba(224,168,120,0.13)", "rgba(224,168,120,0.4)");
+
+        if (trail.length > 1) {
+          ctx.save();
+          ctx.lineCap = "round"; ctx.lineJoin = "round";
+          for (var pass = 0; pass < 2; pass++) {
+            for (var i = 1; i < trail.length; i++) {
+              var f = i / trail.length;
+              var a = iso(trail[i - 1].x, trail[i - 1].y);
+              var b = iso(trail[i].x, trail[i].y);
+              if (Math.abs(b.x - a.x) > TW * 2.5) continue; // wrap jump
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y - TH * 0.4);
+              ctx.lineTo(b.x, b.y - TH * 0.4);
+              ctx.strokeStyle = "rgba(224,168,120," + (f * (pass ? 0.85 : 0.30)) + ")";
+              ctx.lineWidth = (pass ? 2.5 : 8) * f + 0.5;
+              if (pass) { ctx.shadowColor = "rgba(224,168,120,0.9)"; ctx.shadowBlur = 12; }
+              ctx.stroke();
+            }
+          }
+          ctx.restore();
+        }
+
+        // head
+        var h = wigHead();
+        if (h.x >= -0.5 && h.x <= COLS - 0.5 && h.y >= -0.5 && h.y <= ROWS - 0.5) {
+          var hp = iso(h.x, h.y);
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(hp.x, hp.y - TH * 0.4, TW * 0.13 + Math.sin(state.gameTime * 5) * 1.5, 0, Math.PI * 2);
+          ctx.fillStyle = "#ffd9ae";
+          ctx.shadowColor = "rgba(224,168,120,1)";
+          ctx.shadowBlur = 22;
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      /* ---------------- touch rings (multi-touch, up to 5) ---------------- */
+      var touches = new Map();
+      function stagePos(e) {
+        var r = stage.getBoundingClientRect();
+        return { x: e.clientX - r.left, y: e.clientY - r.top };
+      }
+      stage.addEventListener("pointerdown", function (e) {
+        if (touches.size < 5) touches.set(e.pointerId, stagePos(e));
+      });
+      stage.addEventListener("pointermove", function (e) {
+        if (touches.has(e.pointerId)) touches.set(e.pointerId, stagePos(e));
+      });
+      function endTouch(e) { touches.delete(e.pointerId); }
+      stage.addEventListener("pointerup", endTouch);
+      stage.addEventListener("pointercancel", endTouch);
+      stage.addEventListener("pointerleave", endTouch);
+
+      function drawTouches() {
+        tchCtx.clearRect(0, 0, W, H);
+        touches.forEach(function (p) {
+          tchCtx.save();
+          tchCtx.beginPath();
+          tchCtx.arc(p.x, p.y, 26, 0, Math.PI * 2);
+          tchCtx.strokeStyle = "rgba(224,168,120,0.9)";
+          tchCtx.lineWidth = 2;
+          tchCtx.shadowColor = "rgba(224,168,120,0.8)";
+          tchCtx.shadowBlur = 10;
+          tchCtx.stroke();
+          tchCtx.beginPath();
+          tchCtx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+          tchCtx.fillStyle = "rgba(224,168,120,0.9)";
+          tchCtx.fill();
+          tchCtx.restore();
+        });
+      }
+
+      /* ---------------- main loop ---------------- */
+      var lastTs = 0;
+      function loop(ts) {
+        requestAnimationFrame(loop);
+        var dt = Math.min(0.05, lastTs ? (ts - lastTs) / 1000 : 0.016);
+        lastTs = ts;
+        if (!state.paused) {
+          state.gameTime += dt;
+          if (state.recording) {
+            state.recording && (state.recElapsed += dt);
+            document.getElementById("recTime").textContent = fmtTime(state.recElapsed);
+          }
+          // ribbon trail
+          trail.push(wigHead());
+          if (trail.length > 110) trail.shift();
+          // player render position eases toward the tile (snap across wraps)
+          var dx = state.px - state.rx, dy = state.py - state.ry;
+          if (Math.abs(dx) > COLS / 2 || Math.abs(dy) > ROWS / 2) { state.rx = state.px; state.ry = state.py; }
+          else {
+            var k = Math.min(1, dt * 14);
+            state.rx += dx * k; state.ry += dy * k;
+          }
+        }
+        drawWig(wigCtx);
+        drawMF(mfCtx);
+        drawTouches();
+      }
+
+      /* ---------------- controls ---------------- */
+      function bindHold(id, fn) {
+        var el = document.getElementById(id);
+        el.addEventListener("pointerdown", function (e) { e.preventDefault(); fn(); el.classList.add("hit"); });
+        ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) {
+          el.addEventListener(ev, function () { el.classList.remove("hit"); });
+        });
+        el.addEventListener("click", function () { el.blur(); });
+      }
+      bindHold("padL", function () { stroke("L"); });
+      bindHold("padR", function () { stroke("R"); });
+
+      document.getElementById("recBtn").addEventListener("click", function () { toggleRecord(); this.blur(); });
+      document.getElementById("brakeBtn").addEventListener("click", function () { brake(); this.blur(); });
+      document.getElementById("pauseBtn").addEventListener("click", function () { togglePause(); this.blur(); });
+
+      var slider = document.getElementById("dynSlider");
+      slider.addEventListener("input", function () {
+        state.dynVal = parseFloat(slider.value);
+        if (state.tiltOn) {
+          state.tiltOn = false;
+          document.getElementById("tiltBtn").classList.remove("on");
+        }
+        updateLadder(); updateCenter();
+      });
+
+      /* tilt: deviceorientation drives the same value, inverted — tilt left = quieter */
+      var tiltListening = false;
+      function onOrient(e) {
+        if (!state.tiltOn || e.gamma === null || e.gamma === undefined) return;
+        var g = Math.max(-45, Math.min(45, e.gamma));
+        state.dynVal = (g + 45) / 90 * 5;   // gamma -45 (left) → pp … +45 (right) → ff
+        slider.value = state.dynVal;
+        updateLadder(); updateCenter();
+      }
+      function enableTilt() {
+        state.tiltOn = true;
+        document.getElementById("tiltBtn").classList.add("on");
+        if (!tiltListening) {
+          window.addEventListener("deviceorientation", onOrient);
+          tiltListening = true;
+        }
+      }
+      document.getElementById("tiltBtn").addEventListener("click", function () {
+        var btn = this;
+        if (state.tiltOn) {
+          state.tiltOn = false;
+          btn.classList.remove("on");
+          btn.blur();
+          return;
+        }
+        if (typeof DeviceOrientationEvent !== "undefined" &&
+            typeof DeviceOrientationEvent.requestPermission === "function") {
+          DeviceOrientationEvent.requestPermission().then(function (res) {
+            if (res === "granted") enableTilt();
+          }).catch(function () { /* permission denied: slider remains the fallback */ });
+        } else {
+          enableTilt();
+        }
+        btn.blur();
+      });
+
+      /* ---------------- keyboard ---------------- */
+      window.addEventListener("keydown", function (e) {
+        var k = e.key;
+        if (k === "a" || k === "A" || k === "ArrowLeft")  { e.preventDefault(); stroke("L"); }
+        else if (k === "l" || k === "L" || k === "ArrowRight") { e.preventDefault(); stroke("R"); }
+        else if (k === "ArrowUp")   { e.preventDefault(); nudgeDyn(1); }
+        else if (k === "ArrowDown") { e.preventDefault(); nudgeDyn(-1); }
+        else if (k === "b" || k === "B" || k === " ") { e.preventDefault(); if (!e.repeat) brake(); }
+        else if (k === "p" || k === "P") { if (!e.repeat) togglePause(); }
+        else if (k === "r" || k === "R") { if (!e.repeat) toggleRecord(); }
+      });
+      function nudgeDyn(d) {
+        state.dynVal = Math.max(0, Math.min(5, Math.round(state.dynVal) + d));
+        slider.value = state.dynVal;
+        updateLadder(); updateCenter();
+      }
+
+      /* ---------------- go ---------------- */
+      resize();
+      spawnNote();
+      updateLadder(); updateCenter(); updateScore();
+      requestAnimationFrame(loop);
+    </script>
+  </body>
+</html>

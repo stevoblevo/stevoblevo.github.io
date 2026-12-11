@@ -1,0 +1,948 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Rain Fun — Дождь · Радость</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
+      * { box-sizing: border-box; }
+      :root{
+        --ink:#eaf4ef;
+        --ink-dim:rgba(234,244,239,.72);
+        --ink-faint:rgba(234,244,239,.48);
+        --glass:rgba(13,22,24,.42);
+        --glass-strong:rgba(10,18,20,.62);
+        --glass-line:rgba(190,240,220,.16);
+        --mint:#8fe6c6;
+        --mint-deep:#3ec79b;
+        --copper:#e0a05f;
+        --lapis:#6ea8d8;
+        --red:#e4573d;
+        --bg:#0a1114;
+        --panel-shadow:0 24px 60px rgba(0,0,0,.45);
+        --radius-lg:22px;
+        --radius-md:14px;
+      }
+      @media (prefers-color-scheme: light){
+        :root{
+          --ink:#12241e;
+          --ink-dim:rgba(18,36,30,.74);
+          --ink-faint:rgba(18,36,30,.5);
+          --glass:rgba(240,248,244,.55);
+          --glass-strong:rgba(238,246,242,.78);
+          --glass-line:rgba(20,60,45,.16);
+          --bg:#cfded6;
+          --panel-shadow:0 24px 60px rgba(30,60,48,.22);
+        }
+      }
+      html{ scroll-behavior:smooth; }
+      body{
+        margin:0;
+        font-family:"Manrope", system-ui, sans-serif;
+        background:var(--bg);
+        color:var(--ink);
+        overflow-x:hidden;
+        -webkit-font-smoothing:antialiased;
+      }
+      /* ---------- scene ---------- */
+      #scene{ position:fixed; inset:0; width:100%; height:100%; z-index:0; display:block; }
+      .sky{
+        position:fixed; inset:0; z-index:0; pointer-events:none;
+        background:
+          radial-gradient(120% 60% at 78% -10%, rgba(224,160,95,.20), transparent 55%),
+          radial-gradient(90% 55% at 12% 0%, rgba(110,168,216,.16), transparent 60%),
+          linear-gradient(180deg, rgba(6,12,14,.25) 0%, transparent 34%, transparent 62%, rgba(4,10,12,.5) 100%);
+      }
+      @media (prefers-color-scheme: light){
+        .sky{ background:
+          radial-gradient(120% 60% at 78% -10%, rgba(224,160,95,.28), transparent 55%),
+          radial-gradient(90% 55% at 12% 0%, rgba(110,168,216,.22), transparent 60%),
+          linear-gradient(180deg, rgba(255,255,255,.18) 0%, transparent 34%, transparent 62%, rgba(70,110,95,.25) 100%);
+        }
+      }
+      .riverband{
+        position:fixed; left:0; right:0; bottom:0; height:19vh; z-index:0; pointer-events:none;
+        background:linear-gradient(180deg, transparent, rgba(62,199,155,.10) 30%, rgba(10,30,34,.35));
+        border-top:1px solid rgba(160,230,205,.10);
+      }
+      @media (prefers-color-scheme: light){
+        .riverband{ background:linear-gradient(180deg, transparent, rgba(62,160,130,.12) 30%, rgba(90,140,120,.22)); }
+      }
+      #flash{ position:fixed; inset:0; background:#eaf6ff; opacity:0; z-index:3; pointer-events:none; }
+      #tint{ position:fixed; inset:0; z-index:2; pointer-events:none; opacity:0; transition:opacity .6s ease;
+        background:radial-gradient(120% 90% at 50% 40%, rgba(224,160,95,.10), rgba(160,80,30,.28)); mix-blend-mode:soft-light; }
+      body.goggles #tint{ opacity:1; }
+      body.redrain .sky{ filter:hue-rotate(-18deg) saturate(1.15); }
+
+      /* ---------- layout ---------- */
+      .wrap{ position:relative; z-index:4; max-width:1060px; margin:0 auto; padding:0 20px 140px; }
+      header.top{
+        display:flex; align-items:center; justify-content:space-between; gap:12px;
+        padding:18px 2px 0;
+      }
+      .brand{
+        display:inline-flex; align-items:center; gap:10px; white-space:nowrap;
+        padding:9px 16px 9px 12px; border-radius:999px;
+        background:var(--glass); border:1px solid var(--glass-line);
+        backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+        font-weight:800; letter-spacing:.02em; font-size:15px;
+      }
+      .brand .drop{ width:11px; height:15px; border-radius:60% 60% 65% 65%/50% 50% 80% 80%;
+        background:linear-gradient(160deg, var(--mint), var(--lapis)); transform:rotate(8deg);
+        box-shadow:0 0 14px rgba(143,230,198,.65); flex:none; }
+      .brand .ver{ font-weight:600; color:var(--ink-faint); font-size:12.5px; letter-spacing:.06em; }
+      .langswitch{ display:inline-flex; padding:4px; gap:4px; border-radius:999px;
+        background:var(--glass); border:1px solid var(--glass-line);
+        backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+      .langswitch button{
+        border:0; background:transparent; color:var(--ink-dim); cursor:pointer;
+        font:inherit; font-weight:800; font-size:14px; padding:8px 18px; border-radius:999px; min-width:64px;
+      }
+      .langswitch button[aria-pressed="true"]{ background:var(--mint); color:#0b2018; }
+
+      .hero{ padding:9vh 0 4vh; max-width:720px; }
+      .hero h1{
+        font-family:"Cormorant", serif; font-weight:600;
+        font-size:clamp(44px, 8.5vw, 84px); line-height:1.02; margin:0 0 18px;
+        letter-spacing:.005em;
+      }
+      .hero h1 em{ font-style:italic; color:var(--mint); }
+      .hero p.lede{ font-size:clamp(16px,2.4vw,19px); line-height:1.65; color:var(--ink-dim); margin:0 0 28px; max-width:56ch; }
+      .hero .actions{ display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+      .btn{
+        display:inline-flex; align-items:center; gap:10px; cursor:pointer;
+        font:inherit; font-weight:700; font-size:15px; color:var(--ink);
+        background:var(--glass); border:1px solid var(--glass-line); border-radius:999px;
+        padding:12px 22px; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+        transition:transform .15s ease, background .2s ease, border-color .2s ease;
+      }
+      .btn:hover{ transform:translateY(-1px); border-color:rgba(143,230,198,.45); }
+      .btn.primary{ background:var(--mint); color:#0b2018; border-color:transparent; }
+      .btn.primary:hover{ background:#a5eecf; }
+      .btn .glyph{ font-size:17px; line-height:1; }
+      .btn[aria-pressed="true"]{ background:var(--copper); color:#241203; border-color:transparent; }
+      .hintline{ font-size:13.5px; color:var(--ink-faint); margin-top:16px; }
+
+      /* ---------- glass panels ---------- */
+      .grid{ display:grid; grid-template-columns:1fr; gap:18px; margin-top:26px; }
+      @media (min-width:860px){ .grid{ grid-template-columns:1.05fr .95fr; } }
+      .panel{
+        background:var(--glass); border:1px solid var(--glass-line); border-radius:var(--radius-lg);
+        backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+        box-shadow:var(--panel-shadow); padding:24px 24px 20px;
+      }
+      .panel h2{
+        font-family:"Cormorant", serif; font-weight:600; font-size:30px; margin:0 0 6px; line-height:1.1;
+      }
+      .panel .sub{ color:var(--ink-dim); font-size:14.5px; line-height:1.6; margin:0 0 16px; }
+      .news{ list-style:none; margin:0; padding:0; display:grid; gap:4px; }
+      .news li{ display:flex; gap:12px; padding:11px 10px; border-radius:var(--radius-md); align-items:flex-start; }
+      .news li:nth-child(odd){ background:rgba(143,230,198,.06); }
+      @media (prefers-color-scheme: light){ .news li:nth-child(odd){ background:rgba(20,90,64,.06); } }
+      .news .n-ico{ flex:none; width:30px; height:30px; border-radius:9px; display:grid; place-items:center;
+        background:rgba(143,230,198,.14); color:var(--mint); font-size:15px; margin-top:1px; }
+      .news b{ display:block; font-size:15px; font-weight:700; }
+      .news span{ display:block; font-size:13.5px; color:var(--ink-dim); line-height:1.5; margin-top:2px; }
+
+      /* PEG puzzle */
+      .peg-dots{ display:flex; gap:9px; margin:14px 0 6px; }
+      .peg-dots i{ width:20px; height:26px; border-radius:60% 60% 65% 65%/50% 50% 80% 80%;
+        border:1.5px solid rgba(143,230,198,.5); display:block; transition:all .35s ease; }
+      .peg-dots i.on{ background:linear-gradient(160deg, var(--mint), var(--lapis)); border-color:transparent;
+        box-shadow:0 0 16px rgba(143,230,198,.8); }
+      .peg-status{ font-size:14px; color:var(--ink-dim); min-height:22px; }
+      .peg-status b{ color:var(--mint); }
+
+      /* game */
+      #gamePanel{ display:none; margin-top:18px; }
+      #gamePanel.open{ display:block; }
+      .gameframe{ position:relative; border-radius:var(--radius-lg); overflow:hidden;
+        border:1px solid var(--glass-line); background:#0a1418; box-shadow:var(--panel-shadow); }
+      #game{ display:block; width:100%; height:auto; aspect-ratio:2/1; touch-action:none; }
+      .gamehud{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-top:14px; }
+      .gamehud .score{ font-weight:800; font-size:15px; }
+      .gamehud .score span{ color:var(--mint); }
+      .touchpad{ display:none; gap:10px; margin-top:12px; }
+      @media (pointer:coarse){ .touchpad{ display:flex; } }
+      .touchpad button{ flex:1; font-size:20px; padding:12px 0; }
+      .keys-hint{ font-size:13px; color:var(--ink-faint); margin-top:10px; }
+
+      /* ---------- dock ---------- */
+      .dock{
+        position:fixed; left:50%; transform:translateX(-50%); bottom:calc(14px + env(safe-area-inset-bottom));
+        z-index:6; width:min(1060px, calc(100% - 24px));
+        display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; justify-content:space-between;
+        background:var(--glass-strong); border:1px solid var(--glass-line); border-radius:20px;
+        backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+        box-shadow:var(--panel-shadow); padding:12px 18px;
+      }
+      .dock .ctl{ display:flex; align-items:center; gap:10px; min-width:0; }
+      .dock label{ font-size:12.5px; font-weight:700; letter-spacing:.05em; color:var(--ink-dim); white-space:nowrap; }
+      .dock input[type="range"]{ width:110px; accent-color:var(--mint-deep); min-height:2.75rem; }
+      .dock .iconbtn{
+        width:46px; height:46px; min-height:46px; border-radius:13px; display:grid; place-items:center;
+        background:rgba(143,230,198,.08); border:1px solid var(--glass-line); color:var(--ink);
+        font-size:19px; cursor:pointer; flex:none;
+      }
+      .dock .iconbtn[aria-pressed="true"]{ background:var(--mint); color:#0b2018; border-color:transparent; }
+      .dock .iconbtn.copper[aria-pressed="true"]{ background:var(--copper); color:#241203; }
+      .dock .iconbtn.red[aria-pressed="true"]{ background:var(--red); color:#fff; }
+      footer.foot{ margin-top:44px; text-align:center; color:var(--ink-faint); font-size:13px; letter-spacing:.04em; }
+      @media (prefers-color-scheme: light){
+        .hero h1 em{ color:#159a6e; }
+        .peg-status b{ color:#0f7a55; }
+      }
+      @media (max-width:640px){
+        .dock{ justify-content:center; }
+        .dock input[type="range"]{ width:88px; }
+        .hero{ padding-top:6vh; }
+        .brand{ font-size:13.5px; padding:8px 13px 8px 10px; gap:7px; }
+        .brand .ver{ font-size:11px; }
+        .langswitch button{ min-width:54px; padding:8px 13px; }
+      }
+      @media (prefers-reduced-motion: reduce){
+        html{ scroll-behavior:auto; }
+        .btn{ transition:none; }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="sky" aria-hidden="true"></div>
+    <div class="riverband" aria-hidden="true"></div>
+    <div id="tint" aria-hidden="true"></div>
+    <div id="flash" aria-hidden="true"></div>
+
+    <div class="wrap">
+      <header class="top">
+        <div class="brand"><span class="drop" aria-hidden="true"></span> Rain Fun <span class="ver">v 1.0000000</span></div>
+        <div class="langswitch" role="group" aria-label="Language / Язык / Језик">
+          <button id="langRu" type="button" aria-pressed="true">РУ</button>
+          <button id="langSr" type="button" aria-pressed="false">SR</button>
+        </div>
+      </header>
+
+      <section class="hero">
+        <h1 id="tTitle">Тёплый дождь <em>над рекой</em></h1>
+        <p class="lede" id="tLede">Обсидиановое стекло, тёплая река и хорошие новости — всё под одним дождём. Коснись стекла: капли отзовутся кругами на воде.</p>
+        <div class="actions">
+          <button class="btn primary" id="listenBtn" type="button"><span class="glyph" aria-hidden="true">▶</span> <span id="tListen">Слушать по-русски</span></button>
+          <button class="btn" id="thunderBtn" type="button"><span class="glyph" aria-hidden="true">⚡</span> <span id="tThunder">Гроза</span></button>
+        </div>
+        <p class="hintline" id="tHint">Голос звучит на выбранном языке — русским или сербским голосом твоего устройства.</p>
+      </section>
+
+      <div class="grid">
+        <section class="panel" aria-labelledby="newsH">
+          <h2 id="newsH">Хорошие новости</h2>
+          <p class="sub" id="tNewsSub">Что успело вырасти, пока шёл дождь.</p>
+          <ul class="news">
+            <li>
+              <span class="n-ico" aria-hidden="true">♪</span>
+              <div><b id="n1t">MF Мезофорте · VII.0</b><span id="n1d">Вышла и звучит: каждая динамика — от pp до ff — получила свой собственный голос.</span></div>
+            </li>
+            <li>
+              <span class="n-ico" aria-hidden="true">А</span>
+              <div><b id="n2t">Русское издание Мезофорте</b><span id="n2d">Полностью на русском, английские подписи — маленькими, вся механика VII.0 на месте.</span></div>
+            </li>
+            <li>
+              <span class="n-ico" aria-hidden="true">🦊</span>
+              <div><b id="n3t">Лисица в Livloch</b><span id="n3d">Пушистая хранительница уже живёт в игре: разблокировка, переключатель в настройках и запись в журнале изменений.</span></div>
+            </li>
+            <li>
+              <span class="n-ico" aria-hidden="true">✦</span>
+              <div><b id="n4t">Rain Fun · 1.0000000</b><span id="n4d">Светящиеся сферы и золотые фонари теперь плывут над рекой — коснись фонаря, и он вспыхнет.</span></div>
+            </li>
+          </ul>
+        </section>
+
+        <section class="panel" aria-labelledby="pegH">
+          <h2 id="pegH">Семь светящихся капель</h2>
+          <p class="sub" id="tPegSub">В Rain Fun спрятана игра — пазл-пасхалка. Лови светящиеся капли прямо в дожде, и она откроется.</p>
+          <div class="peg-dots" id="pegDots" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <p class="peg-status" id="pegStatus">Поймано: <b>0 / 7</b></p>
+          <p class="sub" id="tPegHint" style="margin-top:10px;">Светящаяся капля появляется каждые несколько секунд и медленно плывёт вниз. Успей коснуться её, пока не растворилась.</p>
+        </section>
+      </div>
+
+      <section id="gamePanel" aria-labelledby="gameH">
+        <div class="panel" style="margin-top:18px;">
+          <h2 id="gameH">Красный дождь</h2>
+          <p class="sub" id="tGameSub">Спрятанный платформер из мира Whirly Board. Ты — Страж Потока. Собери все звёзды дождя и дойди до флага за рекой.</p>
+          <div class="gameframe">
+            <canvas id="game" width="720" height="360"></canvas>
+          </div>
+          <div class="gamehud">
+            <div class="score"><span id="tScoreLabel">Звёзды:</span> <span id="scoreVal">0 / 8</span></div>
+            <button class="btn" id="restartBtn" type="button"><span class="glyph" aria-hidden="true">↺</span> <span id="tRestart">Заново</span></button>
+          </div>
+          <div class="touchpad">
+            <button class="btn" id="padLeft" type="button" aria-label="Left">◀</button>
+            <button class="btn" id="padJump" type="button" aria-label="Jump">⤒</button>
+            <button class="btn" id="padRight" type="button" aria-label="Right">▶</button>
+          </div>
+          <p class="keys-hint" id="tKeys">Клавиши: ← → — движение, пробел или ↑ — прыжок. Не падай в реку.</p>
+        </div>
+      </section>
+
+      <footer class="foot" id="tFoot">Rain Fun · версия 1.0000000 · река · стекло · дождь</footer>
+    </div>
+
+    <!-- control dock -->
+    <div class="dock" role="group" aria-label="Rain controls">
+      <div class="ctl">
+        <label for="rainRange" id="tRainLabel">Дождь</label>
+        <input type="range" id="rainRange" min="0" max="100" value="55" />
+      </div>
+      <div class="ctl">
+        <label for="windRange" id="tWindLabel">Ветер</label>
+        <input type="range" id="windRange" min="-50" max="50" value="6" />
+      </div>
+      <div class="ctl">
+        <button class="iconbtn" id="soundBtn" type="button" aria-pressed="false" title="Sound">♪</button>
+        <button class="iconbtn red" id="redBtn" type="button" aria-pressed="false" title="Red Rain">●</button>
+        <button class="iconbtn copper" id="gogglesBtn" type="button" aria-pressed="false" title="Fright goggles">◐</button>
+      </div>
+    </div>
+
+    <script>
+    (function(){
+      "use strict";
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var lightMode = window.matchMedia("(prefers-color-scheme: light)").matches;
+
+      /* ================= i18n ================= */
+      var I18N = {
+        ru: {
+          htmlLang:"ru", listen:"Слушать по-русски", listenStop:"Стоп",
+          title:'Тёплый дождь <em>над рекой</em>',
+          lede:"Обсидиановое стекло, тёплая река и хорошие новости — всё под одним дождём. Коснись стекла: капли отзовутся кругами на воде.",
+          thunder:"Гроза",
+          hint:"Голос звучит на выбранном языке — русским или сербским голосом твоего устройства.",
+          newsH:"Хорошие новости", newsSub:"Что успело вырасти, пока шёл дождь.",
+          n1t:"MF Мезофорте · VII.0", n1d:"Вышла и звучит: каждая динамика — от pp до ff — получила свой собственный голос.",
+          n2t:"Русское издание Мезофорте", n2d:"Полностью на русском, английские подписи — маленькими, вся механика VII.0 на месте.",
+          n3t:"Лисица в Livloch", n3d:"Пушистая хранительница уже живёт в игре: разблокировка, переключатель в настройках и запись в журнале изменений.",
+          n4t:"Rain Fun · 1.0000000", n4d:"Светящиеся сферы и золотые фонари теперь плывут над рекой — коснись фонаря, и он вспыхнет.",
+          pegH:"Семь светящихся капель",
+          pegSub:"В Rain Fun спрятана игра — пазл-пасхалка. Лови светящиеся капли прямо в дожде, и она откроется.",
+          pegHint:"Светящаяся капля появляется каждые несколько секунд и медленно плывёт вниз. Успей коснуться её, пока не растворилась.",
+          pegCount:"Поймано:", pegDone:"Все семь! Игра открыта — она ждёт ниже. ↓",
+          gameH:"Красный дождь",
+          gameSub:"Спрятанный платформер из мира Whirly Board. Ты — Страж Потока. Собери все звёзды дождя и дойди до флага за рекой.",
+          scoreLabel:"Звёзды:", restart:"Заново",
+          keys:"Клавиши: ← → — движение, пробел или ↑ — прыжок. Не падай в реку.",
+          rainLabel:"Дождь", windLabel:"Ветер",
+          foot:"Rain Fun · версия 1.0000000 · река · стекло · дождь",
+          speechLang:"ru-RU",
+          speechText:"Тёплый дождь над рекой. Хорошие новости. Мезофорте, версия семь, вышла — каждая динамика звучит своим голосом. Русское издание готово. Лисица-хранительница уже в Ливлохе. А Rain Fun идёт к версии один — ноль, ноль, ноль. Мы у реки, под дождём, и всё хорошо.",
+          winMsg:"Река пройдена! ★"
+        },
+        sr: {
+          htmlLang:"sr", listen:"Слушај на српском", listenStop:"Стоп",
+          title:'Топла киша <em>над реком</em>',
+          lede:"Опседијанско стакло, топла река и добре вести — све под једном кишом. Додирни стакло: капи ће одговорити круговима на води.",
+          thunder:"Грмљавина",
+          hint:"Глас звучи на изабраном језику — руским или српским гласом твог уређаја.",
+          newsH:"Добре вести", newsSub:"Шта је стигло да порасте док је падала киша.",
+          n1t:"МФ Мезофорте · VII.0", n1d:"Изашао је и звучи: свака динамика — од pp до ff — добила је свој сопствени глас.",
+          n2t:"Руско издање Мезофортеа", n2d:"У потпуности на руском, енглеске ознаке су мале, а сва механика VII.0 је на месту.",
+          n3t:"Лисица у Ливлоху", n3d:"Пуфнаста чуварка већ живи у игри: откључавање, прекидач у подешавањима и запис у дневнику промена.",
+          n4t:"Rain Fun · 1.0000000", n4d:"Светлеће кугле и златни фењери сада плутају над реком — додирни фењер и он ће блеснути.",
+          pegH:"Седам светлећих капи",
+          pegSub:"У Rain Fun-у је скривена игра — слагалица-пасхалка. Хватај светлеће капи право у киши и она ће се отворити.",
+          pegHint:"Светлећа кап се појављује сваких неколико секунди и полако плута надоле. Додирни је пре него што се раствори.",
+          pegCount:"Ухваћено:", pegDone:"Свих седам! Игра је отворена — чека те испод. ↓",
+          gameH:"Црвена киша",
+          gameSub:"Скривени платформер из света Whirly Board-а. Ти си Чувар Тока. Сакупи све звезде кише и стигни до заставе преко реке.",
+          scoreLabel:"Звезде:", restart:"Поново",
+          keys:"Тастери: ← → — кретање, размак или ↑ — скок. Не упадај у реку.",
+          rainLabel:"Киша", windLabel:"Ветар",
+          foot:"Rain Fun · верзија 1.0000000 · река · стакло · киша",
+          speechLang:"sr-RS",
+          speechText:"Топла киша над реком. Добре вести. Мезофорте, верзија седам, је изашао — свака динамика звучи својим гласом. Руско издање је спремно. Лисица чуварка је већ у Ливлоху. А Rain Fun иде ка верзији један — нула, нула, нула. Ми смо крај реке, под кишом, и све је добро.",
+          winMsg:"Река је пређена! ★"
+        }
+      };
+      var lang = "ru";
+      function T(){ return I18N[lang]; }
+      var $ = function(id){ return document.getElementById(id); };
+
+      function applyLang(next){
+        lang = next;
+        var t = T();
+        document.documentElement.lang = t.htmlLang;
+        $("tTitle").innerHTML = t.title;
+        $("tLede").textContent = t.lede;
+        $("tListen").textContent = t.listen;
+        $("tThunder").textContent = t.thunder;
+        $("tHint").textContent = t.hint;
+        $("newsH").textContent = t.newsH;
+        $("tNewsSub").textContent = t.newsSub;
+        $("n1t").textContent = t.n1t; $("n1d").textContent = t.n1d;
+        $("n2t").textContent = t.n2t; $("n2d").textContent = t.n2d;
+        $("n3t").textContent = t.n3t; $("n3d").textContent = t.n3d;
+        $("n4t").textContent = t.n4t; $("n4d").textContent = t.n4d;
+        $("pegH").textContent = t.pegH;
+        $("tPegSub").textContent = t.pegSub;
+        $("tPegHint").textContent = t.pegHint;
+        $("gameH").textContent = t.gameH;
+        $("tGameSub").textContent = t.gameSub;
+        $("tScoreLabel").textContent = t.scoreLabel;
+        $("tRestart").textContent = t.restart;
+        $("tKeys").textContent = t.keys;
+        $("tRainLabel").textContent = t.rainLabel;
+        $("tWindLabel").textContent = t.windLabel;
+        $("tFoot").textContent = t.foot;
+        $("langRu").setAttribute("aria-pressed", lang==="ru" ? "true" : "false");
+        $("langSr").setAttribute("aria-pressed", lang==="sr" ? "true" : "false");
+        updatePegStatus();
+        stopSpeech();
+      }
+
+      /* ================= speech (device voice, chosen language) ================= */
+      var speaking = false;
+      function stopSpeech(){
+        if (window.speechSynthesis) { try{ window.speechSynthesis.cancel(); }catch(e){} }
+        speaking = false;
+        $("tListen").textContent = T().listen;
+      }
+      $("listenBtn").addEventListener("click", function(){
+        if (!window.speechSynthesis){ $("tHint").textContent = "—"; return; }
+        if (speaking){ stopSpeech(); return; }
+        var t = T();
+        var u = new SpeechSynthesisUtterance(t.speechText);
+        u.lang = t.speechLang;
+        u.rate = 0.94; u.pitch = 0.92;
+        var voices = window.speechSynthesis.getVoices() || [];
+        var prefix = t.speechLang.slice(0,2);
+        for (var i=0;i<voices.length;i++){
+          if (voices[i].lang && voices[i].lang.toLowerCase().indexOf(prefix)===0){ u.voice = voices[i]; break; }
+        }
+        u.onend = function(){ speaking=false; $("tListen").textContent = T().listen; };
+        u.onerror = u.onend;
+        speaking = true;
+        $("tListen").textContent = t.listenStop;
+        window.speechSynthesis.speak(u);
+      });
+      if (window.speechSynthesis && window.speechSynthesis.onvoiceschanged !== undefined){
+        window.speechSynthesis.onvoiceschanged = function(){};
+      }
+      $("langRu").addEventListener("click", function(){ applyLang("ru"); });
+      $("langSr").addEventListener("click", function(){ applyLang("sr"); });
+
+      /* ================= scene: rain on obsidian glass ================= */
+      var canvas = $("scene"), ctx = canvas.getContext("2d");
+      var W=0, H=0, DPR=1;
+      function resize(){
+        DPR = Math.min(window.devicePixelRatio||1, 2);
+        W = window.innerWidth; H = window.innerHeight;
+        canvas.width = W*DPR; canvas.height = H*DPR;
+        ctx.setTransform(DPR,0,0,DPR,0,0);
+      }
+      window.addEventListener("resize", resize); resize();
+
+      var intensity = 55, wind = 6, redRain = false;
+      var streaks = [], ripples = [], glassDrops = [], glowDrops = [];
+      var MAXS = reduced ? 60 : 240;
+      function newStreak(anyY){
+        return { x: Math.random()*(W+120)-60, y: anyY ? Math.random()*H : -30 - Math.random()*60,
+          len: 12 + Math.random()*22, sp: 620 + Math.random()*520 };
+      }
+      for (var i=0;i<MAXS;i++) streaks.push(newStreak(true));
+      for (var g=0; g<46; g++){
+        glassDrops.push({ x: Math.random()*W, y: Math.random()*H*0.8, r: 1 + Math.random()*2.6,
+          a: 0.10 + Math.random()*0.22, vy: Math.random()<0.12 ? 6+Math.random()*14 : 0 });
+      }
+      /* ambient glowing orbs drifting over the river */
+      var orbs = [];
+      var ORBN = reduced ? 4 : 9;
+      for (var oi=0; oi<ORBN; oi++){
+        orbs.push({ fx: Math.random(), fy: 0.14 + Math.random()*0.55, r: 9 + Math.random()*20,
+          kind: Math.random(), vx: (Math.random()-0.5)*7, ph: Math.random()*Math.PI*2 });
+      }
+      /* golden lanterns hanging above the riverbank */
+      var lanterns = [];
+      var lanFrac = [0.09, 0.29, 0.51, 0.73, 0.92];
+      for (var li=0; li<lanFrac.length; li++){
+        lanterns.push({ fx: lanFrac[li], drop: 56 + (li%3)*40, r: 16 + (li%2)*4,
+          ph: li*1.7, flare: 0, x: 0, y: 0 });
+      }
+      function addRipple(x,y,big){
+        ripples.push({ x:x, y:y, r: big?6:3, max: big?90:46, a:0.55 });
+        if (ripples.length>70) ripples.shift();
+      }
+
+      /* PEG glowing drops */
+      var pegCount = 0, pegDone = false, lastGlow = 0;
+      var pegDots = $("pegDots").children;
+      function updatePegStatus(){
+        var t = T();
+        if (pegDone){ $("pegStatus").innerHTML = t.pegDone; }
+        else { $("pegStatus").innerHTML = t.pegCount + " <b>" + pegCount + " / 7</b>"; }
+      }
+      function spawnGlow(now){
+        glowDrops.push({ x: 40 + Math.random()*(W-80), y: -30, r: 15 + Math.random()*7,
+          vy: 26 + Math.random()*20, sway: Math.random()*Math.PI*2, born: now });
+      }
+
+      canvas.style.pointerEvents = "none";
+      /* pointer on the whole page: ripples + glow catching */
+      window.addEventListener("pointerdown", function(e){
+        /* tapping a lantern makes it flare */
+        for (var fi=0; fi<lanterns.length; fi++){
+          var fl = lanterns[fi];
+          var fdx = e.clientX - fl.x, fdy = e.clientY - fl.y;
+          if (fdx*fdx + fdy*fdy < (fl.r + 30)*(fl.r + 30)){
+            fl.flare = 1;
+            addRipple(fl.x, H*0.865, false);
+          }
+        }
+        var riverTop = H*0.80;
+        addRipple(e.clientX, Math.max(e.clientY, riverTop-30) > riverTop ? e.clientY : riverTop + Math.random()*20, true);
+        addRipple(e.clientX, e.clientY, false);
+        for (var i=glowDrops.length-1;i>=0;i--){
+          var d = glowDrops[i];
+          var dx = e.clientX-d.x, dy = e.clientY-d.y;
+          if (dx*dx+dy*dy < (d.r+26)*(d.r+26)){
+            glowDrops.splice(i,1);
+            for (var s=0;s<10;s++) addRipple(d.x + (Math.random()-0.5)*30, H*0.84 + Math.random()*20, false);
+            pegCount++;
+            if (pegDots[pegCount-1]) pegDots[pegCount-1].classList.add("on");
+            if (pegCount>=7 && !pegDone){
+              pegDone = true;
+              $("gamePanel").classList.add("open");
+              startGame();
+              setTimeout(function(){ $("gamePanel").scrollIntoView({behavior: reduced?"auto":"smooth", block:"start"}); }, 350);
+            }
+            updatePegStatus();
+            break;
+          }
+        }
+      });
+
+      var last = performance.now();
+      function frame(now){
+        var dt = Math.min((now-last)/1000, 0.05); last = now;
+        ctx.clearRect(0,0,W,H);
+
+        /* glass droplets */
+        for (var gi=0; gi<glassDrops.length; gi++){
+          var gd = glassDrops[gi];
+          gd.y += gd.vy*dt; if (gd.y > H*0.85){ gd.y = -6; gd.x = Math.random()*W; }
+          ctx.beginPath();
+          ctx.arc(gd.x, gd.y, gd.r, 0, Math.PI*2);
+          ctx.fillStyle = "rgba(190,235,220," + gd.a + ")";
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(gd.x - gd.r*0.3, gd.y - gd.r*0.3, gd.r*0.38, 0, Math.PI*2);
+          ctx.fillStyle = "rgba(255,255,255," + (gd.a*0.9) + ")";
+          ctx.fill();
+        }
+
+        /* glowing orbs */
+        var orbDim = lightMode ? 0.55 : 1;
+        for (var oi2=0; oi2<orbs.length; oi2++){
+          var ob = orbs[oi2];
+          ob.fx += ob.vx*dt/Math.max(W,1);
+          if (ob.fx < -0.06) ob.fx = 1.06; if (ob.fx > 1.06) ob.fx = -0.06;
+          var ox = ob.fx*W, oy = ob.fy*H + (reduced ? 0 : Math.sin(now/1600 + ob.ph)*14);
+          var op = (0.62 + Math.sin(now/900 + ob.ph)*0.3) * orbDim;
+          var cols = ob.kind < 0.45 ? "143,230,198" : (ob.kind < 0.8 ? "255,205,120" : "140,190,235");
+          var og = ctx.createRadialGradient(ox, oy, 0, ox, oy, ob.r*3);
+          og.addColorStop(0, "rgba(" + cols + "," + (0.5*op) + ")");
+          og.addColorStop(0.4, "rgba(" + cols + "," + (0.17*op) + ")");
+          og.addColorStop(1, "rgba(" + cols + ",0)");
+          ctx.fillStyle = og;
+          ctx.beginPath(); ctx.arc(ox, oy, ob.r*3, 0, Math.PI*2); ctx.fill();
+          ctx.beginPath(); ctx.arc(ox, oy, ob.r*0.42, 0, Math.PI*2);
+          ctx.fillStyle = "rgba(" + cols + "," + (0.8*op) + ")"; ctx.fill();
+          ctx.beginPath(); ctx.arc(ox - ob.r*0.13, oy - ob.r*0.13, ob.r*0.15, 0, Math.PI*2);
+          ctx.fillStyle = "rgba(255,255,255," + (0.75*op) + ")"; ctx.fill();
+        }
+
+        /* rain streaks */
+        var target = Math.floor(MAXS * intensity/100);
+        var wdx = wind * 3.2;
+        ctx.lineWidth = 1.1; ctx.lineCap = "round";
+        for (var si=0; si<streaks.length; si++){
+          var s = streaks[si];
+          if (si >= target) continue;
+          s.y += s.sp*dt; s.x += wdx*dt*2.2;
+          if (s.y > H){ var ns = newStreak(false); s.x=ns.x; s.y=ns.y; s.len=ns.len; s.sp=ns.sp;
+            if (Math.random()<0.5) addRipple(s.x, H*0.82 + Math.random()*(H*0.16), false); }
+          if (s.x > W+70) s.x = -60; if (s.x < -70) s.x = W+60;
+          var tilt = wdx*0.012;
+          ctx.strokeStyle = redRain ? "rgba(244,120,90,0.55)" : (lightMode ? "rgba(58,110,140,0.5)" : "rgba(178,226,255,0.42)");
+          ctx.beginPath();
+          ctx.moveTo(s.x, s.y);
+          ctx.lineTo(s.x + tilt*s.len*0.4 - s.len*0.06, s.y + s.len);
+          ctx.stroke();
+        }
+
+        /* golden lanterns */
+        var lanDim = lightMode ? 0.7 : 1;
+        for (var li2=0; li2<lanterns.length; li2++){
+          var ln = lanterns[li2];
+          var sway = (reduced ? 0 : Math.sin(now/1500 + ln.ph)*6) + wind*0.18;
+          var lx = ln.fx*W + sway, ly = ln.drop + ln.r;
+          ln.x = lx; ln.y = ly;
+          if (ln.flare > 0) ln.flare = Math.max(0, ln.flare - dt*0.7);
+          var flick = Math.min(1.6, 0.86 + Math.sin(now/130 + ln.ph*3)*0.07 + Math.sin(now/47 + ln.ph)*0.05 + ln.flare) * lanDim;
+          /* halo */
+          var hg = ctx.createRadialGradient(lx, ly, 0, lx, ly, ln.r*4.4);
+          hg.addColorStop(0, "rgba(255,196,100," + (0.40*flick) + ")");
+          hg.addColorStop(0.5, "rgba(240,160,70," + (0.15*flick) + ")");
+          hg.addColorStop(1, "rgba(240,160,70,0)");
+          ctx.fillStyle = hg;
+          ctx.beginPath(); ctx.arc(lx, ly, ln.r*4.4, 0, Math.PI*2); ctx.fill();
+          /* string */
+          ctx.strokeStyle = "rgba(226,196,150,.55)"; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(ln.fx*W, -2);
+          ctx.quadraticCurveTo(ln.fx*W + sway*0.4, ln.drop*0.5, lx, ly - ln.r - 7); ctx.stroke();
+          /* caps */
+          ctx.fillStyle = "#8a5a24";
+          ctx.fillRect(lx - ln.r*0.42, ly - ln.r - 8, ln.r*0.84, 5);
+          ctx.fillRect(lx - ln.r*0.36, ly + ln.r + 3, ln.r*0.72, 5);
+          /* body */
+          var bgd = ctx.createRadialGradient(lx - ln.r*0.3, ly - ln.r*0.35, 2, lx, ly, ln.r*1.2);
+          bgd.addColorStop(0, "rgba(255,240,196," + Math.min(1, 0.98*flick) + ")");
+          bgd.addColorStop(0.55, "rgba(255,196,96," + (0.92*flick) + ")");
+          bgd.addColorStop(1, "rgba(214,120,40," + (0.9*flick) + ")");
+          ctx.fillStyle = bgd;
+          ctx.beginPath(); ctx.ellipse(lx, ly, ln.r*0.88, ln.r, 0, 0, Math.PI*2); ctx.fill();
+          /* ribs */
+          ctx.strokeStyle = "rgba(150,84,26,.45)"; ctx.lineWidth = 1;
+          for (var rb=-1; rb<=1; rb++){
+            ctx.save(); ctx.beginPath(); ctx.ellipse(lx, ly, ln.r*0.88, ln.r, 0, 0, Math.PI*2); ctx.clip();
+            ctx.beginPath(); ctx.ellipse(lx + rb*ln.r*0.42, ly, ln.r*0.34, ln.r, 0, 0, Math.PI*2); ctx.stroke();
+            ctx.restore();
+          }
+          /* tassel */
+          ctx.strokeStyle = "rgba(224,160,95,.85)"; ctx.lineWidth = 2; ctx.lineCap = "round";
+          ctx.beginPath(); ctx.moveTo(lx, ly + ln.r + 8);
+          ctx.quadraticCurveTo(lx + sway*0.25, ly + ln.r + 16, lx + sway*0.4, ly + ln.r + 24); ctx.stroke();
+          /* reflection shimmering on the river */
+          var ry2 = H*0.865 + Math.sin(now/600 + ln.ph)*2;
+          var rg = ctx.createRadialGradient(lx, ry2, 0, lx, ry2, ln.r*2.6);
+          rg.addColorStop(0, "rgba(255,190,90," + (0.20*flick) + ")");
+          rg.addColorStop(1, "rgba(255,190,90,0)");
+          ctx.fillStyle = rg;
+          ctx.save(); ctx.translate(lx, ry2); ctx.scale(1, 0.22); ctx.translate(-lx, -ry2);
+          ctx.beginPath(); ctx.arc(lx, ry2, ln.r*2.6, 0, Math.PI*2); ctx.fill();
+          ctx.restore();
+        }
+
+        /* glowing PEG drops */
+        if (!pegDone && now - lastGlow > 2600 && glowDrops.length < 2){ spawnGlow(now); lastGlow = now; }
+        for (var di=glowDrops.length-1; di>=0; di--){
+          var d2 = glowDrops[di];
+          d2.y += d2.vy*dt; d2.x += Math.sin(now/700 + d2.sway)*12*dt;
+          if (d2.y > H*0.9 || now - d2.born > 14000){ glowDrops.splice(di,1); continue; }
+          var pulse = 0.75 + Math.sin(now/280 + d2.sway)*0.25;
+          var grad = ctx.createRadialGradient(d2.x, d2.y, 0, d2.x, d2.y, d2.r*2.4);
+          grad.addColorStop(0, "rgba(190,255,225," + (0.85*pulse) + ")");
+          grad.addColorStop(0.35, "rgba(143,230,198," + (0.5*pulse) + ")");
+          grad.addColorStop(1, "rgba(143,230,198,0)");
+          ctx.fillStyle = grad;
+          ctx.beginPath(); ctx.arc(d2.x, d2.y, d2.r*2.4, 0, Math.PI*2); ctx.fill();
+          ctx.beginPath();
+          ctx.ellipse(d2.x, d2.y+2, d2.r*0.62, d2.r*0.85, 0, 0, Math.PI*2);
+          ctx.fillStyle = "rgba(230,255,246,0.95)"; ctx.fill();
+        }
+
+        /* ripples */
+        for (var ri=ripples.length-1; ri>=0; ri--){
+          var r = ripples[ri];
+          r.r += dt*46; r.a = 0.55 * (1 - r.r/r.max);
+          if (r.r >= r.max){ ripples.splice(ri,1); continue; }
+          ctx.beginPath();
+          ctx.ellipse(r.x, r.y, r.r, r.r*0.32, 0, 0, Math.PI*2);
+          ctx.strokeStyle = redRain ? "rgba(244,150,110," + r.a + ")" : "rgba(170,235,215," + r.a + ")";
+          ctx.lineWidth = 1.2; ctx.stroke();
+        }
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+
+      /* random river ripples */
+      setInterval(function(){
+        if (document.hidden) return;
+        addRipple(Math.random()*W, H*0.83 + Math.random()*(H*0.14), false);
+      }, 900);
+
+      /* ================= controls ================= */
+      $("rainRange").addEventListener("input", function(){ intensity = +this.value; setRainGain(); });
+      $("windRange").addEventListener("input", function(){ wind = +this.value; });
+      $("redBtn").addEventListener("click", function(){
+        redRain = !redRain;
+        this.setAttribute("aria-pressed", redRain ? "true" : "false");
+        document.body.classList.toggle("redrain", redRain);
+      });
+      $("gogglesBtn").addEventListener("click", function(){
+        var on = document.body.classList.toggle("goggles");
+        this.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+
+      /* ================= rain sound (synthesized) ================= */
+      var actx = null, rainGain = null, soundOn = false;
+      function buildAudio(){
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return false;
+        actx = new AC();
+        function noiseSource(){
+          var len = actx.sampleRate * 2;
+          var buf = actx.createBuffer(1, len, actx.sampleRate);
+          var data = buf.getChannelData(0);
+          for (var i=0;i<len;i++) data[i] = Math.random()*2-1;
+          var src = actx.createBufferSource(); src.buffer = buf; src.loop = true;
+          return src;
+        }
+        /* low wash */
+        var wash = noiseSource();
+        var lp = actx.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value = 640;
+        rainGain = actx.createGain(); rainGain.gain.value = 0;
+        wash.connect(lp); lp.connect(rainGain); rainGain.connect(actx.destination); wash.start();
+        /* high patter */
+        var pat = noiseSource();
+        var hp = actx.createBiquadFilter(); hp.type="highpass"; hp.frequency.value = 2600;
+        var patGain = actx.createGain(); patGain.gain.value = 0.012;
+        pat.connect(hp); hp.connect(patGain); patGain.connect(actx.destination); pat.start();
+        /* patter flutter */
+        var lfo = actx.createOscillator(); lfo.frequency.value = 0.7;
+        var lfoGain = actx.createGain(); lfoGain.gain.value = 0.006;
+        lfo.connect(lfoGain); lfoGain.connect(patGain.gain); lfo.start();
+        return true;
+      }
+      function setRainGain(){
+        if (actx && rainGain){
+          var v = soundOn ? 0.05 + (intensity/100)*0.16 : 0;
+          rainGain.gain.setTargetAtTime(v, actx.currentTime, 0.4);
+        }
+      }
+      $("soundBtn").addEventListener("click", function(){
+        if (!actx){ if (!buildAudio()) return; }
+        if (actx.state === "suspended") actx.resume();
+        soundOn = !soundOn;
+        this.setAttribute("aria-pressed", soundOn ? "true" : "false");
+        setRainGain();
+      });
+
+      /* thunder + lightning */
+      function thunderSound(){
+        if (!actx){ if (!buildAudio()) return; }
+        if (actx.state === "suspended") actx.resume();
+        var dur = 1.8, len = actx.sampleRate * dur;
+        var buf = actx.createBuffer(1, len, actx.sampleRate);
+        var data = buf.getChannelData(0), lastV = 0;
+        for (var i=0;i<len;i++){
+          var white = Math.random()*2-1;
+          lastV = (lastV + 0.02*white) / 1.02;
+          data[i] = lastV * 3.2 * Math.pow(1 - i/len, 1.6);
+        }
+        var src = actx.createBufferSource(); src.buffer = buf;
+        var lp = actx.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value = 220;
+        var gn = actx.createGain(); gn.gain.value = 0.85;
+        src.connect(lp); lp.connect(gn); gn.connect(actx.destination);
+        src.start();
+      }
+      function lightning(){
+        var f = $("flash");
+        f.style.transition = "none"; f.style.opacity = "0.85";
+        setTimeout(function(){ f.style.transition = "opacity .12s"; f.style.opacity = "0.15"; }, 60);
+        setTimeout(function(){ f.style.transition = "opacity .7s"; f.style.opacity = "0"; }, 200);
+        setTimeout(thunderSound, 260);
+      }
+      $("thunderBtn").addEventListener("click", lightning);
+
+      /* ================= platformer: Red Rain ================= */
+      var gc = $("game"), gx = gc.getContext("2d");
+      var gameRunning = false, keys = {}, camX = 0, collected = 0, won = false;
+      var WORLD = 2100;
+      var platforms = [
+        {x:0,y:308,w:340,h:52},{x:390,y:262,w:150,h:18},{x:590,y:308,w:260,h:52},
+        {x:900,y:238,w:140,h:18},{x:1090,y:288,w:190,h:18},{x:1330,y:222,w:150,h:18},
+        {x:1530,y:288,w:180,h:18},{x:1760,y:308,w:340,h:52}
+      ];
+      var stars = [];
+      var starPos = [[440,225],[640,272],[950,200],[1150,250],[1400,185],[1600,250],[1830,272],[2020,272]];
+      var player = null;
+      function resetGame(){
+        collected = 0; won = false; camX = 0;
+        player = { x:40, y:250, w:26, h:34, vx:0, vy:0, ground:false, face:1 };
+        stars = starPos.map(function(p){ return { x:p[0], y:p[1], got:false }; });
+        $("scoreVal").textContent = "0 / 8";
+      }
+      function drawGame(){
+        var w = gc.width, h = gc.height;
+        var skyG = gx.createLinearGradient(0,0,0,h);
+        if (redRain){ skyG.addColorStop(0,"#2a0f0c"); skyG.addColorStop(1,"#170b10"); }
+        else { skyG.addColorStop(0,"#0d1d24"); skyG.addColorStop(1,"#0a1418"); }
+        gx.fillStyle = skyG; gx.fillRect(0,0,w,h);
+        /* distant rain lines */
+        gx.strokeStyle = redRain ? "rgba(244,120,90,.35)" : "rgba(160,215,255,.28)";
+        gx.lineWidth = 1;
+        var tNow = performance.now()/14;
+        for (var i=0;i<46;i++){
+          var rx = ((i*67 + tNow*2.4) % (w+40)) - 20;
+          var ry = ((i*41 + tNow*7) % (h+30)) - 15;
+          gx.beginPath(); gx.moveTo(rx, ry); gx.lineTo(rx-3, ry+13); gx.stroke();
+        }
+        /* river */
+        gx.fillStyle = redRain ? "#3a130d" : "#0e2c33";
+        gx.fillRect(0, 336, w, 24);
+        gx.strokeStyle = "rgba(170,235,215,.35)";
+        for (var r2=0;r2<7;r2++){
+          var rw = ((performance.now()/22 + r2*97) % (w+60)) - 30;
+          gx.beginPath(); gx.ellipse(rw, 346, 13, 3.4, 0, 0, Math.PI*2); gx.stroke();
+        }
+        gx.save(); gx.translate(-camX, 0);
+        /* golden lanterns strung over the course */
+        var lanX = [300, 760, 1240, 1660, 1990];
+        for (var lni=0; lni<lanX.length; lni++){
+          var gLX = lanX[lni], gLY = 66 + (lni%2)*26 + Math.sin(performance.now()/1500 + lni*1.7)*3;
+          var gFl = 0.85 + Math.sin(performance.now()/140 + lni*2)*0.1;
+          var gHg = gx.createRadialGradient(gLX, gLY, 0, gLX, gLY, 62);
+          gHg.addColorStop(0, "rgba(255,196,100," + (0.4*gFl) + ")");
+          gHg.addColorStop(1, "rgba(255,196,100,0)");
+          gx.fillStyle = gHg; gx.beginPath(); gx.arc(gLX, gLY, 62, 0, Math.PI*2); gx.fill();
+          gx.strokeStyle = "rgba(226,196,150,.5)"; gx.lineWidth = 1.2;
+          gx.beginPath(); gx.moveTo(gLX, 0); gx.lineTo(gLX, gLY - 17); gx.stroke();
+          var gBg = gx.createRadialGradient(gLX - 4, gLY - 5, 2, gLX, gLY, 20);
+          gBg.addColorStop(0, "#fff0c4"); gBg.addColorStop(0.55, "#ffc460"); gBg.addColorStop(1, "#d67828");
+          gx.fillStyle = gBg;
+          gx.beginPath(); gx.ellipse(gLX, gLY, 13, 15, 0, 0, Math.PI*2); gx.fill();
+          gx.fillStyle = "#8a5a24"; gx.fillRect(gLX - 5, gLY - 19, 10, 4); gx.fillRect(gLX - 4, gLY + 15, 8, 4);
+        }
+        /* platforms */
+        for (var pi=0; pi<platforms.length; pi++){
+          var p = platforms[pi];
+          gx.fillStyle = "#12262b";
+          gx.fillRect(p.x, p.y, p.w, p.h);
+          gx.fillStyle = redRain ? "#e4573d" : "#3ec79b";
+          gx.fillRect(p.x, p.y, p.w, 4);
+        }
+        /* stars */
+        for (var si2=0; si2<stars.length; si2++){
+          var st = stars[si2]; if (st.got) continue;
+          var bob = Math.sin(performance.now()/300 + si2)*3;
+          gx.save(); gx.translate(st.x, st.y + bob);
+          gx.fillStyle = "#ffd98a";
+          gx.shadowColor = "rgba(255,205,110,.9)"; gx.shadowBlur = 12;
+          gx.beginPath();
+          for (var k=0;k<5;k++){
+            var a = -Math.PI/2 + k*(Math.PI*2/5), a2 = a + Math.PI/5;
+            gx.lineTo(Math.cos(a)*9, Math.sin(a)*9);
+            gx.lineTo(Math.cos(a2)*4.2, Math.sin(a2)*4.2);
+          }
+          gx.closePath(); gx.fill(); gx.restore();
+        }
+        /* flag */
+        gx.fillStyle = "#dfe9e4"; gx.fillRect(2052, 226, 4, 82);
+        gx.fillStyle = "#e0a05f";
+        gx.beginPath(); gx.moveTo(2056,226); gx.lineTo(2084,236); gx.lineTo(2056,246); gx.closePath(); gx.fill();
+        /* player — Guardian Flow: mint fox */
+        var pl = player;
+        gx.save(); gx.translate(pl.x + pl.w/2, pl.y + pl.h/2); gx.scale(pl.face, 1);
+        gx.shadowColor = "rgba(143,230,198,.6)"; gx.shadowBlur = 10;
+        gx.fillStyle = "#8fe6c6";
+        gx.beginPath(); gx.ellipse(0, 2, 12, 13, 0, 0, Math.PI*2); gx.fill(); /* body */
+        gx.beginPath(); gx.ellipse(2, -12, 10, 9, 0, 0, Math.PI*2); gx.fill(); /* head */
+        gx.beginPath(); /* ears */
+        gx.moveTo(-6,-18); gx.lineTo(-3,-27); gx.lineTo(1,-19); gx.closePath();
+        gx.moveTo(4,-19); gx.lineTo(8,-27); gx.lineTo(11,-17); gx.closePath(); gx.fill();
+        gx.shadowBlur = 0;
+        gx.strokeStyle = "#e0a05f"; gx.lineWidth = 4; gx.lineCap = "round"; /* copper tail */
+        gx.beginPath(); gx.moveTo(-11, 8); gx.quadraticCurveTo(-20, 4, -18, -6); gx.stroke();
+        gx.fillStyle = "#0b2018"; /* eyes */
+        gx.beginPath(); gx.arc(5,-12,1.7,0,Math.PI*2); gx.fill();
+        gx.restore();
+        gx.restore();
+        if (won){
+          gx.fillStyle = "rgba(6,14,12,.55)"; gx.fillRect(0,0,w,h);
+          gx.fillStyle = "#eaf4ef";
+          gx.font = "600 30px Cormorant, serif"; gx.textAlign = "center";
+          gx.fillText(T().winMsg, w/2, h/2);
+          gx.textAlign = "left";
+        }
+      }
+      var lastG = performance.now();
+      function gameLoop(now){
+        if (!gameRunning) return;
+        var dt = Math.min((now-lastG)/1000, 0.033); lastG = now;
+        var pl = player;
+        var accel = 1500, maxv = 215;
+        if (keys.left){ pl.vx = Math.max(pl.vx - accel*dt, -maxv); pl.face = -1; }
+        else if (keys.right){ pl.vx = Math.min(pl.vx + accel*dt, maxv); pl.face = 1; }
+        else { pl.vx *= Math.pow(0.0001, dt); if (Math.abs(pl.vx)<2) pl.vx = 0; }
+        pl.vy += 1150*dt;
+        if ((keys.jump) && pl.ground){ pl.vy = -480; pl.ground = false; keys.jump = false; }
+        pl.x += pl.vx*dt; pl.y += pl.vy*dt;
+        if (pl.x < 0) pl.x = 0;
+        if (pl.x > WORLD - pl.w) pl.x = WORLD - pl.w;
+        pl.ground = false;
+        for (var i=0;i<platforms.length;i++){
+          var p = platforms[i];
+          if (pl.x + pl.w > p.x && pl.x < p.x + p.w){
+            var prevBottom = pl.y + pl.h - pl.vy*dt;
+            if (pl.vy >= 0 && prevBottom <= p.y + 8 && pl.y + pl.h >= p.y){
+              pl.y = p.y - pl.h; pl.vy = 0; pl.ground = true;
+            }
+          }
+        }
+        if (pl.y > 345){ resetSoft(); }
+        for (var s2=0;s2<stars.length;s2++){
+          var st2 = stars[s2];
+          if (!st2.got && Math.abs(pl.x + pl.w/2 - st2.x) < 24 && Math.abs(pl.y + pl.h/2 - st2.y) < 30){
+            st2.got = true; collected++;
+            $("scoreVal").textContent = collected + " / 8";
+          }
+        }
+        if (!won && pl.x > 2030){ won = true; }
+        camX = Math.max(0, Math.min(pl.x + pl.w/2 - gc.width/2, WORLD - gc.width));
+        drawGame();
+        requestAnimationFrame(gameLoop);
+      }
+      function resetSoft(){
+        player.x = 40; player.y = 240; player.vx = 0; player.vy = 0;
+      }
+      function startGame(){
+        if (gameRunning) return;
+        resetGame(); gameRunning = true; lastG = performance.now();
+        requestAnimationFrame(gameLoop);
+      }
+      $("restartBtn").addEventListener("click", function(){ resetGame(); });
+      window.addEventListener("keydown", function(e){
+        if (!gameRunning) return;
+        if (e.key === "ArrowLeft") keys.left = true;
+        if (e.key === "ArrowRight") keys.right = true;
+        if (e.key === " " || e.key === "ArrowUp"){ keys.jump = true; if (e.key===" ") e.preventDefault(); }
+      });
+      window.addEventListener("keyup", function(e){
+        if (e.key === "ArrowLeft") keys.left = false;
+        if (e.key === "ArrowRight") keys.right = false;
+        if (e.key === " " || e.key === "ArrowUp") keys.jump = false;
+      });
+      function bindPad(id, prop){
+        var el = $(id);
+        el.addEventListener("pointerdown", function(e){ e.preventDefault(); keys[prop] = true; });
+        el.addEventListener("pointerup", function(){ keys[prop] = false; });
+        el.addEventListener("pointerleave", function(){ keys[prop] = false; });
+        el.addEventListener("pointercancel", function(){ keys[prop] = false; });
+      }
+      bindPad("padLeft","left"); bindPad("padRight","right"); bindPad("padJump","jump");
+
+      resetGame();
+      updatePegStatus();
+    })();
+    </script>
+  </body>
+</html>

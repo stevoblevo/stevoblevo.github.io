@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>МФ · Мезофорте — MF Mesoforte</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@500;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #e9f7f0;
+        --bg-deep: #d7efe3;
+        --ink: #10312a;
+        --ink-soft: rgba(16, 49, 42, 0.62);
+        --mint: #37c79b;
+        --mint-bright: #7fe7c6;
+        --copper: #b26a2e;
+        --copper-bright: #e09a52;
+        --glass: rgba(255, 255, 255, 0.42);
+        --glass-edge: rgba(255, 255, 255, 0.65);
+        --panel: rgba(255, 255, 255, 0.34);
+        --rec: #d63a2f;
+        --layer-a: 0.5;
+        --layer-b: 0.1;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #061713;
+          --bg-deep: #0a241d;
+          --ink: #dcf7ec;
+          --ink-soft: rgba(220, 247, 236, 0.6);
+          --mint: #3fd3a5;
+          --mint-bright: #8ff0cd;
+          --copper: #e09a52;
+          --copper-bright: #f2b878;
+          --glass: rgba(20, 60, 48, 0.42);
+          --glass-edge: rgba(143, 240, 205, 0.28);
+          --panel: rgba(16, 48, 39, 0.5);
+          --rec: #ff5a4d;
+        }
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        font-family: "Manrope", system-ui, sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(120% 60% at 85% -10%, rgba(224, 154, 82, 0.22), transparent 60%),
+          radial-gradient(110% 55% at -10% 110%, rgba(55, 199, 155, 0.28), transparent 60%),
+          linear-gradient(165deg, var(--bg), var(--bg-deep));
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button { font-family: inherit; min-height: 3rem; }
+
+      /* ---------- header ---------- */
+      header {
+        display: flex; align-items: flex-start; justify-content: space-between;
+        gap: 0.75rem; padding: 0.8rem 1rem 0.45rem;
+      }
+      .title h1 {
+        margin: 0; font-family: "Unbounded", "Manrope", sans-serif;
+        font-size: 1.28rem; font-weight: 700; letter-spacing: 0.01em; line-height: 1.1;
+      }
+      .title .sub { font-size: 0.66rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-soft); margin-top: 0.2rem; }
+      .score { text-align: right; line-height: 1.05; }
+      .score .lbl { font-size: 0.62rem; letter-spacing: 0.2em; color: var(--ink-soft); text-transform: uppercase; }
+      .score .lbl small { display: block; font-size: 0.55rem; letter-spacing: 0.14em; opacity: 0.75; }
+      .score .val { font-family: "Unbounded", sans-serif; font-size: 1.3rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+      .score .streak { font-size: 0.78rem; color: var(--copper); font-weight: 800; min-height: 1em; }
+
+      /* ---------- stage ---------- */
+      #stage {
+        position: relative; flex: 1 1 auto; margin: 0.35rem 0.7rem 0;
+        border-radius: 22px; overflow: hidden;
+        border: 1px solid var(--glass-edge);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 18px 40px -22px rgba(10, 50, 38, 0.55);
+        background: var(--glass);
+        backdrop-filter: blur(14px) saturate(1.3);
+        -webkit-backdrop-filter: blur(14px) saturate(1.3);
+      }
+      #field { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
+      .layer { position: absolute; inset: 0; pointer-events: none; transition: opacity 0.65s ease; }
+      #layerA {
+        opacity: var(--layer-a);
+        background: linear-gradient(155deg, rgba(255,255,255,0.55) 0%, rgba(127,231,198,0.12) 42%, transparent 70%);
+      }
+      #layerB {
+        opacity: var(--layer-b);
+        background: linear-gradient(205deg, rgba(224,154,82,0.5) 0%, rgba(178,106,46,0.14) 45%, transparent 75%);
+      }
+      #stage.halted #layerA { opacity: var(--layer-b); }
+      #stage.halted #layerB { opacity: var(--layer-a); }
+
+      #gateChip {
+        position: absolute; top: 0.65rem; left: 50%; transform: translateX(-50%);
+        display: flex; align-items: center; gap: 0.45rem;
+        padding: 0.42rem 0.8rem; border-radius: 999px;
+        background: var(--panel); border: 1px solid var(--glass-edge);
+        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+        font-size: 0.8rem; font-weight: 800; white-space: nowrap; pointer-events: none;
+      }
+      #gateChip small { font-weight: 600; color: var(--ink-soft); font-size: 0.62rem; }
+      #gateChip .dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--rec); flex: none; }
+      #gateChip.on .dot { animation: pulse 1.1s ease-in-out infinite; }
+      #gateChip.hidden { display: none; }
+      @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1);} 50% { opacity: 0.35; transform: scale(0.8);} }
+
+      #nowDyn {
+        position: absolute; right: 0.8rem; bottom: 0.6rem; text-align: right; pointer-events: none;
+      }
+      #nowDyn .g { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 700; font-size: 2rem; color: var(--copper); line-height: 1; }
+      #nowDyn .w { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.06em; color: var(--ink-soft); }
+      #flash {
+        position: absolute; left: 50%; top: 34%; transform: translate(-50%, -50%);
+        font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 1.05rem;
+        pointer-events: none; opacity: 0; transition: opacity 0.25s ease; text-align: center; white-space: nowrap;
+      }
+      #flash small { display: block; font-family: "Manrope", sans-serif; font-size: 0.62rem; letter-spacing: 0.18em; color: var(--ink-soft); text-transform: uppercase; margin-top: 0.25rem; }
+      #flash.show { opacity: 1; }
+
+      /* ---------- ladder ---------- */
+      #ladder {
+        display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.4rem;
+        padding: 0.55rem 0.7rem 0.1rem;
+      }
+      .rung {
+        appearance: none; border: 1px solid var(--glass-edge); cursor: pointer;
+        background: var(--panel); color: var(--ink);
+        border-radius: 14px; padding: 0.42rem 0.1rem 0.36rem;
+        display: flex; flex-direction: column; align-items: center; gap: 0.05rem;
+        backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+        transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+        min-height: 3.4rem;
+      }
+      .rung:active { transform: scale(0.96); }
+      .rung .g { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 700; font-size: 1.12rem; line-height: 1; }
+      .rung .ru { font-size: 0.56rem; font-weight: 800; line-height: 1.15; text-align: center; }
+      .rung .en { font-size: 0.5rem; color: var(--ink-soft); line-height: 1.1; text-align: center; }
+      .rung.lit {
+        background: linear-gradient(160deg, rgba(224,154,82,0.5), rgba(55,199,155,0.3));
+        border-color: var(--copper-bright);
+      }
+      .rung.target { border-color: var(--copper); box-shadow: 0 0 0 1px var(--copper) inset; }
+
+      /* ---------- controls ---------- */
+      #controls {
+        display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 0.5rem;
+        padding: 0.55rem 0.7rem calc(0.65rem + env(safe-area-inset-bottom));
+      }
+      .ctl {
+        appearance: none; cursor: pointer; border-radius: 16px;
+        border: 1px solid var(--glass-edge); background: var(--panel); color: var(--ink);
+        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        padding: 0.45rem 0.2rem 0.4rem; gap: 0.02rem; min-height: 3.6rem;
+        transition: background 0.15s ease, border-color 0.15s ease;
+      }
+      .ctl .top { display: flex; align-items: center; gap: 0.45rem; font-weight: 800; font-size: 0.98rem; }
+      .ctl .en { font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); }
+      .ctl .dot { width: 0.72rem; height: 0.72rem; border-radius: 50%; background: transparent; border: 2px solid var(--rec); flex: none; }
+      .ctl.rec-on { border-color: var(--rec); }
+      .ctl.rec-on .dot { background: var(--rec); animation: pulse 1.1s ease-in-out infinite; }
+      .ctl.active { background: linear-gradient(160deg, rgba(224,154,82,0.45), rgba(55,199,155,0.25)); border-color: var(--copper-bright); }
+      .ctl .glyph { font-size: 1.05rem; line-height: 1; }
+
+      #hint {
+        margin: 0; padding: 0 1rem calc(0.55rem + env(safe-area-inset-bottom));
+        text-align: center; font-size: 0.72rem; color: var(--ink-soft); font-weight: 600;
+      }
+      #hint small { display: block; font-size: 0.6rem; letter-spacing: 0.08em; margin-top: 0.1rem; }
+      @media (prefers-reduced-motion: reduce) {
+        #gateChip.on .dot, .ctl.rec-on .dot { animation: none; }
+        .layer { transition: none; }
+      }
+      @media (min-width: 720px) {
+        body { max-width: 560px; margin: 0 auto; width: 100%; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="title">
+        <h1>МФ · Мезофорте</h1>
+        <div class="sub">MF · Mesoforte — VII.0</div>
+      </div>
+      <div class="score">
+        <div class="lbl">Счёт<small>score</small></div>
+        <div class="val" id="scoreVal">0</div>
+        <div class="streak" id="streakVal"></div>
+      </div>
+    </header>
+
+    <div id="stage">
+      <canvas id="field"></canvas>
+      <div class="layer" id="layerA"></div>
+      <div class="layer" id="layerB"></div>
+      <div id="gateChip"><span class="dot"></span><span id="gateText">Запись обязательна</span><small>recording required</small></div>
+      <div id="flash"></div>
+      <div id="nowDyn"><div class="g" id="nowGlyph">pp</div><div class="w" id="nowWord">пианиссимо</div></div>
+    </div>
+
+    <div id="ladder" role="group" aria-label="Лестница динамик — dynamics ladder"></div>
+
+    <div id="controls">
+      <button class="ctl" id="btnRec" aria-pressed="false">
+        <span class="top"><span class="dot"></span>Запись</span>
+        <span class="en">record</span>
+      </button>
+      <button class="ctl" id="btnBrake" aria-pressed="false">
+        <span class="top"><span class="glyph">◐</span>Тормоз</span>
+        <span class="en">brake</span>
+      </button>
+      <button class="ctl" id="btnPause" aria-pressed="false">
+        <span class="top"><span class="glyph">❚❚</span>Пауза</span>
+        <span class="en">pause</span>
+      </button>
+    </div>
+
+    <p id="hint">Держи касание — динамика растёт. Веди запястьем — растёт быстрее. Отпусти на линии, когда динамика совпала с нотой.
+      <small>hold to swell · stroke to swell faster · release on the line when the dynamic matches the note</small>
+    </p>
+
+    <script>
+      'use strict';
+
+      /* ============ dynamics: pp .. ff, each with its own voice ============ */
+      var DYN = [
+        { g: 'pp', ru: 'пианиссимо',   en: 'pianissimo',  gain: 0.07, cutoff: 520,  attack: 0.09,  type: 'sine',     sub: 0.0 },
+        { g: 'p',  ru: 'пиано',        en: 'piano',       gain: 0.15, cutoff: 880,  attack: 0.05,  type: 'triangle', sub: 0.2 },
+        { g: 'mp', ru: 'меццо-пиано',  en: 'mezzo-piano', gain: 0.27, cutoff: 1400, attack: 0.03,  type: 'triangle', sub: 0.35 },
+        { g: 'mf', ru: 'меццо-форте',  en: 'mezzo-forte', gain: 0.42, cutoff: 2200, attack: 0.018, type: 'sawtooth', sub: 0.3 },
+        { g: 'f',  ru: 'форте',        en: 'forte',       gain: 0.62, cutoff: 3400, attack: 0.01,  type: 'sawtooth', sub: 0.45 },
+        { g: 'ff', ru: 'фортиссимо',   en: 'fortissimo',  gain: 0.88, cutoff: 5400, attack: 0.004, type: 'sawtooth', sub: 0.6 }
+      ];
+      /* A-minor pentatonic ladder the notes walk */
+      var SCALE = [220.00, 261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 659.25];
+
+      /* ============ audio: Livloch-style synthesized voices ============ */
+      var AC = null, master = null;
+      function audio() {
+        if (!AC) {
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          AC = new Ctx();
+          master = AC.createGain();
+          master.gain.value = 0.9;
+          master.connect(AC.destination);
+        }
+        if (AC.state === 'suspended') AC.resume();
+        return AC;
+      }
+      function playVoice(dynIdx, freq) {
+        var ac = audio(); if (!ac) return;
+        var d = DYN[dynIdx], t = ac.currentTime;
+        var out = ac.createGain();
+        var flt = ac.createBiquadFilter();
+        flt.type = 'lowpass'; flt.frequency.value = d.cutoff; flt.Q.value = 0.8;
+        var dur = 0.9 + dynIdx * 0.12;
+        out.gain.setValueAtTime(0.0001, t);
+        out.gain.exponentialRampToValueAtTime(Math.max(d.gain, 0.0002), t + d.attack);
+        out.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        var o1 = ac.createOscillator(); o1.type = d.type; o1.frequency.value = freq;
+        o1.connect(flt);
+        if (d.sub > 0) {
+          var o2 = ac.createOscillator(); o2.type = 'sine'; o2.frequency.value = freq / 2;
+          var g2 = ac.createGain(); g2.gain.value = d.sub;
+          o2.connect(g2); g2.connect(flt);
+          o2.start(t); o2.stop(t + dur);
+        }
+        if (dynIdx >= 4) { /* ff/f bite: a breath of noise */
+          var len = Math.floor(ac.sampleRate * 0.08);
+          var buf = ac.createBuffer(1, len, ac.sampleRate);
+          var ch = buf.getChannelData(0);
+          for (var i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / len);
+          var ns = ac.createBufferSource(); ns.buffer = buf;
+          var ng = ac.createGain(); ng.gain.value = 0.12 + (dynIdx - 4) * 0.08;
+          var hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 2400;
+          ns.connect(hp); hp.connect(ng); ng.connect(out);
+          ns.start(t);
+        }
+        flt.connect(out); out.connect(master);
+        o1.start(t); o1.stop(t + dur);
+      }
+      function playThud() {
+        var ac = audio(); if (!ac) return;
+        var t = ac.currentTime;
+        var o = ac.createOscillator(); o.type = 'sine';
+        o.frequency.setValueAtTime(130, t);
+        o.frequency.exponentialRampToValueAtTime(55, t + 0.16);
+        var g = ac.createGain();
+        g.gain.setValueAtTime(0.22, t);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+        o.connect(g); g.connect(master);
+        o.start(t); o.stop(t + 0.2);
+      }
+
+      /* ============ state ============ */
+      var state = {
+        recording: false,
+        brake: false,
+        paused: false,
+        score: 0,
+        streak: 0,
+        notes: [],
+        spawnIn: 0.6,
+        scaleStep: 0,
+        time: 0
+      };
+      var touches = new Map(); /* pointerId -> {x,y,level,lastX,lastY} */
+
+      /* ============ dom ============ */
+      var stage = document.getElementById('stage');
+      var canvas = document.getElementById('field');
+      var ctx = canvas.getContext('2d');
+      var scoreVal = document.getElementById('scoreVal');
+      var streakVal = document.getElementById('streakVal');
+      var gateChip = document.getElementById('gateChip');
+      var gateText = document.getElementById('gateText');
+      var flashEl = document.getElementById('flash');
+      var nowGlyph = document.getElementById('nowGlyph');
+      var nowWord = document.getElementById('nowWord');
+      var ladderEl = document.getElementById('ladder');
+      var btnRec = document.getElementById('btnRec');
+      var btnBrake = document.getElementById('btnBrake');
+      var btnPause = document.getElementById('btnPause');
+
+      var rungs = [];
+      DYN.forEach(function (d, i) {
+        var b = document.createElement('button');
+        b.className = 'rung';
+        b.setAttribute('aria-label', d.ru + ' — ' + d.en);
+        b.innerHTML = '<span class="g"></span><span class="ru"></span><span class="en"></span>';
+        b.querySelector('.g').textContent = d.g;
+        b.querySelector('.ru').textContent = d.ru;
+        b.querySelector('.en').textContent = d.en;
+        b.addEventListener('click', function () {
+          playVoice(i, 440); /* rung tap previews that dynamic's voice */
+          lightLadder(i);
+          setNow(i);
+          setTimeout(function () { refreshLadder(); }, 420);
+        });
+        ladderEl.appendChild(b);
+        rungs.push(b);
+      });
+
+      function setNow(i) {
+        nowGlyph.textContent = DYN[i].g;
+        nowWord.textContent = DYN[i].ru;
+      }
+      function lightLadder(upto) {
+        rungs.forEach(function (r, i) { r.classList.toggle('lit', i <= upto); });
+      }
+      function refreshLadder() {
+        var lvl = primaryLevel();
+        if (lvl === null) { rungs.forEach(function (r) { r.classList.remove('lit'); }); setNow(0); return; }
+        var i = Math.round(lvl);
+        lightLadder(i); setNow(i);
+      }
+      function primaryLevel() {
+        var last = null;
+        touches.forEach(function (t) { last = t; });
+        return last ? last.level : null;
+      }
+
+      var flashTimer = null;
+      function flash(ru, en) {
+        flashEl.innerHTML = '';
+        flashEl.appendChild(document.createTextNode(ru));
+        var s = document.createElement('small'); s.textContent = en;
+        flashEl.appendChild(s);
+        flashEl.classList.add('show');
+        clearTimeout(flashTimer);
+        flashTimer = setTimeout(function () { flashEl.classList.remove('show'); }, 900);
+      }
+
+      /* ============ record gate / brake / pause ============ */
+      function updateGate() {
+        btnRec.classList.toggle('rec-on', state.recording);
+        btnRec.setAttribute('aria-pressed', String(state.recording));
+        gateChip.classList.toggle('on', state.recording);
+        if (state.recording) {
+          gateText.textContent = 'Идёт запись';
+          gateChip.querySelector('small').textContent = 'recording';
+        } else {
+          gateText.textContent = 'Запись обязательна';
+          gateChip.querySelector('small').textContent = 'recording required';
+        }
+      }
+      btnRec.addEventListener('click', function () {
+        audio();
+        state.recording = !state.recording;
+        updateGate();
+        flash(state.recording ? 'Запись идёт' : 'Запись выключена',
+              state.recording ? 'hits count' : 'hits do not count');
+      });
+      function updateHalt() {
+        var halted = state.brake || state.paused;
+        stage.classList.toggle('halted', halted); /* overlay transparency swap */
+        btnBrake.classList.toggle('active', state.brake);
+        btnBrake.setAttribute('aria-pressed', String(state.brake));
+        btnPause.classList.toggle('active', state.paused);
+        btnPause.setAttribute('aria-pressed', String(state.paused));
+      }
+      btnBrake.addEventListener('click', function () {
+        state.brake = !state.brake;
+        updateHalt();
+        flash(state.brake ? 'Тормоз' : 'Отпущено', state.brake ? 'brake — layers swapped' : 'resumed — layers swapped back');
+      });
+      btnPause.addEventListener('click', function () {
+        state.paused = !state.paused;
+        updateHalt();
+        flash(state.paused ? 'Пауза' : 'Дальше', state.paused ? 'paused' : 'resumed');
+      });
+      updateGate();
+
+      /* ============ touch: hold swells, wrist-stroke swells faster, release strikes ============ */
+      function posOf(e) {
+        var r = canvas.getBoundingClientRect();
+        return { x: e.clientX - r.left, y: e.clientY - r.top };
+      }
+      canvas.addEventListener('pointerdown', function (e) {
+        audio();
+        if (touches.size >= 5) return; /* multi-touch: up to 5 points */
+        var p = posOf(e);
+        touches.set(e.pointerId, { x: p.x, y: p.y, level: 0, lastX: p.x, lastY: p.y });
+        canvas.setPointerCapture(e.pointerId);
+        refreshLadder();
+        e.preventDefault();
+      });
+      canvas.addEventListener('pointermove', function (e) {
+        var t = touches.get(e.pointerId); if (!t) return;
+        var p = posOf(e);
+        var dx = p.x - t.lastX, dy = p.y - t.lastY;
+        var dist = Math.sqrt(dx * dx + dy * dy);
+        t.level = Math.min(5, t.level + dist * 0.012); /* wrist-stroke feeds the swell */
+        t.x = p.x; t.y = p.y; t.lastX = p.x; t.lastY = p.y;
+        refreshLadder();
+        e.preventDefault();
+      });
+      function release(e) {
+        var t = touches.get(e.pointerId); if (!t) return;
+        touches.delete(e.pointerId);
+        strike(Math.round(t.level));
+        refreshLadder();
+      }
+      canvas.addEventListener('pointerup', release);
+      canvas.addEventListener('pointercancel', function (e) { touches.delete(e.pointerId); refreshLadder(); });
+
+      /* ============ scoring ============ */
+      function strike(dynIdx) {
+        if (state.paused) return;
+        var lineY = H * 0.82, win = H * 0.11;
+        var best = null, bestD = 1e9;
+        state.notes.forEach(function (n) {
+          var d = Math.abs(n.y - lineY);
+          if (d < bestD) { bestD = d; best = n; }
+        });
+        if (best && bestD <= win) {
+          state.notes.splice(state.notes.indexOf(best), 1);
+          if (best.target === dynIdx) {
+            playVoice(best.target, best.freq);
+            if (state.recording) {
+              state.streak += 1;
+              state.score += (dynIdx + 1) * 10 + Math.min(state.streak, 10) * 2;
+              scoreVal.textContent = state.score;
+              streakVal.textContent = state.streak > 1 ? 'серия ×' + state.streak : '';
+              flash('Точно · ' + DYN[dynIdx].ru, 'match — counted');
+            } else {
+              flash('Не засчитано', 'no recording — not counted');
+            }
+          } else {
+            state.streak = 0;
+            streakVal.textContent = '';
+            playThud();
+            flash('Мимо · надо ' + DYN[best.target].g, 'needed ' + DYN[best.target].en);
+          }
+        } else {
+          playVoice(dynIdx, SCALE[state.scaleStep % SCALE.length]); /* free play: it is an instrument too */
+        }
+      }
+
+      /* ============ isometric glass grid + notes (canvas) ============ */
+      var W = 0, H = 0, DPR = 1;
+      function resize() {
+        DPR = Math.min(window.devicePixelRatio || 1, 2);
+        var r = stage.getBoundingClientRect();
+        W = r.width; H = r.height;
+        canvas.width = Math.round(W * DPR);
+        canvas.height = Math.round(H * DPR);
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      }
+      window.addEventListener('resize', resize);
+
+      function palette() {
+        var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        return dark
+          ? { tileA: 'rgba(143,240,205,0.07)', tileB: 'rgba(224,154,82,0.06)', edge: 'rgba(143,240,205,0.20)',
+              noteFill: 'rgba(20,70,55,0.72)', noteEdge: '#8ff0cd', glyph: '#dcf7ec',
+              ring: '#f2b878', ringIn: '#8ff0cd', line: 'rgba(242,184,120,0.85)' }
+          : { tileA: 'rgba(255,255,255,0.35)', tileB: 'rgba(224,154,82,0.10)', edge: 'rgba(16,49,42,0.14)',
+              noteFill: 'rgba(255,255,255,0.66)', noteEdge: '#2aa87f', glyph: '#10312a',
+              ring: '#b26a2e', ringIn: '#2aa87f', line: 'rgba(178,106,46,0.8)' };
+      }
+
+      function isoXY(col, row, cols, rows) {
+        /* flat isometric projection: diamonds marching toward the viewer */
+        var tw = W / (cols + 1), th = tw * 0.5;
+        var cx = W / 2 + (col - row) * tw * 0.5 + (row - cols / 2) * 0; /* gentle fan */
+        var x = W / 2 + (col - (cols - 1) / 2) * tw + (row % 2 ? tw * 0.18 : -tw * 0.06);
+        var y = H * 0.08 + row * (H * 0.74 / rows);
+        return { x: x, y: y, tw: tw, th: th };
+      }
+      function diamond(x, y, w, h) {
+        ctx.beginPath();
+        ctx.moveTo(x, y - h / 2);
+        ctx.lineTo(x + w / 2, y);
+        ctx.lineTo(x, y + h / 2);
+        ctx.lineTo(x - w / 2, y);
+        ctx.closePath();
+      }
+
+      function draw(now) {
+        var P = palette();
+        ctx.clearRect(0, 0, W, H);
+        var cols = 4, rows = 7, i, j;
+        /* glass grid */
+        for (j = 0; j < rows; j++) {
+          for (i = 0; i < cols; i++) {
+            var c = isoXY(i, j, cols, rows);
+            diamond(c.x, c.y, c.tw * 0.92, c.th * 1.55);
+            ctx.fillStyle = (i + j) % 2 ? P.tileA : P.tileB;
+            ctx.fill();
+            ctx.strokeStyle = P.edge; ctx.lineWidth = 1; ctx.stroke();
+          }
+        }
+        /* strike line */
+        var lineY = H * 0.82;
+        ctx.beginPath();
+        ctx.moveTo(W * 0.06, lineY); ctx.lineTo(W * 0.94, lineY);
+        ctx.strokeStyle = P.line; ctx.lineWidth = 2; ctx.setLineDash([7, 6]); ctx.stroke(); ctx.setLineDash([]);
+        /* notes */
+        state.notes.forEach(function (n) {
+          var scaleIn = 0.55 + 0.45 * (n.y / lineY);
+          var w = W / 5 * 0.8 * scaleIn, h = w * 0.52;
+          diamond(n.x, n.y, w, h);
+          ctx.fillStyle = P.noteFill; ctx.fill();
+          ctx.strokeStyle = P.noteEdge; ctx.lineWidth = 1.6; ctx.stroke();
+          ctx.fillStyle = P.glyph;
+          ctx.font = 'italic 700 ' + Math.round(h * 0.52) + 'px Georgia, serif';
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(DYN[n.target].g, n.x, n.y + 1);
+          if (Math.abs(n.y - lineY) <= H * 0.11) { /* in the window: copper halo */
+            diamond(n.x, n.y, w * 1.22, h * 1.22);
+            ctx.strokeStyle = P.ring; ctx.lineWidth = 1.4; ctx.stroke();
+          }
+        });
+        /* touch rings: copper, up to 5 */
+        touches.forEach(function (t) {
+          var r = 15 + t.level * 8;
+          ctx.beginPath(); ctx.arc(t.x, t.y, r, 0, Math.PI * 2);
+          ctx.strokeStyle = P.ring; ctx.lineWidth = 2.6; ctx.stroke();
+          ctx.beginPath(); ctx.arc(t.x, t.y, r * 0.55, 0, Math.PI * 2);
+          ctx.strokeStyle = P.ringIn; ctx.lineWidth = 1.4; ctx.stroke();
+          ctx.fillStyle = P.glyph;
+          ctx.font = 'italic 700 13px Georgia, serif';
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(DYN[Math.round(t.level)].g, t.x, t.y - r - 12);
+        });
+        /* state glyphs */
+        if (state.paused || state.brake) {
+          ctx.fillStyle = P.glyph;
+          ctx.font = '700 15px Manrope, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(state.paused ? '❚❚ Пауза' : '◐ Тормоз', W / 2, H * 0.06);
+        }
+      }
+
+      /* ============ loop ============ */
+      var lastTs = 0;
+      function frame(ts) {
+        requestAnimationFrame(frame);
+        if (!W) resize();
+        var dt = Math.min((ts - lastTs) / 1000 || 0, 0.05);
+        lastTs = ts;
+        if (state.paused) { draw(ts); return; }
+        var speed = state.brake ? 0.14 : 1; /* brake: time crawls, layers swapped */
+        var sdt = dt * speed;
+        state.time += sdt;
+        /* swell held touches */
+        touches.forEach(function (t) { t.level = Math.min(5, t.level + sdt * 3.1); });
+        if (touches.size) refreshLadder();
+        /* spawn + move notes */
+        state.spawnIn -= sdt;
+        if (state.spawnIn <= 0) {
+          state.spawnIn = 1.15 + Math.random() * 0.7;
+          var lane = Math.floor(Math.random() * 4);
+          var top = isoXY(lane, 0, 4, 7);
+          state.scaleStep += 1;
+          state.notes.push({
+            x: top.x, y: H * 0.06,
+            target: Math.floor(Math.random() * 6),
+            freq: SCALE[state.scaleStep % SCALE.length]
+          });
+        }
+        var vy = H * 0.82 / 3.4; /* ~3.4 s from top to the line */
+        state.notes = state.notes.filter(function (n) {
+          n.y += vy * sdt;
+          return n.y < H * 0.97;
+        });
+        draw(ts);
+      }
+      resize();
+      requestAnimationFrame(frame);
+    </script>
+  </body>
+</html>

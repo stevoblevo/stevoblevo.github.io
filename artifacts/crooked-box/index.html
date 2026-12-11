@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Crooked Box — Memos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f1e8; --bg2:#eaf3ee; --ink:#1a221e; --muted:#6b7a72; --line:rgba(26,34,30,.14);
+    --glass:rgba(255,255,255,.62); --glass2:rgba(255,255,255,.42); --card-back:#1e2b26; --card-back2:#2a3d34;
+    --mint:#3ec98f; --mint-d:#179e6a; --amber:#f2a93b; --lilac:#b8a6e8; --coral:#ff7a5c; --teal:#2bb3a3; --rose:#ef6aa5; --sky:#5aa9e6; --lime:#a8c256; --gold:#e9bc3f; --plum:#8b7ad8;
+    --shadow:0 24px 60px rgba(30,45,38,.16), 0 4px 16px rgba(30,45,38,.08);
+    --radius:22px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#101714; --bg2:#0d1210; --ink:#eef5f0; --muted:#9ab0a4; --line:rgba(255,255,255,.14); --glass:rgba(255,255,255,.08); --glass2:rgba(255,255,255,.05); --card-back:#d8e8de; --card-back2:#c2d8ca; --shadow:0 24px 60px rgba(0,0,0,.45); }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{font-family:"Outfit",system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+  /* backdrop crooked squares */
+  .bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:linear-gradient(160deg,var(--bg) 0%,var(--bg2) 100%)}
+  .bg i{position:absolute;display:block;border:1.5px solid var(--line);border-radius:18px}
+  .bg i:nth-child(1){width:340px;height:340px;left:-80px;top:-60px;transform:rotate(-11deg)}
+  .bg i:nth-child(2){width:220px;height:220px;right:-40px;top:12%;transform:rotate(17deg);border-color:rgba(62,201,143,.28)}
+  .bg i:nth-child(3){width:420px;height:420px;right:8%;bottom:-180px;transform:rotate(-7deg);border-color:rgba(242,169,59,.25)}
+  .bg i:nth-child(4){width:140px;height:140px;left:12%;bottom:10%;transform:rotate(23deg)}
+  .bg b{position:absolute;border-radius:999px;filter:blur(2px);opacity:.5}
+  .bg b:nth-child(5){width:180px;height:180px;background:#bfead6;left:6%;top:22%}
+  .bg b:nth-child(6){width:150px;height:150px;background:#fde3ae;right:10%;top:46%}
+  .bg b:nth-child(7){width:110px;height:110px;background:#ddd2ff;left:44%;bottom:6%}
+  @media (prefers-color-scheme: dark){ .bg b{opacity:.14} }
+
+  .wrap{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:18px 16px 28px}
+  /* header */
+  header{text-align:center;padding:10px 0 4px}
+  .title{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(38px,9vw,62px);line-height:.95;letter-spacing:-.02em;margin:0}
+  .title span{display:inline-block}
+  .title .c1{transform:rotate(-6deg) translateY(2px)} .title .c2{transform:rotate(4deg)} .title .c3{transform:rotate(-3deg) translateY(-2px)}
+  .title .c4{transform:rotate(7deg)} .title .c5{transform:rotate(-5deg)} .title .c6{transform:rotate(3deg) translateY(2px)} .title .c7{transform:rotate(-8deg)}
+  .title em{font-style:normal;color:var(--mint-d)}
+  @media (prefers-color-scheme: dark){ .title em{color:var(--mint)} }
+  .sub{margin:8px auto 0;color:var(--muted);font-size:15.5px;font-weight:500;max-width:420px;line-height:1.45}
+  .sub strong{color:var(--ink);font-weight:700}
+  .saelion{margin-top:6px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:700}
+
+  /* stats */
+  .stats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0 12px}
+  .stat{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:7px 14px;display:flex;align-items:center;gap:7px;font-weight:700;font-size:14px;min-height:36px}
+  .stat small{font-weight:600;color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+  .stat .dot{width:8px;height:8px;border-radius:50%}
+
+  /* tilt meter */
+  .tiltrow{display:flex;align-items:center;gap:10px;max-width:520px;margin:0 auto 14px;padding:0 4px}
+  .tiltrow .lbl{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .track{flex:1;height:10px;border-radius:999px;background:var(--glass2);border:1px solid var(--line);overflow:hidden}
+  .fill{height:100%;width:18%;border-radius:999px;background:linear-gradient(90deg,var(--mint),var(--amber) 62%,var(--coral));transition:width .5s cubic-bezier(.34,1.4,.64,1)}
+  .tiltval{font-weight:800;font-size:14px;min-width:38px;text-align:right;font-variant-numeric:tabular-nums}
+
+  /* difficulty + actions */
+  .controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+  .controls button{min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(12px);color:var(--ink);font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+  .controls button:active{transform:scale(.97)}
+  .controls button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .controls button.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+  @media (prefers-color-scheme: dark){ .controls button.primary{background:#eef5f0;color:#101714} }
+  .controls button:disabled{opacity:.45;cursor:default}
+  .sep{width:1px;background:var(--line);margin:6px 2px}
+
+  /* THE BOX */
+  .stage{display:flex;justify-content:center;perspective:900px;padding:10px 0 6px}
+  .boxwrap{transition:transform .6s cubic-bezier(.34,1.3,.64,1);will-change:transform;width:min(560px,100%)}
+  .boxwrap.creak{animation:creak .5s ease}
+  @keyframes creak{0%{margin-left:0}25%{margin-left:-4px}55%{margin-left:3px}100%{margin-left:0}}
+  .boxwrap.tipped{animation:tip 0.7s cubic-bezier(.5,0,.8,.4) forwards}
+  @keyframes tip{35%{transform:rotate(38deg) translateY(6px)!important}70%{transform:rotate(84deg) translateY(18px)!important}100%{transform:rotate(88deg) translateY(22px)!important}}
+  .box{position:relative;background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1.5px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:14px}
+  .box::before{content:"";position:absolute;inset:7px;border:1px dashed var(--line);border-radius:19px;pointer-events:none}
+  .tape{position:absolute;width:92px;height:26px;background:rgba(242,169,59,.5);border-left:1px dashed rgba(0,0,0,.12);border-right:1px dashed rgba(0,0,0,.12);top:-12px;left:50%;margin-left:-46px;transform:rotate(-4deg);border-radius:2px;z-index:2}
+  .lid{position:absolute;top:10px;right:14px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+  .grid{display:grid;gap:9px;position:relative;z-index:1;margin-top:16px}
+  .grid.c12{grid-template-columns:repeat(4,1fr)} .grid.c16{grid-template-columns:repeat(4,1fr)} .grid.c20{grid-template-columns:repeat(5,1fr)}
+  @media (max-width:420px){ .grid{gap:7px} .box{padding:10px} }
+
+  .card{display:block;width:100%;aspect-ratio:1/1;border:0;background:none;padding:0;cursor:pointer;perspective:600px;min-height:44px;font-family:inherit}
+  .card:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:14px}
+  .inner{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.4,1.3,.6,1)}
+  .card.open .inner,.card.matched .inner{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;border-radius:15px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+  .back{background:linear-gradient(145deg,var(--card-back),var(--card-back2));color:var(--bg);border:1px solid rgba(0,0,0,.15)}
+  @media (prefers-color-scheme: dark){ .back{color:#101714} }
+  .back .mini{display:block;width:44%;height:44%;border:2.5px solid currentColor;border-radius:7px;transform:rotate(-14deg);opacity:.9;position:relative;flex:none}
+  .back .mini::after{content:"";position:absolute;inset:26%;border:2px solid currentColor;border-radius:4px;transform:rotate(22deg)}
+  .front{background:var(--glass);background-color:rgba(255,255,255,.75);border:1.5px solid var(--line);transform:rotateY(180deg)}
+  @media (prefers-color-scheme: dark){ .front{background-color:rgba(255,255,255,.1)} }
+  .front svg{width:58%;height:58%;display:block}
+  .card.matched{cursor:default}
+  .card.matched .front{border-color:var(--mc,#3ec98f);box-shadow:inset 0 0 0 2px var(--mc,#3ec98f), 0 6px 16px rgba(0,0,0,.08);animation:pop .4s ease}
+  @keyframes pop{40%{transform:scale(1.07)}}
+  .card.wrong .inner{animation:shake .4s ease}
+  @keyframes shake{20%,60%{margin-left:-4px}40%,80%{margin-left:4px}}
+
+  /* overlay */
+  .overlay{position:absolute;inset:0;z-index:5;display:none;align-items:center;justify-content:center;padding:20px}
+  .overlay.show{display:flex}
+  .panel{background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);text-align:center;padding:26px 22px;max-width:340px;width:100%}
+  .panel h2{font-family:"Bricolage Grotesque",sans-serif;font-size:28px;margin:0 0 6px;line-height:1.05}
+  .panel p{margin:0 0 16px;color:var(--muted);font-weight:500;line-height:1.5;font-size:15px}
+  .panel p b{color:var(--ink)}
+  .panel button{min-height:48px;padding:12px 22px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-family:inherit;font-weight:800;font-size:15px;cursor:pointer;width:100%}
+  @media (prefers-color-scheme: dark){ .panel button{background:#eef5f0;color:#101714} }
+
+  .hint{text-align:center;color:var(--muted);font-size:13.5px;font-weight:500;margin:14px auto 0;line-height:1.55;max-width:440px}
+  .hint b{color:var(--ink)}
+  footer{text-align:center;margin-top:22px;color:var(--muted);font-size:12.5px;font-weight:600}
+  footer a{color:inherit}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);z-index:20;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px;padding:11px 18px;border-radius:999px;box-shadow:var(--shadow);transition:transform .35s cubic-bezier(.34,1.3,.64,1);pointer-events:none;max-width:88vw;text-align:center}
+  .toast.show{transform:translate(-50%,0)}
+  @media (prefers-reduced-motion: reduce){ *{animation-duration:.01ms!important;transition-duration:.01ms!important} }
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b><b></b><b></b></div>
+
+<div class="wrap">
+  <header>
+    <h1 class="title" aria-label="Crooked Box"><span class="c1">C</span><span class="c2">r</span><span class="c3">o</span><span class="c4">o</span><span class="c5">k</span><span class="c6">e</span><span class="c7">d</span> <em>Box</em></h1>
+    <p class="sub"><strong>Memos.</strong> Match the pairs hiding in the box — every miss tips it further. Clear it before it falls over.</p>
+    <div class="saelion">saelion.co · a new game</div>
+  </header>
+
+  <div class="stats" role="status" aria-live="polite">
+    <div class="stat"><span class="dot" style="background:var(--amber)"></span><small>Moves</small> <span id="moves">0</span></div>
+    <div class="stat"><span class="dot" style="background:var(--mint)"></span><small>Pairs</small> <span id="pairs">0 / 8</span></div>
+    <div class="stat"><span class="dot" style="background:var(--lilac)"></span><small>Time</small> <span id="time">0:00</span></div>
+    <div class="stat"><span class="dot" style="background:var(--coral)"></span><small>Tipped</small> <span id="tips">0×</span></div>
+  </div>
+
+  <div class="tiltrow" aria-label="How crooked the box is">
+    <span class="lbl">⟋ Crooked</span>
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <span class="tiltval" id="tiltval">18%</span>
+  </div>
+
+  <div class="controls">
+    <button type="button" data-diff="12">12 · Cozy</button>
+    <button type="button" data-diff="16" class="on">16 · Classic</button>
+    <button type="button" data-diff="20">20 · Wild</button>
+    <span class="sep" aria-hidden="true"></span>
+    <button type="button" id="peekBtn">◐ Peek</button>
+    <button type="button" id="fixBtn">⟲ Straighten <span id="fixLeft" style="opacity:.65;font-weight:600">· 2 left</span></button>
+    <button type="button" id="newBtn" class="primary">↺ New box</button>
+  </div>
+
+  <div class="stage">
+    <div class="boxwrap" id="boxwrap">
+      <div class="box">
+        <div class="tape" aria-hidden="true"></div>
+        <div class="lid">fragile — this side up?</div>
+        <div class="grid c16" id="grid"></div>
+        <div class="overlay" id="overlay">
+          <div class="panel">
+            <h2 id="ovTitle">Straight at last.</h2>
+            <p id="ovText"></p>
+            <button type="button" id="againBtn">Play again ↺</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="hint"><b>How to play:</b> tap two tiles to flip them. A match settles the box (−7% crooked). A miss tips it (+11%). It also creaks +2% every 8 seconds. At 100% it tips over and shuffles what's left. <b>Peek</b> costs +8%. <b>Straighten</b> buys back −20%, twice per box.</p>
+
+  <footer>Made for playing together — big enough for the TV, happy on a phone. <br>Rain Fun · River Fun · Crooked Box — Saelion</footer>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  var TYPES = [
+    { name:'Sun',     color:'#e8930c', svg:'<circle cx="50" cy="50" r="20"/><g stroke="#e8930c" stroke-width="7" stroke-linecap="round" fill="none"><path d="M50 12v10M50 78v10M12 50h10M78 50h10M23 23l7 7M70 70l7 7M77 23l-7 7M30 70l-7 7"/></g>' },
+    { name:'Moon',    color:'#8b7ad8', svg:'<path d="M68 14a38 38 0 1 0 22 58A42 42 0 0 1 68 14z"/>' },
+    { name:'Drop',    color:'#2f8fd6', svg:'<path d="M50 8C50 8 20 46 20 64a30 30 0 0 0 60 0C80 46 50 8 50 8z"/>' },
+    { name:'Star',    color:'#e9bc3f', svg:'<path d="M50 6l12 27 29 3-22 19 7 28-26-16-26 16 7-28L9 36l29-3z"/>' },
+    { name:'Leaf',    color:'#179e6a', svg:'<path d="M84 16C50 18 20 34 18 70c-1 8 1 14 2 14 1 0 4-10 14-22-8 14-10 24-10 24 36 2 58-28 60-70z"/>' },
+    { name:'Gem',     color:'#ef6aa5', svg:'<path d="M28 18h44l18 24-40 46L10 42z"/><path d="M10 42h80M50 88L34 42l8-24M50 88l16-46-8-24" stroke="rgba(255,255,255,.55)" stroke-width="4" fill="none"/>' },
+    { name:'Bolt',    color:'#f2762e', svg:'<path d="M56 4L18 56h22l-6 40 40-54H50z"/>' },
+    { name:'Wave',    color:'#0ea5a0', svg:'<path d="M6 38c12-16 24-16 36 0s24 16 36 0 12-10 16-6" fill="none" stroke="#0ea5a0" stroke-width="10" stroke-linecap="round"/><path d="M6 66c12-16 24-16 36 0s24 16 36 0 12-10 16-6" fill="none" stroke="#0ea5a0" stroke-width="10" stroke-linecap="round" opacity=".55"/>' },
+    { name:'Clover',  color:'#7cb342', svg:'<circle cx="36" cy="36" r="17"/><circle cx="64" cy="36" r="17"/><circle cx="36" cy="62" r="17"/><circle cx="64" cy="62" r="17"/><path d="M52 62c0 12-4 20-10 26" stroke="#7cb342" stroke-width="6" fill="none" stroke-linecap="round"/>' },
+    { name:'Key',     color:'#b07d2b', svg:'<circle cx="34" cy="34" r="20" fill="none" stroke="#b07d2b" stroke-width="11"/><path d="M48 48l34 34M70 70l12-12M60 60l10-10" stroke="#b07d2b" stroke-width="10" stroke-linecap="round" fill="none"/>' }
+  ];
+
+  var grid = document.getElementById('grid');
+  var boxwrap = document.getElementById('boxwrap');
+  var movesEl = document.getElementById('moves'), pairsEl = document.getElementById('pairs'),
+      timeEl = document.getElementById('time'), tipsEl = document.getElementById('tips'),
+      fillEl = document.getElementById('fill'), tiltEl = document.getElementById('tiltval'),
+      overlay = document.getElementById('overlay'), ovText = document.getElementById('ovText'),
+      toast = document.getElementById('toast'), fixBtn = document.getElementById('fixBtn'),
+      fixLeftEl = document.getElementById('fixLeft'), peekBtn = document.getElementById('peekBtn');
+
+  var total = 16, deck = [], open = [], matched = 0, moves = 0, tips = 0,
+      tilt = 18, dir = 1, lock = false, fixes = 2, started = false,
+      seconds = 0, timer = null, creakTimer = null, toastTimer = null, won = false;
+
+  var AC = null;
+  function beep(f, d, type){
+    try{
+      if(!AC) AC = new (window.AudioContext||window.webkitAudioContext)();
+      if(AC.state==='suspended') AC.resume();
+      var o = AC.createOscillator(), g = AC.createGain();
+      o.type = type||'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(.12, AC.currentTime);
+      g.gain.exponentialRampToValueAtTime(.001, AC.currentTime + (d||.12));
+      o.connect(g); g.connect(AC.destination); o.start(); o.stop(AC.currentTime + (d||.12));
+    }catch(e){}
+  }
+  function showToast(msg){
+    toast.textContent = msg; toast.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+  function fmt(s){ return Math.floor(s/60) + ':' + ('0'+(s%60)).slice(-2); }
+
+  function renderTilt(){
+    tilt = Math.max(0, Math.min(100, tilt));
+    fillEl.style.width = tilt + '%';
+    tiltEl.textContent = Math.round(tilt) + '%';
+    var deg = (tilt/100) * 13 * dir;
+    var lift = (tilt/100) * 4;
+    if(!boxwrap.classList.contains('tipped')){
+      boxwrap.style.transform = 'rotate(' + deg.toFixed(1) + 'deg) translateY(' + lift.toFixed(1) + 'px)';
+    }
+  }
+  function renderStats(){
+    movesEl.textContent = moves;
+    pairsEl.textContent = matched + ' / ' + (total/2);
+    tipsEl.textContent = tips + '×';
+    timeEl.textContent = fmt(seconds);
+    fixLeftEl.textContent = '· ' + fixes + ' left';
+    fixBtn.disabled = fixes <= 0 || won;
+  }
+
+  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+
+  function build(){
+    clearInterval(timer); clearInterval(creakTimer);
+    deck = []; open = []; matched = 0; moves = 0; tilt = 18; dir = Math.random()<.5?-1:1;
+    lock = false; fixes = 2; started = false; seconds = 0; won = false;
+    overlay.classList.remove('show');
+    boxwrap.classList.remove('tipped'); boxwrap.style.transform='';
+    var n = total/2;
+    for(var i=0;i<n;i++){ deck.push(i); deck.push(i); }
+    shuffle(deck);
+    grid.className = 'grid c' + total;
+    grid.innerHTML = '';
+    deck.forEach(function(t, idx){
+      var type = TYPES[t];
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'card'; btn.dataset.type = t; btn.dataset.idx = idx;
+      btn.setAttribute('aria-label', 'Hidden memo tile');
+      btn.innerHTML = '<span class="inner"><span class="face back"><span class="mini"></span></span>' +
+        '<span class="face front"><svg viewBox="0 0 100 100" fill="' + type.color + '" aria-hidden="true">' + type.svg + '</svg></span></span>';
+      btn.addEventListener('click', function(){ flip(btn); });
+      grid.appendChild(btn);
+    });
+    renderTilt(); renderStats();
+    timer = setInterval(function(){ if(started && !won){ seconds++; timeEl.textContent = fmt(seconds); } }, 1000);
+    creakTimer = setInterval(function(){
+      if(!started || won || lock) return;
+      tilt += 2; dir = Math.random()<.5 ? dir : -dir;
+      boxwrap.classList.remove('creak'); void boxwrap.offsetWidth; boxwrap.classList.add('creak');
+      renderTilt(); renderStats(); checkTip();
+    }, 8000);
+  }
+
+  function startClock(){ if(!started){ started = true; } }
+
+  function flip(btn){
+    if(lock || won || btn.classList.contains('open') || btn.classList.contains('matched')) return;
+    startClock(); beep(520, .08, 'triangle');
+    btn.classList.add('open');
+    btn.setAttribute('aria-label', TYPES[+btn.dataset.type].name);
+    open.push(btn);
+    if(open.length < 2) return;
+    moves++; lock = true;
+    var a = open[0], b = open[1];
+    if(a.dataset.type === b.dataset.type){
+      setTimeout(function(){
+        [a,b].forEach(function(c){ c.classList.add('matched'); c.style.setProperty('--mc', TYPES[+c.dataset.type].color); c.disabled = true; });
+        matched++; tilt -= 7; beep(760,.14,'sine'); setTimeout(function(){ beep(990,.16,'sine'); },90);
+        open = []; lock = false; renderTilt(); renderStats();
+        if(matched === total/2) win();
+      }, 320);
+    } else {
+      [a,b].forEach(function(c){ c.classList.add('wrong'); });
+      tilt += 11; dir = -dir; beep(210,.16,'sawtooth');
+      renderTilt(); renderStats();
+      setTimeout(function(){
+        [a,b].forEach(function(c){ c.classList.remove('open','wrong'); c.setAttribute('aria-label','Hidden memo tile'); });
+        open = []; lock = false; checkTip();
+      }, 780);
+    }
+    renderStats();
+  }
+
+  function checkTip(){
+    if(tilt < 100 || won) return;
+    tips++; lock = true;
+    boxwrap.classList.add('tipped'); beep(140,.5,'sawtooth');
+    showToast('It tipped! Picking up the pieces…');
+    setTimeout(function(){
+      // reshuffle only unmatched cards
+      var cards = Array.prototype.slice.call(grid.querySelectorAll('.card:not(.matched)'));
+      var typesLeft = cards.map(function(c){ return +c.dataset.type; });
+      shuffle(typesLeft);
+      cards.forEach(function(c, i){
+        c.dataset.type = typesLeft[i]; c.classList.remove('open');
+        c.setAttribute('aria-label','Hidden memo tile');
+        var front = c.querySelector('.front');
+        var type = TYPES[typesLeft[i]];
+        front.innerHTML = '<svg viewBox="0 0 100 100" fill="' + type.color + '" aria-hidden="true">' + type.svg + '</svg>';
+      });
+      open = []; tilt = 34; dir = Math.random()<.5?-1:1;
+      boxwrap.classList.remove('tipped'); lock = false;
+      renderTilt(); renderStats();
+    }, 1500);
+  }
+
+  function win(){
+    won = true; tilt = 0; renderTilt();
+    boxwrap.style.transform = 'rotate(0deg)';
+    beep(660,.15); setTimeout(function(){beep(830,.15);},130); setTimeout(function(){beep(1100,.28);},270);
+    ovText.innerHTML = 'All <b>' + (total/2) + ' pairs</b> found in <b>' + moves + ' moves</b> and <b>' + fmt(seconds) + '</b>' + (tips ? ', after tipping <b>' + tips + '×</b>' : ' — and it never tipped once') + '. The box sits straight. For now.';
+    overlay.classList.add('show');
+    renderStats();
+  }
+
+  peekBtn.addEventListener('click', function(){
+    if(lock || won) return;
+    startClock(); tilt += 8; renderTilt(); renderStats();
+    var hidden = grid.querySelectorAll('.card:not(.matched)');
+    hidden.forEach(function(c){ c.classList.add('open'); });
+    beep(440,.1,'triangle'); lock = true;
+    setTimeout(function(){ hidden.forEach(function(c){ if(!open.includes(c)) c.classList.remove('open'); }); lock = false; checkTip(); }, 950);
+    showToast('Peeked — that wobble cost +8% crooked.');
+  });
+
+  fixBtn.addEventListener('click', function(){
+    if(fixes <= 0 || won) return;
+    fixes--; tilt = Math.max(0, tilt - 20); beep(580,.12,'sine');
+    showToast(fixes ? 'Wedged it straight-ish. −20%.' : 'Last straighten used. Play careful.');
+    renderTilt(); renderStats();
+  });
+
+  document.querySelectorAll('[data-diff]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[data-diff]').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); total = +b.dataset.diff; tips = 0; build();
+      showToast(total === 12 ? 'Cozy box — 6 pairs.' : total === 20 ? 'Wild box — 10 pairs. Good luck.' : 'Classic box — 8 pairs.');
+    });
+  });
+
+  document.getElementById('newBtn').addEventListener('click', function(){ tips = 0; build(); showToast('Fresh crooked box, sealed with tape.'); });
+  document.getElementById('againBtn').addEventListener('click', function(){ tips = 0; build(); });
+
+  build();
+})();
+</script>
+</body>
+</html>
