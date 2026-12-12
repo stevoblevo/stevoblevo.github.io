@@ -1,7 +1,13 @@
 {
-  "current": "0.30",
+  "current": "0.31",
   "source": "https://github.com/stevoblevo/livloch",
   "versions": [
+    {
+      "v": "0.31",
+      "path": "v0.31/",
+      "source": "release/0.31",
+      "note": "Play on: take the hero in a Lean back or a Dreamwalk and give it back; a first screen with one thing to do (Walk in first, the chosen hero told once, the rest in two folds); plays with no network (Three.js and the fonts are in the folder, from 0.30.1, which was published on saelion.co only)"
+    },
     {
       "v": "0.30",
       "path": "v0.30/",
@@ -132,7 +138,7 @@
       "v": "0.8",
       "path": "v0.8/",
       "source": "release/0.8",
-      "note": "Fruit power-ups: lemon, rose hips, Verde Lim\u00f3n little and big"
+      "note": "Fruit power-ups: lemon, rose hips, Verde Limón little and big"
     },
     {
       "v": "0.7",
