@@ -1,0 +1,393 @@
+<!doctype html>
+<!--
+  MISHMALLOW — an immersive story in three lights, four tongues. 2026-12-14.
+  Steven, on a voice call: "Create immersion story experience site" — after a
+  two-minute story inside one of our games, told by three voices in several
+  languages, marshmallow-soft ("Mishmallow", his spelling, kept as title).
+
+  KIT PROOF — real published runtimes, linked, not imitated:
+  · ☀ DAYLIGHT = 01 Storeybrook 1.5.1 (stevoblevo/storeybrook)
+    sb-washes/sb-wash/sb-sun, sb-sheet + sb-tape, sb-btn, sb-chip, sb-seal.
+  · ◐ DUSK = 03 Hypermetapunk 0.5.2 (stevoblevo/hypermetapunk)
+    hmp-horizon, hmp-sun, hmp-gridfloor, hmp-chrome, hmp-card--glass,
+    hmp-sticker, hmp-tape, hmp-btn, hmp-ticker.
+  · ☾ NIGHT = 02 Depthfield 2.5.1 (stevoblevo/depthfield)
+    df-world canvas, df-caption glass, df-door arches, df-btn, df-hudchip.
+  Token collisions are scoped by data-theme on the stage (daylight/dusk/night
+  don't collide across kits). Kit theme switchers are NOT wired; the glyph
+  toggle sets the stage theme statically. Choice persists ("mishmallow-view").
+
+  VOICES — browser speechSynthesis, per scene, after first tap only:
+  Saelion en-IE · LyNDA ru-RU · Sae sr-RS/hr-HR · Livloch yue-Hant-HK,
+  tide chorus EN→RU→SR. Missing system voice = text still shows, no throw.
+  Sound ♪ is synthesized WebAudio only, off by default. ⛶ fullscreen always.
+  Scenes: tap / swipe / ← → / space. Views: ☀ ◐ ☾ or keys 1·2·3.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mishmallow · a story in three lights</title>
+<meta name="description" content="Mishmallow — a two-minute immersive story at the Slipwake threshold. Saelion, LyNDA, Sae and Livloch tell it in English, Russian, Serbian/Croatian and Cantonese, in daylight, dusk and night.">
+<link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/tokens.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/bundle.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/tokens.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/bundle.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/tokens.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/bundle.css">
+<script src="https://stevoblevo.github.io/storeybrook/v/1.5.1/bundle.js"></script>
+<script src="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/bundle.js"></script>
+<script src="https://stevoblevo.github.io/depthfield/v/2.5.1/bundle.js"></script>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;height:100%;overflow:hidden}
+  body{font-family:Georgia,'Times New Roman',serif}
+  #stage{position:fixed;inset:0;overflow:hidden;transition:background 1s ease}
+  #stage[data-theme="daylight"]{background:#f4f6f2;color:#26323f}
+  #stage[data-theme="dusk"]{background:#0b0618;color:#f7f2ff}
+  #stage[data-theme="night"]{background:#07110f;color:#e9f5ef}
+
+  /* kit backdrop layers — one per light */
+  .layer{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity 1s ease}
+  #stage[data-theme="daylight"] #layerDay,
+  #stage[data-theme="dusk"] #layerDusk,
+  #stage[data-theme="night"] #layerNight{opacity:1}
+  #layerDay .sb-washes{position:absolute;inset:0}
+  #layerDusk{overflow:hidden}
+  #layerDusk .hmp-gridfloor{position:absolute;left:0;right:0;bottom:0;height:38%}
+  #layerNight canvas.df-world{position:absolute;inset:0;width:100%;height:100%}
+
+  /* marshmallow blobs — soft white/mint glass, drifting */
+  .blob{position:absolute;border-radius:58% 42% 55% 45%/52% 58% 42% 48%;
+    background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),rgba(214,245,230,.55) 55%,rgba(160,225,200,.18) 78%,transparent);
+    filter:blur(2px);opacity:.75;animation:drift 14s ease-in-out infinite alternate}
+  #stage[data-theme="dusk"] .blob{background:radial-gradient(circle at 32% 28%,rgba(255,240,250,.9),rgba(255,160,210,.4) 55%,rgba(120,90,255,.15) 80%,transparent)}
+  #stage[data-theme="night"] .blob{background:radial-gradient(circle at 32% 28%,rgba(240,255,248,.85),rgba(94,242,184,.32) 55%,rgba(20,60,50,.1) 80%,transparent)}
+  @keyframes drift{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-26px) rotate(3deg)}}
+
+  /* door arch, centre — the door with no handle */
+  #arch{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);
+    width:min(46vw,300px);height:min(62vh,520px);pointer-events:none;
+    border-radius:999px 999px 18px 18px;
+    border:2px solid rgba(255,255,255,.55);
+    background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,.03) 70%);
+    backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+    box-shadow:0 0 60px rgba(190,245,220,.35),inset 0 0 80px rgba(255,255,255,.18);
+    transition:box-shadow 1.2s ease}
+  #arch.knock{box-shadow:0 0 110px rgba(255,255,255,.75),inset 0 0 110px rgba(255,255,255,.45)}
+
+  /* chrome: glyphs only */
+  .bar{position:absolute;left:0;right:0;display:flex;align-items:center;gap:.4rem;
+    padding:calc(.6rem + env(safe-area-inset-top)) .8rem .6rem;z-index:20}
+  #topBar{top:0;justify-content:space-between}
+  #botBar{bottom:0;justify-content:space-between;padding-bottom:calc(.7rem + env(safe-area-inset-bottom))}
+  .glyphs{display:flex;gap:.35rem;align-items:center}
+  .gbtn{appearance:none;border:1px solid rgba(140,160,150,.45);cursor:pointer;
+    width:44px;height:44px;border-radius:999px;font-size:1.05rem;line-height:1;
+    background:rgba(255,255,255,.28);color:inherit;
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  #stage[data-theme="dusk"] .gbtn,#stage[data-theme="night"] .gbtn{background:rgba(10,16,24,.38)}
+  .gbtn[aria-pressed="true"]{outline:2px solid currentColor;outline-offset:1px}
+  .gbtn.wide{width:auto;padding:0 .8rem;font-size:.8rem;letter-spacing:.08em}
+  .gbtn:focus-visible{outline:3px solid #e8ff00;outline-offset:2px}
+
+  /* scene card — kit class swapped per light (sb-sheet / hmp-card--glass / df-caption) */
+  #cardWrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    padding:5.2rem 1rem 5.6rem;z-index:10}
+  #card{max-width:min(640px,94vw);width:100%;text-align:center;position:relative;
+    padding:clamp(1.2rem,4vw,2.4rem);border-radius:26px;
+    transition:opacity .45s ease,transform .45s ease}
+  #card.leaving{opacity:0;transform:translateY(14px) scale(.985)}
+  #stage[data-theme="daylight"] #card{background:rgba(255,255,255,.72);box-shadow:0 18px 50px rgba(60,80,70,.18)}
+  #stage[data-theme="dusk"] #card{background:rgba(22,13,46,.55);box-shadow:0 0 44px rgba(255,111,181,.28)}
+  #stage[data-theme="night"] #card{background:rgba(7,17,15,.55);box-shadow:0 0 44px rgba(94,242,184,.22)}
+  #who{font-size:.78rem;letter-spacing:.34em;text-transform:uppercase;opacity:.75;margin:0 0 .7rem}
+  #title{margin:0 0 .4rem;font-weight:400;font-size:clamp(2.4rem,9vw,4.6rem);line-height:1.02}
+  #text{margin:0;font-size:clamp(1.35rem,4.6vw,2.05rem);line-height:1.45;font-style:italic}
+  #gloss{margin:1rem auto 0;max-width:46ch;font-size:.95rem;line-height:1.5;opacity:.72;font-style:normal}
+  #gloss[hidden]{display:none}
+  #hint{margin-top:1.2rem;font-size:.8rem;letter-spacing:.22em;opacity:.6}
+  #doors{display:none;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:1.4rem}
+  #doors.show{display:flex}
+  #doors a{text-decoration:none}
+
+  #dots{display:flex;gap:.45rem;align-items:center}
+  .dot{width:9px;height:9px;border-radius:999px;border:1px solid currentColor;opacity:.45;background:transparent;padding:0;cursor:pointer}
+  .dot.on{opacity:1;background:currentColor}
+  #tickerWrap{position:absolute;left:0;right:0;bottom:4.4rem;z-index:5;opacity:0;transition:opacity 1s}
+  #stage[data-theme="dusk"] #tickerWrap{opacity:.85}
+  #veil{position:absolute;inset:0;pointer-events:none;z-index:30;opacity:0;
+    background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.9),rgba(255,255,255,0) 62%)}
+  #veil.wash{animation:wash .9s ease}
+  @keyframes wash{0%{opacity:0;transform:scale(.6)}35%{opacity:.85}100%{opacity:0;transform:scale(1.5)}}
+
+  @media (max-width:480px){ #cardWrap{padding:4.6rem .6rem 5rem} .gbtn{width:42px;height:42px} }
+  @media (prefers-reduced-motion:reduce){
+    .blob,#veil.wash{animation:none!important}
+    #card,.layer,#stage{transition:none!important}
+  }
+</style>
+</head>
+<body>
+<div id="stage" data-theme="night">
+  <!-- ☀ Storeybrook daylight -->
+  <div class="layer" id="layerDay" aria-hidden="true">
+    <div class="sb-washes">
+      <i class="sb-wash sb-wash--sky sb-wash--band" style="--h:52%"></i>
+      <i class="sb-wash sb-wash--meadow" style="--w:64%;left:-8%;bottom:-6%"></i>
+      <i class="sb-wash sb-wash--brook" style="--w:52%;right:-6%;bottom:2%"></i>
+      <i class="sb-sun" style="--w:17%;right:7%;top:6%"></i>
+    </div>
+  </div>
+  <!-- ◐ Hypermetapunk dusk -->
+  <div class="layer hmp-horizon" id="layerDusk" aria-hidden="true">
+    <span class="hmp-sun" style="--sun:min(46vw,340px)"></span>
+    <div class="hmp-gridfloor"></div>
+  </div>
+  <!-- ☾ Depthfield night -->
+  <div class="layer" id="layerNight" aria-hidden="true">
+    <canvas class="df-world" data-df-world="weather"></canvas>
+  </div>
+
+  <div class="blob" style="width:190px;height:150px;left:6%;top:16%" aria-hidden="true"></div>
+  <div class="blob" style="width:120px;height:96px;right:9%;top:24%;animation-delay:-5s" aria-hidden="true"></div>
+  <div class="blob" style="width:230px;height:170px;right:14%;bottom:12%;animation-delay:-9s" aria-hidden="true"></div>
+  <div class="blob" style="width:96px;height:78px;left:14%;bottom:20%;animation-delay:-3s" aria-hidden="true"></div>
+  <div id="arch" aria-hidden="true"></div>
+  <div id="veil" aria-hidden="true"></div>
+
+  <header class="bar" id="topBar">
+    <nav class="glyphs" aria-label="light">
+      <button class="gbtn viewBtn" data-view="daylight" aria-label="daylight, Storeybrook" aria-pressed="false">☀</button>
+      <button class="gbtn viewBtn" data-view="dusk" aria-label="dusk, Hypermetapunk" aria-pressed="false">◐</button>
+      <button class="gbtn viewBtn" data-view="night" aria-label="night, Depthfield" aria-pressed="true">☾</button>
+    </nav>
+    <div class="glyphs">
+      <button class="gbtn" id="voiceBtn" aria-label="voice on or off" aria-pressed="true">🗣</button>
+      <button class="gbtn" id="padBtn" aria-label="synthesized tide sound on or off" aria-pressed="false">♪</button>
+      <button class="gbtn wide" id="glossBtn" aria-label="English gloss on or off" aria-pressed="true">EN</button>
+      <button class="gbtn" id="fsBtn" aria-label="fullscreen">⛶</button>
+    </div>
+  </header>
+
+  <main id="cardWrap">
+    <article id="card" class="df-caption" aria-live="polite">
+      <span class="sb-tape sb-tape--tl" id="tape" aria-hidden="true" hidden></span>
+      <p id="who">Saelion · English</p>
+      <h1 id="title">Mishmallow</h1>
+      <p id="text"></p>
+      <p id="gloss"></p>
+      <div id="doors">
+        <a class="sb-btn sb-btn--primary" href="https://saelion.co/slipwake">≋ slipwake</a>
+        <a class="df-btn df-btn--ghost" href="https://stevoblevo.github.io/hypnogogia/">☾ hypnogogia</a>
+        <a class="hmp-btn hmp-btn--ghost" href="https://stevoblevo.github.io/hub/">✦ all doors</a>
+        <a class="sb-btn sb-btn--quiet" href="https://saelion.co/">⌂ saelion.co</a>
+      </div>
+      <p id="hint">tap · swipe · →</p>
+    </article>
+  </main>
+
+  <div id="tickerWrap" aria-hidden="true">
+    <div class="hmp-ticker"><div class="hmp-ticker__track">come home · иди домой · dođi kući · 返屋企 · come home · иди домой · dođi kući · 返屋企 ·&nbsp;</div></div>
+  </div>
+
+  <footer class="bar" id="botBar">
+    <button class="gbtn" id="prevBtn" aria-label="previous scene">‹</button>
+    <div id="dots" role="tablist" aria-label="scenes"></div>
+    <button class="gbtn" id="nextBtn" aria-label="next scene">›</button>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* kit inits — guarded, a missing kit never breaks the story */
+  try{ if(window.Storeybrook) Storeybrook.init(); }catch(e){}
+  try{ if(window.Hypermetapunk) Hypermetapunk.init(); }catch(e){}
+  try{ if(window.Depthfield) Depthfield.init(); }catch(e){}
+
+  var SCENES = [
+    { who:"Saelion · English", lang:"en-IE", pitch:0.85, rate:0.92, title:"Mishmallow",
+      text:"A two-minute tide, told soft. Tap, and we begin where the garden meets the water.",
+      gloss:"Three voices, four tongues, three lights. ☀ ◐ ☾ change the light; ⛶ is fullscreen." },
+    { who:"Saelion · English", lang:"en-IE", pitch:0.85, rate:0.92,
+      text:"In the garden where the water remembers tomorrow, the tide was marshmallow-soft, and every stone hummed a name it had not learned yet.",
+      gloss:"The Slipwake shore, at the Hypnogogia threshold — daydream on one side, dream on the other." },
+    { who:"LyNDA · Русский", lang:"ru-RU", pitch:1.05, rate:0.9,
+      text:"Я нашла дверь без ручки. Я постучала три раза — и с той стороны кто-то постучал в ответ. Только наоборот.",
+      gloss:"LyNDA: I found a door with no handle. I knocked three times — and from the other side, someone knocked back. Only backwards." },
+    { who:"Sae · Srpski", lang:"sr-RS", pitch:0.95, rate:0.9,
+      text:"Ne kucaj na vrata, LyNDA. Vrata kucaju na tebe. Uđi tek kad voda kaže tvoje ime unazad.",
+      gloss:"Sae: Don't knock on the door, LyNDA. The door knocks on you. Enter only when the water says your name backwards." },
+    { who:"Livloch · 粵語", lang:"yue-Hant-HK", pitch:0.7, rate:0.82,
+      text:"門後面唔係房間，係潮汐。佢記得聽日，仲記得你未講出口嘅名。",
+      gloss:"Livloch, from the dream side: Behind the door is not a room, it is the tide. It remembers tomorrow, and the name you have not spoken yet." },
+    { who:"The tide · chorus", lang:"en-IE", pitch:0.8, rate:0.88, chorus:[
+        {t:"Come home, come home.", lang:"en-IE"},
+        {t:"Иди домой, иди домой.", lang:"ru-RU"},
+        {t:"Dođi kući, dođi kući.", lang:"sr-RS"},
+        {t:"返屋企，返屋企。", lang:"yue-Hant-HK"}],
+      text:"come home · иди домой · dođi kući · 返屋企",
+      gloss:"The tide says it in every tongue it knows, one after another, softer each time." },
+    { who:"Sae · Hrvatski", lang:"hr-HR", pitch:0.95, rate:0.9,
+      text:"Kad plima kaže tvoje ime unatrag, samo uđi. Ja ću te držati za ruku — mekano, kao mishmallow.",
+      gloss:"Sae: When the tide says your name backwards, just enter. I will hold your hand — soft, like mishmallow. The doors below lead onward." }
+  ];
+
+  var stage=document.getElementById("stage"), card=document.getElementById("card"),
+      who=document.getElementById("who"), title=document.getElementById("title"),
+      text=document.getElementById("text"), gloss=document.getElementById("gloss"),
+      hint=document.getElementById("hint"), doors=document.getElementById("doors"),
+      arch=document.getElementById("arch"), veil=document.getElementById("veil"),
+      tape=document.getElementById("tape"), dots=document.getElementById("dots");
+  var idx=0, started=false, voiceOn=true, glossOn=true;
+
+  SCENES.forEach(function(_,i){
+    var d=document.createElement("button");
+    d.className="dot"; d.setAttribute("aria-label","scene "+(i+1));
+    d.addEventListener("click",function(ev){ev.stopPropagation();go(i);});
+    dots.appendChild(d);
+  });
+
+  /* ---- speech: distinct system voice per language where available ---- */
+  var voices=[];
+  function loadVoices(){ try{ voices=window.speechSynthesis?speechSynthesis.getVoices():[]; }catch(e){ voices=[]; } }
+  if(window.speechSynthesis){ loadVoices(); speechSynthesis.onvoiceschanged=loadVoices; }
+  function pickVoice(lang){
+    if(!voices.length) loadVoices();
+    var pre=lang.split("-")[0].toLowerCase();
+    return voices.filter(function(v){return v.lang && v.lang.toLowerCase().indexOf(pre)===0;})[0] || null;
+  }
+  function speakScene(s){
+    if(!voiceOn || !started || !window.speechSynthesis) return;
+    try{
+      speechSynthesis.cancel();
+      var parts = s.chorus || [{t:(s.title?s.title+". ":"")+s.text, lang:s.lang}];
+      parts.forEach(function(p){
+        var u=new SpeechSynthesisUtterance(p.t);
+        u.lang=p.lang; u.pitch=s.pitch; u.rate=s.rate;
+        var v=pickVoice(p.lang); if(v) u.voice=v;
+        speechSynthesis.speak(u);
+      });
+    }catch(e){ /* no voice is fine — the text is the story */ }
+  }
+
+  function render(){
+    var s=SCENES[idx];
+    who.textContent=s.who;
+    title.style.display=s.title?"":"none";
+    if(s.title) title.textContent=s.title;
+    text.textContent=s.text;
+    gloss.textContent=s.gloss; gloss.hidden=!glossOn;
+    hint.textContent = idx===0 ? "tap to begin · ☀◐☾ · 1·2·3" :
+      (idx===SCENES.length-1 ? "↺ tap to begin again" : "tap · swipe · →");
+    doors.classList.toggle("show", idx===SCENES.length-1);
+    Array.prototype.forEach.call(dots.children,function(d,i){d.classList.toggle("on",i===idx);});
+    arch.classList.remove("knock");
+    if(idx===2||idx===3){ void arch.offsetWidth; arch.classList.add("knock"); }
+  }
+  function go(n){
+    idx=((n%SCENES.length)+SCENES.length)%SCENES.length;
+    if(reduced){ render(); speakScene(SCENES[idx]); return; }
+    card.classList.add("leaving");
+    setTimeout(function(){ render(); card.classList.remove("leaving"); speakScene(SCENES[idx]); },260);
+  }
+  function advance(){ if(!started){ started=true; speakScene(SCENES[idx]); return; } go(idx+1); }
+
+  /* ---- views: one story, three kit materials ---- */
+  var CARD_CLASS={daylight:"sb-sheet", dusk:"hmp-card hmp-card--glass", night:"df-caption"};
+  var TITLE_CLASS={daylight:"", dusk:"hmp-chrome hmp-display-l", night:"df-h-xl"};
+  function setView(v){
+    stage.setAttribute("data-theme",v);
+    card.className=CARD_CLASS[v]||"";
+    title.className=TITLE_CLASS[v]||"";
+    tape.hidden = v!=="daylight";
+    Array.prototype.forEach.call(document.querySelectorAll(".viewBtn"),function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-view")===v ? "true":"false");
+    });
+    try{ localStorage.setItem("mishmallow-view",v); }catch(e){}
+    if(!reduced){ veil.classList.remove("wash"); void veil.offsetWidth; veil.classList.add("wash"); }
+    padChord(v);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".viewBtn"),function(b){
+    b.addEventListener("click",function(ev){ev.stopPropagation();setView(b.getAttribute("data-view"));});
+  });
+  var savedView="night";
+  try{ savedView=localStorage.getItem("mishmallow-view")||"night"; }catch(e){}
+  if(["daylight","dusk","night"].indexOf(savedView)<0) savedView="night";
+
+  /* ---- synthesized tide pad, off by default ---- */
+  var actx=null, padNodes=null, padOn=false;
+  var CHORDS={daylight:[261.6,329.6,392], dusk:[220,277.2,329.6], night:[196,246.9,293.7]};
+  function padChord(v){
+    if(!padOn || !actx) return;
+    stopPad(true);
+    var g=actx.createGain(); g.gain.value=0; g.connect(actx.destination);
+    g.gain.linearRampToValueAtTime(0.045, actx.currentTime+1.6);
+    var oscs=(CHORDS[v]||CHORDS.night).map(function(f){
+      var o=actx.createOscillator(); o.type="sine"; o.frequency.value=f; o.connect(g); o.start(); return o;
+    });
+    var lfo=actx.createOscillator(), lg=actx.createGain();
+    lfo.frequency.value=0.07; lg.gain.value=0.02; lfo.connect(lg); lg.connect(g.gain); lfo.start();
+    padNodes={g:g,oscs:oscs,lfo:lfo};
+  }
+  function stopPad(keepCtx){
+    if(padNodes){ try{ padNodes.oscs.forEach(function(o){o.stop();}); padNodes.lfo.stop(); padNodes.g.disconnect(); }catch(e){} padNodes=null; }
+    if(!keepCtx && actx){ try{actx.close();}catch(e){} actx=null; }
+  }
+  document.getElementById("padBtn").addEventListener("click",function(ev){
+    ev.stopPropagation(); padOn=!padOn;
+    this.setAttribute("aria-pressed",padOn?"true":"false");
+    if(padOn){ try{ actx=new (window.AudioContext||window.webkitAudioContext)(); padChord(stage.getAttribute("data-theme")); }catch(e){ padOn=false; } }
+    else stopPad(false);
+  });
+
+  document.getElementById("voiceBtn").addEventListener("click",function(ev){
+    ev.stopPropagation(); voiceOn=!voiceOn;
+    this.setAttribute("aria-pressed",voiceOn?"true":"false");
+    if(!voiceOn && window.speechSynthesis){ try{speechSynthesis.cancel();}catch(e){} }
+    else if(voiceOn && started) speakScene(SCENES[idx]);
+  });
+  document.getElementById("glossBtn").addEventListener("click",function(ev){
+    ev.stopPropagation(); glossOn=!glossOn;
+    this.setAttribute("aria-pressed",glossOn?"true":"false");
+    gloss.hidden=!glossOn;
+  });
+  document.getElementById("fsBtn").addEventListener("click",function(ev){
+    ev.stopPropagation();
+    try{
+      if(document.fullscreenElement) document.exitFullscreen();
+      else document.documentElement.requestFullscreen();
+    }catch(e){}
+  });
+  document.getElementById("nextBtn").addEventListener("click",function(ev){ev.stopPropagation();advance();});
+  document.getElementById("prevBtn").addEventListener("click",function(ev){ev.stopPropagation();started=true;go(idx-1);});
+  doors.addEventListener("click",function(ev){ev.stopPropagation();});
+  stage.addEventListener("click",function(){ advance(); });
+
+  var tx=null,ty=null;
+  stage.addEventListener("touchstart",function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+  stage.addEventListener("touchend",function(e){
+    if(tx===null) return;
+    var dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
+    if(Math.abs(dx)>48 && Math.abs(dx)>Math.abs(dy)){ started=true; go(idx+(dx<0?1:-1)); }
+    tx=ty=null;
+  },{passive:true});
+
+  document.addEventListener("keydown",function(e){
+    if(e.key==="ArrowRight"||e.key===" "){ e.preventDefault(); advance(); }
+    else if(e.key==="ArrowLeft"){ started=true; go(idx-1); }
+    else if(e.key==="1") setView("daylight");
+    else if(e.key==="2") setView("dusk");
+    else if(e.key==="3") setView("night");
+    else if(e.key==="f"||e.key==="F") document.getElementById("fsBtn").click();
+  });
+
+  setView(savedView);
+  render();
+})();
+</script>
+</body>
+</html>
