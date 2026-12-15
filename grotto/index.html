@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sub T Grotto Library · shelves under the river</title>
+<meta name="description" content="The Sub T Grotto library — shelves under the river holding the era chain 1526, 1926, 1933, Mishmallow, Redeemer, Everfallen, in one flow.">
+<link rel="canonical" href="https://stevoblevo.github.io/grotto/">
+<meta property="og:title" content="Sub T Grotto Library">
+<meta property="og:description" content="Under the river, the library keeps what the rooms remember. A ticket never expires; a shelf never forgets.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://stevoblevo.github.io/grotto/">
+<meta name="theme-color" content="#071410">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🕳</text></svg>">
+<!--
+ SUB T GROTTO LIBRARY 2026-12-15 — Steven: "We in the sub T Grotto library yet?" "Yes, please do."
+ Real kits: ☀ Storeybrook 1.5.1 sb-washes/sb-sheet · ◐ Hypermetapunk 0.5.2 hmp-horizon/hmp-gridfloor/hmp-card--glass
+ ☾ Depthfield 2.5.1 df-world/df-caption
+ Keys 1·2·3 · f fullscreen · Esc hush · swipe lights · tap water seeds Conway glider
+ Sound synthesized. Voices tap-to-hear, never autoplay.
+-->
+<link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/bundle.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/bundle.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/bundle.css">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;overflow-x:hidden;transition:background .8s,color .8s;-webkit-tap-highlight-color:transparent}
+body[data-light=sun]{background:#e9f0e6;color:#1d2b26}body[data-light=dusk]{background:#17142e;color:#e8ecff}body[data-light=night]{background:#04100d;color:#d8f0e4}
+:focus-visible{outline:3px solid #7fe0c3;outline-offset:3px;border-radius:10px}
+.layer{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .9s}
+body[data-light=sun] #layerDay,body[data-light=dusk] #layerDusk,body[data-light=night] #layerNight{opacity:1}
+#layerDay .sb-washes{position:absolute;inset:0}#layerDusk .hmp-gridfloor{position:absolute;left:0;right:0;bottom:0;height:38%}
+#layerNight canvas.df-world{position:absolute;inset:0;width:100%;height:100%}
+#sky{position:fixed;inset:0;z-index:1;cursor:pointer}
+nav.bar{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:2px;max-width:calc(100vw - 16px);background:rgba(6,22,18,.6);backdrop-filter:blur(14px);border:1px solid rgba(140,240,205,.4);border-radius:999px;padding:5px 8px}
+nav.bar button{min-width:44px;min-height:44px;display:grid;place-items:center;border:0;background:transparent;color:#eafff4;font-size:18px;border-radius:999px;cursor:pointer}
+nav.bar button[aria-pressed=true]{background:rgba(127,224,195,.35)}
+main{position:relative;z-index:2;max-width:880px;margin:0 auto;padding:96px 18px 72px;pointer-events:none}
+main a,main button{pointer-events:auto}
+.glass{position:relative;background:rgba(200,245,225,.11);border:1px solid rgba(140,240,205,.4);backdrop-filter:blur(16px);border-radius:20px;padding:26px;margin:22px 0;box-shadow:0 18px 50px rgba(0,25,18,.3)}
+body[data-light=sun] .glass{background:rgba(255,255,255,.66)}
+h1{font-size:clamp(40px,9vw,80px);line-height:.96;margin:.12em 0}h2{font-size:clamp(24px,5vw,36px)}
+.era{letter-spacing:.3em;text-transform:uppercase;font-size:12px;opacity:.85}
+p{font-size:19px;line-height:1.65}.line{font-style:italic;font-size:23px}
+.arch{height:44px;margin:14px 0;border:2px solid rgba(140,240,205,.55);border-bottom:0;border-radius:999px 999px 0 0;box-shadow:0 -8px 30px rgba(127,224,195,.25) inset}
+.shelves{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:12px}
+.shelf{border:1px solid rgba(140,240,205,.45);border-bottom:6px solid rgba(180,130,80,.65);border-radius:14px 14px 6px 6px;padding:16px;background:rgba(0,25,18,.2);color:inherit;text-decoration:none;min-height:44px;display:block}
+body[data-light=sun] .shelf{background:rgba(255,255,255,.55)}
+.shelf b{font-size:21px;display:block;margin-bottom:6px}.shelf span{opacity:.88;line-height:1.45}
+.card{border:1px solid rgba(140,240,205,.45);border-radius:16px;padding:16px;background:rgba(0,25,18,.2);text-align:left;color:inherit;font:inherit;cursor:pointer;min-height:44px;width:100%}
+body[data-light=sun] .card{background:rgba(255,255,255,.55)}
+.rail{display:flex;flex-wrap:wrap;gap:8px}.rail a{color:inherit;text-decoration:none;border:1px solid rgba(140,240,205,.5);border-radius:999px;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;background:rgba(0,25,18,.2)}
+#gen{font-variant-numeric:tabular-nums;opacity:.85}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body data-light="night">
+<div class="layer" id="layerDay"><div class="sb-washes"><div class="sb-wash"></div><div class="sb-sun"></div></div></div>
+<div class="layer" id="layerDusk"><div class="hmp-horizon"></div><div class="hmp-gridfloor"></div></div>
+<div class="layer" id="layerNight"><canvas class="df-world" id="dfc"></canvas></div>
+<canvas id="sky" aria-label="Grotto water. Tap to seed a Conway glider lantern firefly."></canvas>
+<nav class="bar" aria-label="Lights">
+<button data-set="sun" aria-pressed="false" title="Daylight 1">☀</button>
+<button data-set="dusk" aria-pressed="false" title="Dusk 2">◐</button>
+<button data-set="night" aria-pressed="true" title="Night 3">☾</button>
+<button id="fs" title="Fullscreen f">⛶</button>
+<button id="hush" title="Hush Esc">⏹</button>
+</nav>
+<main>
+<section class="glass" data-skin>
+<p class="era">🕳 Sub T · grotto library</p>
+<h1>Under the river,<br>the shelves remember.</h1>
+<div class="arch"></div>
+<p class="line">A ticket never expires. A shelf never forgets.</p>
+<p>Down past the jazz lounge stairs, under the farmhouse floor, below Mishmallow's soft water — the grotto library keeps the afterimage of every choice the rooms ever made. A voice, a chair, a phrase, shelved in the order they were lived. Tap the water: origami lantern fireflies, Conway gliders, carry the catalogue from shelf to shelf.</p>
+<p id="gen">generation 0 · lanterns aloft</p>
+<button class="card" data-say="Welcome under the river. Every shelf here is a room that remembered you kindly." data-lang="en-IE">✿ Saelion, librarian of the threshold — tap to hear</button>
+</section>
+
+<section class="glass" data-skin>
+<p class="era">Ⅰ the era shelves</p><h2>Same vibe, same story, same names</h2>
+<div class="shelves">
+<a class="shelf" href="../after-image/"><b>🕯 1526</b><span>candle river room · lute · tiny seal cameo · seven frames, four expressions</span></a>
+<a class="shelf" href="../after-image/"><b>🎺 1926</b><span>jazz lounge by the river · LyNDA Muzak · say hi, say nah, the room shifts</span></a>
+<a class="shelf" href="../after-image/era/"><b>◐ 1933</b><span>Depression era · daydream, threshold, dream · the pawnshop that never closes</span></a>
+<a class="shelf" href="https://saelion-mishmallow.pages.dev/"><b>◎ Mishmallow</b><span>door without a handle · water remembers tomorrow · knock backwards</span></a>
+<a class="shelf" href="../redeemer/"><b>✦ Redeemer</b><span>keeper of pawn tickets · ♡ kindness ⇄ memory ♪ story told aloud</span></a>
+<a class="shelf" href="../everfallen/"><b>❄ Everfallen</b><span>icy love · full sky trail · we never board, we stay in the fall</span></a>
+<a class="shelf" href="../hypnogogia/"><b>☾ Hypnogogia</b><span>daydream, threshold, dream · surrendered details held in pledge</span></a>
+<a class="shelf" href="../cast/"><b>✦ The Cast</b><span>who lives on every shelf, in every era, under every light</span></a>
+</div>
+</section>
+
+<section class="glass" data-skin>
+<p class="era">Ⅱ the reading pool</p><h2>Check a memory out, kindly</h2>
+<p>Nothing here is checked out with money. Borrow a phrase, leave a kindness. Borrow a chair, leave a story told aloud. The grotto stamps your ticket in pepper-ginger warmth and a glider is born on the water.</p>
+<div class="shelves">
+<button class="card" data-price="kindness">♡ borrow with a kindness</button>
+<button class="card" data-price="memory swap">⇄ borrow with a memory swap</button>
+<button class="card" data-price="story told aloud">♪ borrow with a story</button>
+</div>
+<p id="stamped" aria-live="polite"></p>
+<button class="card" data-say="Nikada se ne ukrcavamo. Ostajemo u padu, zajedno, i biblioteka nas čuva." data-lang="sr-RS">≋ Sae, in Serbian — tap to hear<br><em>Nikada se ne ukrcavamo. Ostajemo u padu, zajedno, i biblioteka nas čuva.</em></button>
+</section>
+
+<section class="glass" data-skin>
+<p class="era">Ⅲ the deep shelf</p><h2>Older than the room itself</h2>
+<p>The lowest shelf is below the waterline and above reproach: table reads, booth frames, painted looks, spells pp→sfz, lantern games for Gabe. Durable for our agents, shelved where Claude, ChatGPT, Hermes and Grok can find the breadcrumbs — not publicized everywhere, just kept safe and findable.</p>
+<button class="card" data-say="May you be safe. May you be happy. May every shelf keep what you love until you return for it." data-lang="en-IE">♡ loving kindness — tap to hear</button>
+</section>
+
+<section class="glass" data-skin>
+<p class="era">◎ one flow</p>
+<div class="rail">
+<a href="https://saelion.co/">⌂ saelion.co</a>
+<a href="../hub/">◎ hub</a>
+<a href="https://saelion-mishmallow.pages.dev/">◎ mishmallow</a>
+<a href="https://saelion-mishmallow.pages.dev/spells/">✧ spells</a>
+<a href="https://saelion-mishmallow.pages.dev/gabe/">♡ for Gabe</a>
+<a href="../after-image/">🎺 after image</a>
+<a href="../after-image/era/">◐ 1933</a>
+<a href="../redeemer/">✦ redeemer</a>
+<a href="../everfallen/">❄ everfallen</a>
+<a href="../hypnogogia/">☾ hypnogogia</a>
+<a href="../cast/">✦ cast</a>
+<a href="https://saelion.co/slipwake">≋ slipwake</a>
+</div>
+</section>
+</main>
+<script>
+const body=document.body,lights=['sun','dusk','night'];
+function setLight(l){body.dataset.light=l;try{localStorage.setItem('grotto-light',l)}catch(e){}
+document.querySelectorAll('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===l));
+document.querySelectorAll('[data-skin]').forEach(s=>{s.classList.remove('sb-sheet','hmp-card','hmp-card--glass','df-caption');
+if(l==='sun')s.classList.add('sb-sheet');if(l==='dusk')s.classList.add('hmp-card','hmp-card--glass');if(l==='night')s.classList.add('df-caption');});}
+document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>setLight(b.dataset.set));
+try{const s=localStorage.getItem('grotto-light');if(lights.includes(s))setLight(s);else setLight('night')}catch(e){setLight('night')}
+addEventListener('keydown',e=>{if(e.key>='1'&&e.key<='3')setLight(lights[+e.key-1]);
+if(e.key==='f'||e.key==='F')toggleFs();if(e.key==='Escape')hush();});
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;tx=null;
+if(Math.abs(d)>70){let i=lights.indexOf(body.dataset.light);i=(i+(d<0?1:2))%3;setLight(lights[i]);}},{passive:true});
+function toggleFs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
+document.getElementById('fs').onclick=toggleFs;
+function hush(){try{speechSynthesis.cancel()}catch(e){}}
+document.getElementById('hush').onclick=hush;
+document.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>{try{
+const u=new SpeechSynthesisUtterance(b.dataset.say);u.lang=b.dataset.lang;u.rate=.88;u.pitch=.92;
+const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith(b.dataset.lang.slice(0,2)));if(v)u.voice=v;
+speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}});
+let AC=null;function tone(f){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();
+const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.type='sine';
+g.gain.setValueAtTime(.14,AC.currentTime);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+1.1);
+o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+1.15);}catch(e){}}
+const cv=document.getElementById('sky'),ctx=cv.getContext('2d');
+let W,H,cell=18,cols,rows,grid=new Set(),gen=0,trail=[];
+const key=(x,y)=>x+','+y;
+function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;cols=Math.ceil(W/cell);rows=Math.ceil(H/cell);}
+resize();addEventListener('resize',resize);
+function glider(x,y){[[1,0],[2,1],[0,2],[1,2],[2,2]].forEach(([a,b])=>grid.add(key((x+a+cols)%cols,(y+b+rows)%rows)));}
+for(let i=0;i<7;i++)glider(Math.floor(Math.random()*cols*.8),Math.floor(Math.random()*rows*.6));
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function step(){const n=new Map();grid.forEach(k=>{const[x,y]=k.split(',').map(Number);
+for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){if(!a&&!b)continue;const kk=key((x+a+cols)%cols,(y+b+rows)%rows);n.set(kk,(n.get(kk)||0)+1);}});
+const next=new Set();n.forEach((c,k)=>{if(c===3||(c===2&&grid.has(k)))next.add(k);});
+grid=next;gen++;if(grid.size<8)glider(Math.floor(Math.random()*cols*.8),2);
+document.getElementById('gen').textContent='generation '+gen+' · '+grid.size+' lantern cells aloft';}
+function draw(){ctx.clearRect(0,0,W,H);
+trail.push(new Set(grid));if(trail.length>14)trail.shift();
+trail.forEach((g,i)=>{ctx.globalAlpha=.05+.5*(i/trail.length);ctx.fillStyle='#9ff0d2';
+g.forEach(k=>{const[x,y]=k.split(',').map(Number);const px=x*cell,py=y*cell;
+ctx.beginPath();ctx.moveTo(px+cell/2,py+2);ctx.lineTo(px+cell-2,py+cell-2);ctx.lineTo(px+2,py+cell-2);ctx.closePath();ctx.fill();});});
+ctx.globalAlpha=1;}
+draw();
+if(!reduced)setInterval(()=>{step();draw();},240);
+cv.addEventListener('pointerdown',e=>{glider(Math.floor(e.clientX/cell)-1,Math.floor(e.clientY/cell)-1);tone(740);draw();});
+document.querySelectorAll('[data-price]').forEach((b,i)=>b.onclick=()=>{
+glider(Math.floor(cols/2)+i*4,3);tone([523,659,784][i]);draw();
+document.getElementById('stamped').textContent='♡ stamped — borrowed with a '+b.dataset.price+'. A glider is born on the reading pool.';});
+</script></body></html>
