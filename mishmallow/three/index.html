@@ -236,6 +236,32 @@
     #card,.layer,#stage{transition:none!important}
   }
 </style>
+<!-- BEST-PASS 2026-12-15 -->
+<meta property="og:title" content="Mishmallow · Three — tomorrow remembered">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://stevoblevo.github.io/mishmallow/three/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#17101f">
+<link rel="preconnect" href="https://stevoblevo.github.io">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>◎</text></svg>">
+<style>
+/* BEST-PASS 2026-12-15 — polish layer (a11y, voice UX, pepper thread) */
+::selection{background:#ffb48a;color:#2a1408}
+:focus-visible{outline:3px solid #ff8a5c!important;outline-offset:3px;border-radius:10px}
+button,a{-webkit-tap-highlight-color:transparent}
+#rail a,#ribbon a,.bar button{min-height:44px;display:inline-flex;align-items:center}
+h1,h2,#title{text-wrap:balance}
+#text,.door-card p{line-height:1.65}
+#bestProgress{position:fixed;top:0;left:0;height:3px;width:0;z-index:9998;background:linear-gradient(90deg,#5ef2b8,#ffb48a,#ff6b6b);transition:width .6s cubic-bezier(.22,1,.36,1);pointer-events:none}
+#bestLive{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#bestHelp{position:fixed;inset:auto 12px 12px auto;z-index:9999;max-width:min(340px,calc(100vw - 24px));padding:16px 18px;border-radius:18px;background:rgba(18,12,20,.82);color:#fff7ee;backdrop-filter:blur(14px);border:1px solid rgba(255,180,138,.45);font:15px/1.7 Georgia,serif;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+#bestHelp[hidden]{display:none}
+#bestHelp b{color:#ffb48a}
+body[data-speaking="1"] #voiceBtn{box-shadow:0 0 0 3px rgba(255,138,92,.75),0 0 22px rgba(255,138,92,.55)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media (forced-colors:active){#bestProgress{background:Highlight}#bestHelp{border:1px solid CanvasText}}
+</style>
+<!-- /BEST-PASS -->
 </head>
 <body>
 <div id="stage" data-theme="dusk">
@@ -794,5 +820,42 @@
   render();
 })();
 </script>
+<!-- BEST-PASS -->
+<script>
+(function(){try{
+ var bar=document.createElement('div');bar.id='bestProgress';bar.setAttribute('aria-hidden','true');document.body.appendChild(bar);
+ var live=document.createElement('div');live.id='bestLive';live.setAttribute('aria-live','polite');document.body.appendChild(live);
+ var help=document.createElement('div');help.id='bestHelp';help.hidden=true;help.setAttribute('role','dialog');help.setAttribute('aria-label','Keys and gestures');
+ help.innerHTML='<b>≋ keys</b><br>→ / space next · ← back<br><b>1·2·3</b> ☀◐☾ lights · <b>f</b> fullscreen<br><b>?</b> this card · <b>Esc</b> hush / close<br>swipe ↔ scenes · tap 🔊 voices';
+ document.body.appendChild(help);
+ document.querySelectorAll('img').forEach(function(im,i){im.decoding='async';if(i>0&&!im.loading)im.loading='lazy';});
+ document.querySelectorAll('a[target="_blank"]').forEach(function(a){a.rel='noopener noreferrer';});
+ document.querySelectorAll('button:not([aria-label])').forEach(function(b){var t=(b.title||b.textContent||'').trim();if(t)b.setAttribute('aria-label',t);});
+ /* scene progress + announcement from dots/title (Mishmallow), scroll (landing) */
+ function sync(){
+   var dots=document.querySelectorAll('#dots > *');
+   if(dots.length){var on=0;dots.forEach(function(d,i){if(d.classList.contains('on')||d.classList.contains('here')||d.getAttribute('aria-current'))on=i;});
+     bar.style.width=((on+1)/dots.length*100)+'%';
+     var t=document.getElementById('title');if(t&&live.dataset.v!==t.textContent){live.dataset.v=t.textContent;live.textContent='Scene '+(on+1)+' of '+dots.length+'. '+t.textContent;}}
+   else{var h=document.documentElement;var max=h.scrollHeight-innerHeight;bar.style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%';}
+ }
+ new MutationObserver(sync).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class'],childList:true});
+ addEventListener('scroll',sync,{passive:true});sync();
+ /* voice UX: speaking state, hush on hide/Esc */
+ if(window.speechSynthesis&&!speechSynthesis.__best){var sp=speechSynthesis.speak.bind(speechSynthesis);speechSynthesis.__best=1;
+   speechSynthesis.speak=function(u){document.body.dataset.speaking='1';var done=function(){document.body.dataset.speaking='0';};
+     if(u){var oe=u.onend,or=u.onerror;u.onend=function(e){done();oe&&oe(e);};u.onerror=function(e){done();or&&or(e);};}
+     return sp(u);};}
+ function hush(){try{speechSynthesis.cancel();}catch(e){}document.body.dataset.speaking='0';}
+ document.addEventListener('visibilitychange',function(){if(document.hidden)hush();});
+ addEventListener('pagehide',hush);
+ document.addEventListener('keydown',function(e){
+   if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;
+   if(e.key==='?'){help.hidden=!help.hidden;}
+   else if(e.key==='Escape'){if(!help.hidden)help.hidden=true;else hush();}
+ });
+}catch(e){}})();
+</script>
+<!-- /BEST-PASS -->
 </body>
 </html>
