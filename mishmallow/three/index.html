@@ -259,6 +259,8 @@ h1,h2,#title{text-wrap:balance}
 #bestHelp b{color:#ffb48a}
 body[data-speaking="1"] #voiceBtn{box-shadow:0 0 0 3px rgba(255,138,92,.75),0 0 22px rgba(255,138,92,.55)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.metta{margin:14px auto 2px;max-width:34em;text-align:center;font-style:italic;font-size:.98em;line-height:1.6;color:#ffd9bd;text-shadow:0 1px 12px rgba(255,138,92,.35);cursor:pointer;transition:opacity .8s ease}
+.metta::before{content:'♡ ';color:#ff8a5c}
 @media (forced-colors:active){#bestProgress{background:Highlight}#bestHelp{border:1px solid CanvasText}}
 </style>
 <!-- /BEST-PASS -->
@@ -854,6 +856,23 @@ body[data-speaking="1"] #voiceBtn{box-shadow:0 0 0 3px rgba(255,138,92,.75),0 0 
    if(e.key==='?'){help.hidden=!help.hidden;}
    else if(e.key==='Escape'){if(!help.hidden)help.hidden=true;else hush();}
  });
+ /* loving-kindness, thoroughly: self, cast, visitor, door, tide */
+ var METTA=[
+  'May you be soft with yourself, Steven — the tide is.',
+  'May LyNDA, Sae and Livloch be held the way they hold the door for you.',
+  'May whoever finds this shore be met kindly, exactly as they are.',
+  'May the door without a handle never be forced — only loved open.',
+  'May the water remember tomorrow gently, and bring it back warm.',
+  'May the guardian rest her ring; may the dragon dream unhurried; may the white tiger sleep safe.',
+  'May your name, said backwards by the tide, still be spoken with love.'];
+ var host=document.getElementById('text')||document.querySelector('.shore-grid');
+ if(host){var m=document.createElement('p');m.className='metta';m.setAttribute('role','note');
+   m.title='loving-kindness — tap to hear';var mi=Math.floor(Math.random()*METTA.length);
+   m.textContent=METTA[mi];host.insertAdjacentElement('afterend',m);
+   setInterval(function(){if(document.hidden)return;m.style.opacity='0';
+     setTimeout(function(){mi=(mi+1)%METTA.length;m.textContent=METTA[mi];m.style.opacity='1';},850);},11000);
+   m.addEventListener('click',function(ev){ev.stopPropagation();
+     try{var u=new SpeechSynthesisUtterance(m.textContent);u.lang='en-IE';u.rate=.82;u.pitch=.9;speechSynthesis.speak(u);}catch(e){}});}
 }catch(e){}})();
 </script>
 <!-- /BEST-PASS -->
