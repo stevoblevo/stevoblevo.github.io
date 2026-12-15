@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>For Gabe · Mishmallow Games</title><meta name="description" content="For Gabe — Mishmallow games, loving kindness, knock backwards, light the lanterns.">
+<style>body{margin:0;font-family:Georgia,serif;background:linear-gradient(160deg,#fdf6ec,#e8f6f0 55%,#1b2340);color:#223;min-height:100vh}
+main{max-width:720px;margin:auto;padding:6vh 20px}h1{font-weight:400;font-size:clamp(2rem,8vw,3.4rem)} .glass{background:rgba(255,255,255,.55);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.7);border-radius:24px;padding:22px;margin:18px 0}
+a{color:#0b6b57}.lanterns{display:flex;gap:10px;flex-wrap:wrap}button{font-size:2rem;border:0;background:rgba(255,255,255,.6);border-radius:50%;width:64px;height:64px;cursor:pointer;opacity:.45}button.lit{opacity:1;box-shadow:0 0 24px #ffd98a}
+nav a{margin-right:14px;font-size:1.1rem}</style></head><body><main>
+<p>◎ Mishmallow · games</p><h1>For Gabe ♡</h1>
+<p>May you be safe. May you be happy. May the tide remember you kindly tomorrow.</p>
+<section class="glass"><h2>🏮 Light the seven lanterns</h2><p id="msg">Tap each lantern. pp → sfz, soft to bright.</p><div class="lanterns" id="l"></div></section>
+<section class="glass"><h2>Play</h2><p>
+<a href="../spells/">✧ Spell Series — knock game · tide-name · cast pp→sfz · secret Ⅷ</a><br><br>
+<a href="../">Ⅰ Mishmallow</a> · <a href="../two/">Ⅱ all and every</a> · <a href="../three/">Ⅲ tomorrow remembered</a><br><br>
+<a href="https://saelion.co/slipwake">≋ Slipwake — the tomorrow tide</a> · <a href="https://stevoblevo.github.io/hub/">◆ all doors</a> · <a href="https://saelion.co/">⌂ saelion.co</a></p></section>
+<nav><a href="../">◎</a><a href="../spells/">✧</a><a href="https://saelion.co/">⌂</a></nav>
+<script>let n=0;const L=document.getElementById('l'),M=document.getElementById('msg');
+for(let i=0;i<7;i++){let b=document.createElement('button');b.textContent='🏮';b.setAttribute('aria-label','lantern '+(i+1));
+b.onclick=()=>{if(b.classList.contains('lit'))return;b.classList.add('lit');n++;
+try{let a=new(window.AudioContext||webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=392*Math.pow(1.122,n);g.gain.value=.04+.02*n;o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.5)}catch(e){}
+M.textContent=n<7?('♡ '+n+' of 7 lit — keep going, Gabe'):'✧ sfz — all seven lit. For Gabe, with loving kindness. Knock three times backwards at the spells door for a surprise.'};
+L.appendChild(b)}</script></main></body></html>
