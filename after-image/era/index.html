@@ -1,0 +1,106 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>After Image · The Depression Era — immersion</title>
+<meta name="description" content="1930s noir immersion: LyNDA, Sae, Livloch, Jens, Suda. Daydream, threshold, dream. Origami lantern fireflies, Conway gliders.">
+<link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/bundle.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/bundle.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/bundle.css">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Georgia,serif;overflow-x:hidden;transition:background .8s,color .8s}
+body[data-light=sun]{background:#efe3c8;color:#2a2118}body[data-light=dusk]{background:#1a1420;color:#f0e2d0}body[data-light=night]{background:#07090f;color:#dfe8e2}
+#flies{position:fixed;inset:0;pointer-events:none;z-index:1}
+nav{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:4px;align-items:center;background:rgba(20,16,12,.55);backdrop-filter:blur(14px);border:1px solid rgba(255,220,170,.35);border-radius:999px;padding:6px 10px}
+nav button,nav a{min-width:44px;min-height:44px;display:grid;place-items:center;border:0;background:transparent;color:#ffe9c4;font-size:18px;text-decoration:none;border-radius:999px;cursor:pointer}
+nav button[aria-pressed=true]{background:rgba(255,194,26,.3)}
+main{position:relative;z-index:2;max-width:860px;margin:0 auto;padding:96px 18px 80px}
+.glass{background:rgba(255,248,230,.12);border:1px solid rgba(255,220,170,.35);backdrop-filter:blur(16px);border-radius:20px;padding:26px;margin:22px 0;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+body[data-light=sun] .glass{background:rgba(255,252,240,.65)}
+h1{font-size:clamp(38px,9vw,76px);line-height:.95;margin:.2em 0;letter-spacing:.01em}
+h2{font-size:clamp(24px,5vw,36px);margin:.2em 0}.glyph{font-size:30px}.era{letter-spacing:.35em;text-transform:uppercase;font-size:12px;opacity:.8}
+p{font-size:19px;line-height:1.65}.line{font-style:italic}
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.card{border:1px solid rgba(255,220,170,.4);border-radius:16px;padding:16px;background:rgba(0,0,0,.14)}
+button.voice{min-height:44px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;padding:8px 16px;cursor:pointer;font:inherit}
+.metta{text-align:center;opacity:.9}.rail{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.rail a{color:inherit;min-height:44px;display:grid;place-items:center;padding:0 14px;border:1px solid rgba(255,220,170,.45);border-radius:999px;text-decoration:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:focus-visible{outline:3px solid #ffc21a;outline-offset:2px}
+</style></head>
+<body data-light="dusk"><canvas id="flies" aria-hidden="true"></canvas>
+<nav aria-label="lights and doors">
+<button data-set="sun" aria-pressed="false" title="☀ daydream · Storeybrook 1.5.1">☀</button>
+<button data-set="dusk" aria-pressed="true" title="◐ threshold · Hypermetapunk 0.5.2">◐</button>
+<button data-set="night" aria-pressed="false" title="☾ dream · Depthfield 2.5.1">☾</button>
+<button id="fs" title="fullscreen">⛶</button><button id="hush" title="hush voices">⏹</button>
+<a href="../" title="After Image">◑</a><a href="https://saelion.co/" title="home">⌂</a>
+</nav>
+<main>
+<section class="glass sb-sheet"><div class="sb-tape sb-tape--tl"></div><div class="era">After Image · 1933</div>
+<h1>The Depression Era</h1><p class="line">Breadlines and ballrooms. A city holding its breath — and five people who hum in different tongues, keeping the lanterns lit.</p>
+<p>Tap a voice. Switch the light: ☀ daydream, ◐ threshold, ☾ dream. The origami lantern fireflies are Conway gliders — little fliers, alive by rule, kind by choice.</p>
+<p class="metta">♡ <span id="metta">May you be safe in hard years.</span></p></section>
+
+<section class="glass" id="daydream"><div class="glyph">☀</div><h2>Ⅰ Daydream — LyNDA</h2>
+<p>LyNDA (Linda Hu) keeps a ledger of small mercies in a noodle shop that never closes. In the daydream the soup is always hot and nobody's name is called by a debt collector.</p>
+<p class="line" lang="ru">«Мы переживём. По одной ложке, по одному утру.»</p>
+<button class="voice" data-say="Мы переживём. По одной ложке, по одному утру." data-lang="ru-RU">✿ hear LyNDA</button></section>
+
+<section class="glass" id="threshold"><div class="glyph">◐</div><h2>Ⅱ Threshold — Sae &amp; Jens</h2>
+<p>Sae guards the doorway between the speakeasy and the street. Jens — white-silver hair, rose-gold cufflinks — translates between states: French for the band, Cantonese for the kitchen, German for the ledger, Kiwi English for the joke that saves the night.</p>
+<p class="line" lang="sr">„Vrata se ne zaključavaju za prijatelje.“</p>
+<button class="voice" data-say="Vrata se ne zaključavaju za prijatelje." data-lang="sr-RS">≋ hear Sae</button>
+<button class="voice" data-say="朋友嘅門，永遠唔鎖。" data-lang="yue-Hant-HK">◐ hear Jens</button></section>
+
+<section class="glass" id="dream"><div class="glyph">☾</div><h2>Ⅲ Dream — Livloch &amp; Suda</h2>
+<p>Livloch, the Empress inverted in obsidian glass, dreams the city fed. Suda Rimba — Dayang Mali — walks her white tiger, a real animal, white as first snow, past the shuttered bank. In the dream, the bank is a garden.</p>
+<p class="line" lang="yue">「夢入面，人人有飯食。」</p>
+<button class="voice" data-say="夢入面，人人有飯食。" data-lang="yue-Hant-HK">☾ hear Livloch</button>
+<button class="voice" data-say="May the tiger walk beside you, and may the garden remember your name." data-lang="en-IE">🐅 hear Suda's shore</button></section>
+
+<section class="glass"><h2>The cast, era-true</h2><div class="cast">
+<div class="card"><b>LyNDA</b><br>ledger of mercies</div><div class="card"><b>Sae</b><br>threshold guardian</div>
+<div class="card"><b>Livloch</b><br>Empress, card eight</div><div class="card"><b>Jens</b><br>translator between states</div>
+<div class="card"><b>Suda Rimba</b><br>Dayang Mali · white tiger</div><div class="card"><b>Saelion</b><br>Guardian Flow, mint</div>
+</div></section>
+
+<section class="glass"><h2>✦ Lantern fireflies</h2><p>Origami lanterns folded from ration cards, drifting as Conway's Life gliders — five cells, eternal motion. Tap the sky: a new glider is born where you touch.</p>
+<button class="voice" id="seed">✦ seed a glider</button> <span id="gen" aria-live="polite"></span></section>
+
+<section class="glass"><nav class="rail" style="position:static;transform:none;background:none;border:0;backdrop-filter:none">
+<a href="https://saelion.co/">⌂ saelion.co</a><a href="../">◑ after image</a><a href="../../hypnogogia/">☾ hypnogogia</a>
+<a href="https://saelion-mishmallow.pages.dev/">◎ mishmallow</a><a href="https://saelion-mishmallow.pages.dev/spells/">✧ spells</a>
+<a href="../../hub/">◎ hub</a><a href="../../cast/">✦ cast</a><a href="https://saelion.co/slipwake">≋ slipwake</a>
+</nav><p class="metta">♡ loving kindness, thoroughly — even in 1933. Especially in 1933.</p></section>
+</main>
+<script>
+const b=document.body,metta=["May you be safe in hard years.","May you be fed, and may you feed another.","May the lantern find your window.","May tomorrow remember you kindly."];
+let mi=0;setInterval(()=>{mi=(mi+1)%metta.length;document.getElementById('metta').textContent=metta[mi]},11000);
+function setLight(l){b.dataset.light=l;document.querySelectorAll('[data-set]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.set===l));try{localStorage.setItem('ai-era-light',l)}catch(e){}}
+document.querySelectorAll('[data-set]').forEach(x=>x.onclick=()=>setLight(x.dataset.set));
+try{const s=localStorage.getItem('ai-era-light');if(s)setLight(s)}catch(e){}
+addEventListener('keydown',e=>{if(e.key==='1')setLight('sun');if(e.key==='2')setLight('dusk');if(e.key==='3')setLight('night');if(e.key==='Escape')speechSynthesis.cancel()});
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)<60)return;const order=['sun','dusk','night'];let i=order.indexOf(b.dataset.light);i=(i+(d<0?1:2))%3;setLight(order[i])},{passive:true});
+document.getElementById('fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+document.getElementById('hush').onclick=()=>speechSynthesis.cancel();
+function speak(t,lang){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang;u.rate=.88;u.pitch=.92;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith(lang.split('-')[0]));if(v)u.voice=v;speechSynthesis.speak(u)}
+document.querySelectorAll('[data-say]').forEach(x=>x.onclick=()=>speak(x.dataset.say,x.dataset.lang));
+/* Conway gliders as origami lantern fireflies */
+const c=document.getElementById('flies'),ctx=c.getContext('2d');let W,H,cell=14,cols,rows,grid,gen=0;
+const GLIDER=[[0,1],[1,2],[2,0],[2,1],[2,2]];
+function resize(){W=c.width=innerWidth;H=c.height=innerHeight;cols=Math.ceil(W/cell);rows=Math.ceil(H/cell);grid=new Set();for(let i=0;i<7;i++)seed(Math.random()*cols|0,Math.random()*rows|0)}
+function seed(x,y){GLIDER.forEach(([dx,dy])=>grid.add(((x+dx)%cols)+','+((y+dy)%rows)))}
+function step(){const n=new Map();grid.forEach(k=>{const[x,y]=k.split(',').map(Number);for(let dx=-1;dx<2;dx++)for(let dy=-1;dy<2;dy++){if(!dx&&!dy)continue;const kk=((x+dx+cols)%cols)+','+((y+dy+rows)%rows);n.set(kk,(n.get(kk)||0)+1)}});
+const next=new Set();n.forEach((v,k)=>{if(v===3||(v===2&&grid.has(k)))next.add(k)});grid=next;gen++;
+if(grid.size<25)seed(Math.random()*cols|0,Math.random()*rows|0);
+document.getElementById('gen').textContent='generation '+gen+' · '+grid.size+' lanterns';draw()}
+function draw(){ctx.clearRect(0,0,W,H);const night=b.dataset.light!=='sun';
+grid.forEach(k=>{const[x,y]=k.split(',').map(Number),px=x*cell+cell/2,py=y*cell+cell/2;
+const g=ctx.createRadialGradient(px,py,0,px,py,cell*1.6);
+g.addColorStop(0,night?'rgba(255,210,120,.95)':'rgba(255,160,60,.8)');g.addColorStop(1,'rgba(255,180,80,0)');
+ctx.fillStyle=g;ctx.beginPath();ctx.arc(px,py,cell*1.6,0,7);ctx.fill();
+ctx.fillStyle=night?'#ffe9b0':'#b35c1e';ctx.save();ctx.translate(px,py);ctx.rotate((x+y)%4*Math.PI/2);
+ctx.beginPath();ctx.moveTo(0,-5);ctx.lineTo(4,4);ctx.lineTo(-4,4);ctx.closePath();ctx.fill();ctx.restore()})}
+resize();addEventListener('resize',resize);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduced){draw()}else{setInterval(step,420)}
+document.getElementById('seed').onclick=()=>{seed(Math.random()*cols|0,Math.random()*rows|0);draw()};
+addEventListener('pointerdown',e=>{if(e.target.closest('button,a,nav'))return;seed(e.clientX/cell|0,e.clientY/cell|0);draw()});
+</script></body></html>
