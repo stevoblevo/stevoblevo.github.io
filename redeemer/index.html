@@ -1,103 +1,199 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Redeemer · a Saelion plan</title>
 <meta name="description" content="Keeper of the pawn tickets nobody could afford to claim. After Image, Mishmallow, Hypnogogia. Nothing pawned in sorrow is lost for good.">
+<link rel="canonical" href="https://stevoblevo.github.io/redeemer/">
+<meta property="og:title" content="The Redeemer · a Saelion plan">
+<meta property="og:description" content="Keeper of the pawn tickets nobody could afford to claim. Tickets never expire. Nothing pawned in sorrow is lost for good.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://stevoblevo.github.io/redeemer/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="The Redeemer · a Saelion plan">
+<meta name="twitter:description" content="Keeper of the pawn tickets nobody could afford to claim. Tickets never expire.">
+<meta name="theme-color" content="#1c1424">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✦</text></svg>">
+<link rel="preconnect" href="https://stevoblevo.github.io">
+<!--
+  THE REDEEMER — full-shine pass 2026-12-15 (staged, not live until pushed)
+  Fictional office, not a deity: keeper of pawn tickets. Tickets never expire.
+  Real kits, not imitation:
+  · ☀ DAYLIGHT = Storeybrook 1.5.1 — sb-washes/sb-wash/sb-sun, sb-sheet, sb-tape, sb-btn, sb-chip, sb-seal
+  · ◐ DUSK     = Hypermetapunk 0.5.2 — hmp-horizon, hmp-sun, hmp-gridfloor, hmp-card--glass, hmp-chrome, hmp-btn, hmp-ticker
+  · ☾ NIGHT    = Depthfield 2.5.1 — df-world canvas, df-caption, df-door, df-btn, df-hudchip
+  Keys 1·2·3 lights · f fullscreen · ? help · Esc hush · swipe ↔ lights
+  Sound synthesized only. Voices tap-to-hear, never autoplay.
+-->
 <link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/bundle.css">
 <link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/bundle.css">
 <link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/bundle.css">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;overflow-x:hidden;transition:background .8s,color .8s}
-body[data-light=sun]{background:#f3e7cb;color:#2a2118}body[data-light=dusk]{background:#1c1424;color:#f2e3cd}body[data-light=night]{background:#070a10;color:#dfe9e1}
-#flies{position:fixed;inset:0;pointer-events:none;z-index:1}
-nav{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:4px;background:rgba(20,16,12,.55);backdrop-filter:blur(14px);border:1px solid rgba(255,220,170,.35);border-radius:999px;padding:6px 10px}
-nav button,nav a{min-width:44px;min-height:44px;display:grid;place-items:center;border:0;background:transparent;color:#ffe9c4;font-size:18px;text-decoration:none;border-radius:999px;cursor:pointer}
-nav button[aria-pressed=true]{background:rgba(255,194,26,.3)}
-main{position:relative;z-index:2;max-width:860px;margin:0 auto;padding:100px 18px 80px}
-.glass{background:rgba(255,248,230,.12);border:1px solid rgba(255,220,170,.35);backdrop-filter:blur(16px);border-radius:20px;padding:26px;margin:22px 0}
-body[data-light=sun] .glass{background:rgba(255,252,240,.66)}
-h1{font-size:clamp(40px,9vw,78px);line-height:.95;margin:.15em 0}h2{font-size:clamp(24px,5vw,36px);margin:.2em 0}
-.era{letter-spacing:.35em;text-transform:uppercase;font-size:12px;opacity:.8}p{font-size:19px;line-height:1.65}.line{font-style:italic}
-.ticket{border:1.5px dashed rgba(255,205,130,.7);border-radius:14px;padding:18px;margin:14px 0;background:rgba(0,0,0,.12)}
-.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.card{border:1px solid rgba(255,220,170,.4);border-radius:16px;padding:16px;background:rgba(0,0,0,.14)}
-button.voice{min-height:44px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;padding:8px 16px;cursor:pointer;font:inherit}
-.metta{text-align:center;opacity:.92}.rail{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.rail a{color:inherit;min-height:44px;display:grid;place-items:center;padding:0 14px;border:1px solid rgba(255,220,170,.4);border-radius:999px;text-decoration:none}
-:focus-visible{outline:2px solid #ffc21a;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Georgia,serif;overflow-x:hidden;transition:background .8s,color .8s;-webkit-tap-highlight-color:transparent}
+body[data-light=sun]{background:#f3e7cb;color:#2a2118}
+body[data-light=dusk]{background:#1c1424;color:#f2e3cd}
+body[data-light=night]{background:#070a10;color:#dfe9e1}
+::selection{background:#ffb48a;color:#2a1408}
+:focus-visible{outline:3px solid #ff8a5c;outline-offset:3px;border-radius:10px}
+.layer{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .9s}
+body[data-light=sun] #layerDay,body[data-light=dusk] #layerDusk,body[data-light=night] #layerNight{opacity:1}
+#layerDay .sb-washes{position:absolute;inset:0}
+#layerDusk .hmp-gridfloor{position:absolute;left:0;right:0;bottom:0;height:38%}
+#layerNight canvas.df-world{position:absolute;inset:0;width:100%;height:100%}
+#flies{position:fixed;inset:0;z-index:1;pointer-events:none}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:60;background:linear-gradient(90deg,#5ef2b8,#ffb48a,#ff6b6b);transition:width .4s;pointer-events:none}
+nav.bar{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:2px;max-width:calc(100vw - 16px);background:rgba(20,16,12,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,220,170,.35);border-radius:999px;padding:5px 8px}
+nav.bar button{min-width:44px;min-height:44px;display:grid;place-items:center;border:0;background:transparent;color:#ffe9c4;font-size:18px;border-radius:999px;cursor:pointer}
+nav.bar button[aria-pressed=true]{background:rgba(255,194,26,.32)}
+main{position:relative;z-index:2;max-width:860px;margin:0 auto;padding:96px 18px 72px}
+.glass{position:relative;background:rgba(255,248,230,.12);border:1px solid rgba(255,220,170,.35);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:20px;padding:26px;margin:22px 0;box-shadow:0 18px 50px rgba(0,0,0,.22)}
+body[data-light=sun] .glass{background:rgba(255,252,240,.68)}
+/* kit card skin per light — class swapped in JS, layout stays ours */
+.glass.sb-sheet,.glass.hmp-card,.glass.df-caption{margin:22px 0}
+h1{font-size:clamp(40px,9vw,78px);line-height:.95;margin:.15em 0;text-wrap:balance}
+h2{font-size:clamp(24px,5vw,36px);margin:.2em 0;text-wrap:balance}
+.era{letter-spacing:.32em;text-transform:uppercase;font-size:12px;opacity:.85}
+p{font-size:19px;line-height:1.65}.line{font-style:italic;font-size:22px}
+.ticket{position:relative;border:1.5px dashed rgba(255,205,130,.75);border-radius:14px;padding:18px;margin:14px 0;background:rgba(0,0,0,.14);overflow:hidden}
+body[data-light=sun] .ticket{background:rgba(255,255,255,.45)}
+.stamp{position:absolute;right:14px;top:50%;transform:translateY(-50%) rotate(-14deg) scale(2.4);font-size:54px;color:#ff6b6b;opacity:0;pointer-events:none;text-shadow:0 0 18px rgba(255,107,107,.55)}
+.stamp.on{opacity:.92;transform:translateY(-50%) rotate(-14deg) scale(1);transition:transform .28s cubic-bezier(.2,1.6,.4,1),opacity .2s}
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px}
+.card{border:1px solid rgba(255,220,170,.4);border-radius:16px;padding:16px;background:rgba(0,0,0,.14);text-align:left;color:inherit;font:inherit;cursor:pointer;min-height:44px}
+body[data-light=sun] .card{background:rgba(255,255,255,.5)}
+.card[aria-pressed=true]{border-color:#ff8a5c;box-shadow:0 0 0 2px rgba(255,138,92,.6),0 0 24px rgba(255,138,92,.35)}
+.card h3{margin:.1em 0}.card p{font-size:16px;margin:.3em 0}
+button.voice{min-height:44px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;padding:8px 16px;cursor:pointer;font:inherit;margin:4px 4px 4px 0}
+body[data-speaking="1"] button.voice{box-shadow:0 0 0 3px rgba(255,138,92,.55)}
+.metta{text-align:center;opacity:.94;font-style:italic;cursor:pointer;min-height:44px;display:grid;place-items:center}
+.rail{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px 0 6px}
+.rail a{color:inherit;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid rgba(255,220,170,.45);border-radius:999px;text-decoration:none;background:rgba(0,0,0,.14);backdrop-filter:blur(10px)}
+body[data-light=sun] .rail a{background:rgba(255,252,240,.6)}
+.ticker-wrap{margin:22px 0 0;border-radius:999px;overflow:hidden}
+#help{position:fixed;inset:auto 12px 12px auto;z-index:70;max-width:min(340px,calc(100vw - 24px));padding:16px 18px;border-radius:18px;background:rgba(18,12,20,.86);color:#fff7ee;backdrop-filter:blur(14px);border:1px solid rgba(255,180,138,.45);font:15px/1.7 Georgia,serif;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+#help[hidden]{display:none}#help b{color:#ffb48a}
+#live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:480px){main{padding:88px 14px 60px}.glass{padding:20px 16px}p{font-size:18px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation-duration:.01ms!important;animation-iteration-count:1!important}html{scroll-behavior:auto}}
+@media (forced-colors:active){#progress{background:Highlight}#help{border:1px solid CanvasText}}
 </style></head>
-<body data-light="dusk">
+<body data-light="dusk" data-speaking="0">
+<div class="layer" id="layerDay" aria-hidden="true"><div class="sb-washes">
+<i class="sb-wash sb-wash--sky sb-wash--band" style="--h:52%"></i>
+<i class="sb-wash sb-wash--meadow" style="--w:64%;left:-8%;bottom:-6%"></i>
+<i class="sb-wash sb-wash--brook" style="--w:52%;right:-6%;bottom:2%"></i>
+<i class="sb-sun" style="--w:17%;right:7%;top:6%"></i></div></div>
+<div class="layer hmp-horizon" id="layerDusk" aria-hidden="true">
+<span class="hmp-sun" style="--sun:min(46vw,340px)"></span><div class="hmp-gridfloor"></div></div>
+<div class="layer" id="layerNight" aria-hidden="true"><canvas class="df-world" data-df-world="weather"></canvas></div>
 <canvas id="flies" aria-hidden="true"></canvas>
-<nav aria-label="lights">
-<button data-set="sun" aria-pressed="false" aria-label="daylight">☀</button>
-<button data-set="dusk" aria-pressed="true" aria-label="dusk">◐</button>
-<button data-set="night" aria-pressed="false" aria-label="night">☾</button>
+<div id="progress" aria-hidden="true"></div><div id="live" aria-live="polite"></div>
+<nav class="bar" aria-label="lights">
+<button data-set="sun" aria-pressed="false" aria-label="daylight, Storeybrook">☀</button>
+<button data-set="dusk" aria-pressed="true" aria-label="dusk, Hypermetapunk">◐</button>
+<button data-set="night" aria-pressed="false" aria-label="night, Depthfield">☾</button>
 <button id="fs" aria-label="fullscreen">⛶</button>
 <button id="hush" aria-label="hush voices">⏹</button>
+<button id="helpBtn" aria-label="keys and gestures">?</button>
 </nav>
 <main>
 <p class="era">✦ a plan · fiction · three lights</p>
-<h1>The Redeemer</h1>
+<h1 id="title">The Redeemer</h1>
 <p class="line">Keeper of the pawn tickets nobody could afford to claim.</p>
 <p>In 1933 people pawned wedding rings, tools, winter coats — and held a paper ticket that said: <em>this can come back to you.</em> The Redeemer is the office that keeps those tickets. Face never shown. Only hands, stamping, pepper-ginger warm. A ticket never expires in these worlds.</p>
 <p><strong>Nothing pawned in sorrow is lost for good.</strong></p>
+<span class="sb-chip">🎟 № — · redeemable</span> <span class="df-hudchip">tickets never expire</span>
 
-<section class="glass"><p class="era">Ⅰ ☀ daydream · after image</p>
+<section class="glass kit-card"><p class="era">Ⅰ ☀ daydream · after image</p>
 <h2>The shop that never closes</h2>
 <p>LyNDA daydreams it into being; Saelion guards the threshold; Livloch dreams what the pawned things remember. Jens translates the tickets — each written in the language its owner was thinking in when they let the thing go. Suda's white tiger sleeps on the counter. Nothing is taken while the tiger watches.</p>
-<div class="ticket">🎟 № — · one name, pawned for one more winter · <em>redeemable</em></div>
-<button class="voice" data-say="LyNDA hums backwards, and the ticket remembers its name." data-lang="ru-RU">♪ LyNDA</button></section>
+<div class="ticket" id="ticket">🎟 № — · one name, pawned for one more winter · <em>redeemable</em><span class="stamp" id="stamp" aria-hidden="true">♡</span></div>
+<button class="voice" data-say="LyNDA hums backwards, and the ticket remembers its name." data-lang="ru-RU">♪ LyNDA</button>
+<button class="voice" data-say="Vratit će se. Ništa založeno u tuzi nije izgubljeno zauvijek." data-lang="sr-RS">♪ Sae</button></section>
 
-<section class="glass"><p class="era">Ⅱ ◐ threshold · mishmallow</p>
+<section class="glass kit-card"><p class="era">Ⅱ ◐ threshold · mishmallow</p>
 <h2>The door was pawned once</h2>
 <p>The door without a handle is a redeemed door. Somebody traded their way home for one more winter, and it opens only for whoever carries the ticket kindly. Knock backwards — that is reading the ticket number in reverse. The water remembers tomorrow because the ledger does.</p>
-<button class="voice" data-say="Knock three times backwards. The door was loved open." data-lang="en-IE">♪ Saelion</button></section>
+<button class="voice" data-say="Knock three times backwards. The door was loved open." data-lang="en-IE">♪ Saelion</button>
+<button class="voice" data-say="Every ticket is written in the language its owner was thinking in. I only translate." data-lang="de-DE">♪ Jens</button></section>
 
-<section class="glass"><p class="era">Ⅲ ☾ dream · hypnogogia</p>
+<section class="glass kit-card"><p class="era">Ⅲ ☾ dream · hypnogogia</p>
 <h2>Surrendered, not destroyed</h2>
-<p>Details given up to cross the threshold are held in pledge. The Redeemer is who you visit to buy one back — and the price is never money:</p>
-<div class="cast">
-<div class="card"><h3>♡ kindness</h3><p>Light a lantern for a stranger. Feed the tiger. Mend a coat on the rack.</p></div>
-<div class="card"><h3>⇄ swap</h3><p>A memory for a memory. The inventory always balances.</p></div>
-<div class="card"><h3>♪ story</h3><p>Tell it aloud. The cast listens in their own tongues. Stamped ♡.</p></div>
+<p>Details given up to cross the threshold are held in pledge. The Redeemer is who you visit to buy one back — and the price is never money. Choose a price; the ticket is stamped ♡.</p>
+<div class="cast" role="group" aria-label="choose a price">
+<button class="card price" data-price="kindness" aria-pressed="false"><h3>♡ kindness</h3><p>Light a lantern for a stranger. Feed the tiger. Mend a coat on the rack.</p></button>
+<button class="card price" data-price="swap" aria-pressed="false"><h3>⇄ swap</h3><p>A memory for a memory. The inventory always balances.</p></button>
+<button class="card price" data-price="story" aria-pressed="false"><h3>♪ story</h3><p>Tell it aloud. The cast listens in their own tongues. Stamped ♡.</p></button>
 </div>
+<p id="stampLine" aria-live="polite">🎟 unstamped — waiting kindly. It can wait forever; that is the point.</p>
 <button class="voice" data-say="What you surrendered is held, not lost. Come back for it kindly." data-lang="yue-Hant-HK">♪ Livloch</button></section>
 
-<section class="glass"><p class="era">✧ the fireflies</p>
+<section class="glass kit-card"><p class="era">✧ the fireflies</p>
 <h2>Ticket stubs that learned to fly</h2>
-<p>Each origami lantern is a stub, drifting as a Conway glider. Tap the sky — a ticket is redeemed, a glider is born. Generation <span id="gen">0</span>.</p>
+<p>Each origami lantern is a stub, drifting as a Conway glider. Tap the sky — a ticket is redeemed, a glider is born. Generation <span id="gen">0</span> · redeemed <span id="count">0</span>.</p>
 <button class="voice" id="seed">🎟 redeem a ticket</button>
-<p class="metta" id="metta">♡ may you be safe</p></section>
+<p class="metta" id="metta" title="tap for another">♡ may you be safe</p></section>
 
-<nav class="rail" aria-label="doors" style="position:static;transform:none;background:none;border:0;backdrop-filter:none">
-<a href="https://saelion.co/">⌂</a><a href="https://saelion.co/slipwake">≋ slipwake</a>
+<div class="ticker-wrap" aria-hidden="true"><div class="hmp-ticker"><div class="hmp-ticker__track">tickets never expire · nothing pawned in sorrow is lost for good · билеты не истекают · karte ne istječu · ตั๋วไม่มีวันหมดอายุ · tickets never expire · nothing pawned in sorrow is lost for good ·&nbsp;</div></div></div>
+
+<nav class="rail" aria-label="doors">
+<a href="https://saelion.co/">⌂ saelion</a><a href="https://saelion.co/slipwake">≋ slipwake</a>
 <a href="https://saelion-mishmallow.pages.dev/">◎ mishmallow</a><a href="https://saelion-mishmallow.pages.dev/spells/">✧ spells</a>
-<a href="https://saelion-mishmallow.pages.dev/gabe/">♡ gabe</a><a href="https://stevoblevo.github.io/after-image/era/">◐ 1933</a>
+<a href="https://saelion-mishmallow.pages.dev/gabe/">♡ gabe</a><a href="https://stevoblevo.github.io/after-image/era/">◐ 1933 era</a>
 <a href="https://stevoblevo.github.io/hypnogogia/">☾ hypnogogia</a><a href="https://stevoblevo.github.io/hub/">◎ hub</a>
+<a href="https://stevoblevo.github.io/cast/">✦ cast</a>
 </nav>
 </main>
+<div id="help" hidden role="dialog" aria-label="Keys and gestures"><b>✦ keys</b><br><b>1·2·3</b> ☀◐☾ lights · <b>f</b> fullscreen<br><b>?</b> this card · <b>Esc</b> hush / close<br>swipe ↔ lights · tap sky = redeem<br>tap ♪ voices — never autoplay</div>
+<script src="https://stevoblevo.github.io/storeybrook/v/1.5.1/bundle.js"></script>
+<script src="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/bundle.js"></script>
+<script src="https://stevoblevo.github.io/depthfield/v/2.5.1/bundle.js"></script>
 <script>
-const b=document.body,lights=['sun','dusk','night'];
-function set(l){b.dataset.light=l;localStorage.setItem('redeemer-light',l);
-document.querySelectorAll('[data-set]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.set===l));}
-set(localStorage.getItem('redeemer-light')||'dusk');
+try{if(window.Storeybrook)Storeybrook.init();}catch(e){}
+try{if(window.Hypermetapunk)Hypermetapunk.init();}catch(e){}
+try{if(window.Depthfield)Depthfield.init();}catch(e){}
+const b=document.body,lights=['sun','dusk','night'],reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const CARD={sun:'sb-sheet',dusk:'hmp-card hmp-card--glass',night:'df-caption'};
+const TITLE={sun:'',dusk:'hmp-chrome hmp-display-l',night:'df-h-xl'};
+function set(l){b.dataset.light=l;try{localStorage.setItem('redeemer-light',l);}catch(e){}
+ document.querySelectorAll('[data-set]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.set===l)));
+ document.querySelectorAll('.kit-card').forEach(c=>{c.className='glass kit-card '+CARD[l];});
+ document.getElementById('title').className=TITLE[l];
+ document.getElementById('live').textContent='Light: '+l;}
+let saved='dusk';try{saved=localStorage.getItem('redeemer-light')||'dusk';}catch(e){}
+set(lights.includes(saved)?saved:'dusk');
 document.querySelectorAll('[data-set]').forEach(x=>x.onclick=()=>set(x.dataset.set));
-addEventListener('keydown',e=>{if(e.key>='1'&&e.key<='3')set(lights[e.key-1]);if(e.key==='Escape')speechSynthesis.cancel();});
-let tx;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
-addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>70){let i=lights.indexOf(b.dataset.light);set(lights[(i+(d<0?1:2))%3]);}},{passive:true});
-document.getElementById('fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
-document.getElementById('hush').onclick=()=>speechSynthesis.cancel();
-document.querySelectorAll('.voice[data-say]').forEach(x=>x.onclick=()=>{
- const u=new SpeechSynthesisUtterance(x.dataset.say);u.lang=x.dataset.lang;u.rate=.85;u.pitch=.8;
- const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith(x.dataset.lang.slice(0,2)));if(v)u.voice=v;
- speechSynthesis.cancel();speechSynthesis.speak(u);});
-const metta=['♡ may you be safe','♡ may you be happy','♡ may what you pawned in sorrow come back to you','♡ may the tide remember you kindly'];
-let mi=0;setInterval(()=>{mi=(mi+1)%metta.length;document.getElementById('metta').textContent=metta[mi];},11000);
-// Conway lantern fireflies
-const c=document.getElementById('flies'),ctx=c.getContext('2d');let W,H,cell=26,cols,rows,grid,gen=0;
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function size(){W=c.width=innerWidth;H=c.height=innerHeight;cols=Math.ceil(W/cell);rows=Math.ceil(H/cell);
+function hush(){try{speechSynthesis.cancel();}catch(e){}b.dataset.speaking='0';}
+const help=document.getElementById('help');
+document.getElementById('helpBtn').onclick=()=>help.hidden=!help.hidden;
+addEventListener('keydown',e=>{if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;
+ if(e.key>='1'&&e.key<='3')set(lights[+e.key-1]);
+ else if(e.key==='f'||e.key==='F')toggleFs();
+ else if(e.key==='?')help.hidden=!help.hidden;
+ else if(e.key==='Escape'){if(!help.hidden)help.hidden=true;else hush();}});
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;tx=null;
+ if(Math.abs(d)>70){const i=lights.indexOf(b.dataset.light);set(lights[(i+(d<0?1:2))%3]);}},{passive:true});
+function toggleFs(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}catch(e){}}
+document.getElementById('fs').onclick=toggleFs;
+document.getElementById('hush').onclick=hush;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hush();});
+addEventListener('pagehide',hush);
+addEventListener('scroll',()=>{const h=document.documentElement,m=h.scrollHeight-innerHeight;
+ document.getElementById('progress').style.width=(m>0?Math.min(100,scrollY/m*100):0)+'%';},{passive:true});
+document.querySelectorAll('.voice[data-say]').forEach(x=>x.onclick=()=>{ /* tap-to-hear only */
+ try{const u=new SpeechSynthesisUtterance(x.dataset.say);u.lang=x.dataset.lang;u.rate=.85;u.pitch=.8;
+ const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith(x.dataset.lang.slice(0,2)));if(v)u.voice=v;
+ u.onend=u.onerror=()=>b.dataset.speaking='0';speechSynthesis.cancel();b.dataset.speaking='1';speechSynthesis.speak(u);}catch(e){}});
+const metta=['♡ may you be safe','♡ may you be happy','♡ may what you pawned in sorrow come back to you','♡ may the tide remember you kindly','♡ may whoever holds a ticket be met kindly'];
+let mi=0;const mettaEl=document.getElementById('metta');
+function nextMetta(){mi=(mi+1)%metta.length;mettaEl.textContent=metta[mi];}
+mettaEl.onclick=nextMetta;if(!reduced)setInterval(nextMetta,11000);
+/* Conway origami lantern fireflies — tap seeds a glider; reduced-motion = static */
+const c=document.getElementById('flies'),ctx=c.getContext('2d');let W,H,cell=26,cols,rows,grid,gen=0,count=0;
+function size(){W=c.width=innerWidth;H=c.height=innerHeight;cols=Math.max(4,Math.ceil(W/cell));rows=Math.max(4,Math.ceil(H/cell));
  grid=Array.from({length:rows},()=>Array(cols).fill(0));}
-function glider(x,y){[[0,1],[1,2],[2,0],[2,1],[2,2]].forEach(([dy,dx])=>{const r=(y+dy+rows)%rows,cc=(x+dx+cols)%cols;grid[r][cc]=1;});}
+function glider(x,y){[[0,1],[1,2],[2,0],[2,1],[2,2]].forEach(([dy,dx])=>{grid[(y+dy+rows)%rows][(x+dx+cols)%cols]=1;});}
 function step(){const n=grid.map(r=>[...r]);
  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){let s=0;
   for(let dy=-1;dy<2;dy++)for(let dx=-1;dx<2;dx++){if(dy||dx)s+=grid[(y+dy+rows)%rows][(x+dx+cols)%cols];}
@@ -108,13 +204,36 @@ function draw(){ctx.clearRect(0,0,W,H);
   const px=x*cell+cell/2,py=y*cell+cell/2,g=ctx.createRadialGradient(px,py,0,px,py,cell);
   g.addColorStop(0,'rgba(255,214,140,.95)');g.addColorStop(1,'rgba(255,180,80,0)');
   ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(px,py-cell*.45);ctx.lineTo(px+cell*.4,py+cell*.35);ctx.lineTo(px-cell*.4,py+cell*.35);ctx.closePath();ctx.fill();}}
-size();glider(3,3);glider(cols-8,5);glider(6,rows-9);draw();
+size();glider(3,3);glider(Math.max(0,cols-8),5);glider(6,Math.max(0,rows-9));draw();
 if(!reduced)setInterval(()=>{step();draw();},420);
-addEventListener('resize',()=>{size();glider(3,3);draw();});
-function redeem(x,y){glider(Math.floor(x/cell),Math.floor(y/cell));draw();
- try{const AC=new (window.AudioContext||window.webkitAudioContext)(),o=AC.createOscillator(),gn=AC.createGain();
- o.frequency.value=196;gn.gain.setValueAtTime(.12,AC.currentTime);gn.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.6);
+let rT;addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{size();glider(3,3);glider(Math.max(0,cols-8),5);draw();},150);});
+let AC=null;
+function tone(freq){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();
+ const o=AC.createOscillator(),gn=AC.createGain();o.type='sine';o.frequency.value=freq||196;
+ gn.gain.setValueAtTime(.12,AC.currentTime);gn.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.6);
  o.connect(gn).connect(AC.destination);o.start();o.stop(AC.currentTime+.6);}catch(e){}}
-addEventListener('click',e=>{if(!e.target.closest('nav,button,a'))redeem(e.clientX,e.clientY);});
+function thump(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)(); /* stamp: soft thump + paper, synthesized */
+ const o=AC.createOscillator(),gn=AC.createGain();o.type='sine';
+ o.frequency.setValueAtTime(140,AC.currentTime);o.frequency.exponentialRampToValueAtTime(62,AC.currentTime+.18);
+ gn.gain.setValueAtTime(.22,AC.currentTime);gn.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.22);
+ o.connect(gn).connect(AC.destination);o.start();o.stop(AC.currentTime+.22);
+ const len=AC.sampleRate*.09,buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0);
+ for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+ const src=AC.createBufferSource();src.buffer=buf;
+ const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=2400;
+ const ng=AC.createGain();ng.gain.value=.08;src.connect(f).connect(ng).connect(AC.destination);src.start();}catch(e){}}
+function redeem(x,y){glider(Math.floor(x/cell),Math.floor(y/cell));draw();
+ count++;document.getElementById('count').textContent=count;tone(196+ (count%5)*36);}
+addEventListener('click',e=>{if(!e.target.closest('nav,button,a,#help,.metta'))redeem(e.clientX,e.clientY);});
 document.getElementById('seed').onclick=()=>redeem(Math.random()*W,Math.random()*H*.7);
+/* ticket-stamp: choose a price → stamp ♡ + synthesized thump */
+const PRICE={kindness:'♡ stamped — a kindness done. The lantern is lit for a stranger.',
+ swap:'♡ stamped — a memory for a memory. The inventory balances.',
+ story:'♡ stamped — told aloud, and the cast listened in their own tongues.'};
+document.querySelectorAll('.price').forEach(x=>x.onclick=()=>{
+ document.querySelectorAll('.price').forEach(p=>p.setAttribute('aria-pressed',String(p===x)));
+ const s=document.getElementById('stamp');s.classList.remove('on');void s.offsetWidth;s.classList.add('on');
+ document.getElementById('stampLine').textContent=PRICE[x.dataset.price];
+ document.getElementById('ticket').scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});
+ thump();redeem(innerWidth*(.3+Math.random()*.4),innerHeight*.35);});
 </script></body></html>
