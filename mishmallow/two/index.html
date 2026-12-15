@@ -151,6 +151,15 @@
   #stage[data-theme="daylight"] #card{background:rgba(255,250,240,.74);box-shadow:0 18px 50px rgba(160,90,40,.22)}
   #stage[data-theme="dusk"] #card{background:rgba(38,14,34,.56);box-shadow:0 0 48px rgba(255,110,60,.32)}
   #stage[data-theme="night"] #card{background:rgba(16,12,10,.56);box-shadow:0 0 48px rgba(255,140,70,.24)}
+  #voxRow{display:flex;gap:.45rem;justify-content:center;margin:0 0 .8rem}
+  .voxBtn{width:40px;height:40px;border-radius:999px;cursor:pointer;font-size:1rem;color:inherit;
+    border:1px solid rgba(255,170,100,.6);background:rgba(255,244,230,.34);backdrop-filter:blur(8px)}
+  #stage[data-theme="dusk"] .voxBtn,#stage[data-theme="night"] .voxBtn{background:rgba(24,12,10,.45)}
+  .voxBtn[aria-pressed="true"]{outline:2px solid #ff8a4c;outline-offset:1px}
+  #voiceNote{margin:.7rem auto 0;font-size:.78rem;letter-spacing:.1em;opacity:.65;font-style:italic}
+  #voiceNote[hidden]{display:none}
+  #repeatBtn{margin-top:1rem}
+  #repeatBtn[hidden]{display:none}
   #who{font-size:.78rem;letter-spacing:.34em;text-transform:uppercase;opacity:.78;margin:0 0 .7rem}
   #title{margin:0 0 .4rem;font-weight:400;font-size:clamp(2.3rem,9vw,4.4rem);line-height:1.02}
   #text{margin:0;font-size:clamp(1.28rem,4.4vw,1.95rem);line-height:1.45;font-style:italic}
@@ -257,6 +266,7 @@
       <button class="gbtn viewBtn" data-view="night" aria-label="night, Depthfield" aria-pressed="false">☾</button>
     </nav>
     <div class="glyphs">
+      <button class="gbtn" id="stopBtn" aria-label="stop speaking">⏹</button>
       <button class="gbtn" id="voiceBtn" aria-label="voice on or off" aria-pressed="true">🗣</button>
       <button class="gbtn" id="padBtn" aria-label="synthesized tide sound on or off" aria-pressed="false">♪</button>
       <button class="gbtn wide" id="glossBtn" aria-label="English gloss on or off" aria-pressed="true">EN</button>
@@ -284,6 +294,12 @@
     <article id="card" class="hmp-card hmp-card--glass" aria-live="polite">
       <span class="sb-tape sb-tape--tl" id="tape" aria-hidden="true" hidden></span>
       <p id="who">Saelion · English</p>
+      <div id="voxRow" role="group" aria-label="hear a voice — tap only, never autoplay">
+        <button class="voxBtn" data-vox="saelion" aria-label="hear Saelion, English, low and warm" aria-pressed="true" title="✿ Saelion · English">✿</button>
+        <button class="voxBtn" data-vox="lynda" aria-label="hear LyNDA, Russian" aria-pressed="false" title="Л LyNDA · Русский">Л</button>
+        <button class="voxBtn" data-vox="sae" aria-label="hear Sae, Serbian and Croatian" aria-pressed="false" title="≋ Sae · Srpski/Hrvatski">≋</button>
+        <button class="voxBtn" data-vox="livloch" aria-label="hear Livloch, Cantonese" aria-pressed="false" title="☾ Livloch · 粵語">☾</button>
+      </div>
       <h1 id="title">Mishmallow · Two</h1>
       <p id="text"></p>
       <div id="interact">
@@ -319,6 +335,8 @@
         </div>
         <p id="feed" aria-live="polite"></p>
       </div>
+      <button class="chipBtn" id="repeatBtn" hidden>↻ ≋ three tongues, again</button>
+      <p id="voiceNote" hidden></p>
       <p id="gloss"></p>
       <div id="doors">
         <a class="sb-btn sb-btn--quiet" href="../">Ⅰ chapter one</a>
@@ -367,13 +385,13 @@
       gloss:"Livloch: You chose my voice, so come closer. The ginger in the tide is sweet inside the heat — like someone in the dream keeping soup warm, waiting for you to come back."}
   };
   var SCENES = [
-    { stop:"garden", who:"Saelion · English", lang:"en-IE", pitch:0.85, rate:0.92, title:"Mishmallow · Two",
+    { stop:"garden", who:"Saelion · English", lang:"en-IE", pitch:0.7, rate:0.85, title:"Mishmallow · Two",
       text:"Chapter two, love — all and every. More tide, more tongues, more pepper in the sweet. Tap, and the door remembers your hand.",
       gloss:"All and every: every voice, every tongue, every light. ☀ ◐ ☾ change the light; the ≋ rail on the right is the thread through the whole world." },
-    { stop:"garden", who:"Saelion · English", lang:"en-IE", pitch:0.85, rate:0.92,
+    { stop:"garden", who:"Saelion · English", lang:"en-IE", pitch:0.7, rate:0.85,
       text:"The door with no handle opened inward, the way warm bread opens. Inside was not a room. Inside was the garden again — smaller, hotter, closer to the skin.",
       gloss:"Past the Slipwake shore, inside the Hypnogogia threshold: the same garden, peppered. Ginger on the tongue, marshmallow underfoot." },
-    { stop:"door", who:"LyNDA · Русский", lang:"ru-RU", pitch:1.05, rate:0.9,
+    { stop:"door", who:"LyNDA · Русский", lang:"ru-RU", pitch:1.15, rate:0.92,
       text:"Я вошла — и вода поднялась мне до щиколоток, тёплая, как чай с имбирём. С той стороны снова постучали. Теперь стучи ты. Только наоборот.",
       gloss:"LyNDA: I stepped in and the water rose to my ankles, warm as ginger tea. From the other side they knocked again. Now you knock. Only backwards." },
     { stop:"door", who:"The door · knock", lang:"en-IE", pitch:0.8, rate:0.9, play:"knock",
@@ -388,11 +406,11 @@
         {t:"Voda pamti sutra.", lang:"sr-RS"}],
       text:"The water remembers tomorrow. · Вода помнит завтра. · Voda pamti sutra.",
       gloss:"The same mouthful, three tongues: Saelion, LyNDA, Sae. The tide says it once in each, so nobody has to translate their own heart." },
-    { stop:"threshold", who:"LyNDA · Русский", lang:"ru-RU", pitch:1.0, rate:0.9, plate:"ring", light:"dusk",
+    { stop:"threshold", who:"LyNDA · Русский", lang:"ru-RU", pitch:1.12, rate:0.92, plate:"ring", light:"dusk",
       plateAlt:"Iridescent cracked-glass guardian with a great ring, at dusk",
       text:"Стража опустила кольцо. В трещинах стекла теперь не радуга — угли. «Дыши, — сказала она. — Твоё дыхание пахнет имбирём. Значит, ты уже дома».",
       gloss:"LyNDA, at the ember threshold: the guardian lowered her ring. In her cracks now, not rainbows — embers. “Breathe,” she said. “Your breath smells of ginger. That means you are already home.”" },
-    { stop:"threshold", who:"Choose · light + voice", lang:"en-IE", pitch:0.85, rate:0.92, play:"choose",
+    { stop:"threshold", who:"Choose · light + voice", lang:"en-IE", pitch:0.7, rate:0.85, play:"choose",
       text:"Choose your light. Choose your voice. The next words will come to you exactly the way you ask for them — that is the glue, that is the pepper.",
       gloss:"Pick ☀ daylight, ◐ dusk or ☾ night, then Saelion, LyNDA, Sae or Livloch. Then tap onward." },
     { stop:"dream", dynamic:true, who:"", lang:"en-IE", pitch:0.85, rate:0.9, text:"", gloss:"" },
@@ -412,7 +430,7 @@
     { stop:"home", who:"Sae · Hrvatski", lang:"hr-HR", pitch:0.95, rate:0.9,
       text:"Sve i svatko, ljubavi. Svaki jezik, svako svjetlo, svaka vrata bez kvake. Plima te drži za ruku — mekano, vruće, kao mishmallow s đumbirom.",
       gloss:"Sae: All and every, love. Every tongue, every light, every door with no handle. The tide holds your hand — soft, hot, like mishmallow with ginger in it." },
-    { stop:"home", who:"Saelion · English", lang:"en-IE", pitch:0.85, rate:0.92,
+    { stop:"home", who:"Saelion · English", lang:"en-IE", pitch:0.7, rate:0.85,
       text:"That is chapter two, and it is not an ending — it is glue. Every door below is the same water. Pick one, and I will meet you on the other side, still warm.",
       gloss:"One world: chapter one, Slipwake, Hypnogogia, the cast, all doors, and home to saelion.co. The ≋ thread holds them together." }
   ];
@@ -469,11 +487,30 @@
 
   var voices=[];
   function loadVoices(){ try{ voices=window.speechSynthesis?speechSynthesis.getVoices():[]; }catch(e){ voices=[]; } }
-  if(window.speechSynthesis){ loadVoices(); speechSynthesis.onvoiceschanged=loadVoices; }
+  if(window.speechSynthesis){ loadVoices(); speechSynthesis.onvoiceschanged=function(){loadVoices();updateVoiceNote();}; }
+  /* voice fallback chains: Sae sr-RS → hr-HR · Livloch yue-Hant-HK → zh-HK */
+  var LANG_CHAIN={"sr-rs":["sr","hr"],"hr-hr":["hr","sr"],"yue-hant-hk":["yue","zh-hk","zh"],
+    "ru-ru":["ru"],"en-ie":["en-ie","en-gb","en"],"uk-ua":["uk","ru"],"et-ee":["et"],"lv-lv":["lv"]};
   function pickVoice(lang){
     if(!voices.length) loadVoices();
-    var pre=lang.split("-")[0].toLowerCase();
-    return voices.filter(function(v){return v.lang && v.lang.toLowerCase().indexOf(pre)===0;})[0] || null;
+    var chain=LANG_CHAIN[lang.toLowerCase()]||[lang.split("-")[0].toLowerCase()];
+    for(var i=0;i<chain.length;i++){
+      var hit=voices.filter(function(v){return v.lang && v.lang.toLowerCase().indexOf(chain[i])===0;})[0];
+      if(hit) return hit;
+    }
+    return null;
+  }
+  var voiceNote=document.getElementById("voiceNote");
+  function updateVoiceNote(){
+    var d=sceneData(SCENES[idx]);
+    var langs=SCENES[idx].chorus?SCENES[idx].chorus.map(function(p){return p.lang;}):[d.lang];
+    var missing=langs.filter(function(l){return !pickVoice(l);});
+    if(!window.speechSynthesis){
+      voiceNote.textContent="this browser has no voice — the text still sings ≋"; voiceNote.hidden=false;
+    } else if(missing.length && voices.length){
+      voiceNote.textContent="no "+missing.join(" / ")+" voice installed on this device — text still sings, tap a glyph to try another tongue ≋";
+      voiceNote.hidden=false;
+    } else voiceNote.hidden=true;
   }
   function sceneData(s){ return s.dynamic ? VOICE_LINES[chosenVoice] : s; }
   function speakScene(s){
@@ -492,7 +529,7 @@
   }
   function speakLine(t,lang){
     if(!voiceOn || !started || !window.speechSynthesis) return;
-    try{ var u=new SpeechSynthesisUtterance(t); u.lang=lang; u.pitch=0.8; u.rate=0.85;
+    try{ var u=new SpeechSynthesisUtterance(t); u.lang=lang; var prof=VOICE_LINES[chosenVoice]; u.pitch=(prof&&prof.lang===lang)?prof.pitch:0.8; u.rate=(prof&&prof.lang===lang)?prof.rate:0.85;
       var v=pickVoice(lang); if(v) u.voice=v; speechSynthesis.speak(u); }catch(e){}
   }
 
@@ -588,6 +625,8 @@
       (idx===SCENES.length-1 ? "↺ tap to begin again · doors below ≋" :
       (s.play==="knock" && !knockDone ? "knock backwards · › to skip" : "tap · swipe · →"));
     doors.classList.toggle("show", idx===SCENES.length-1);
+    document.getElementById("repeatBtn").hidden = !s.chorus;
+    updateVoiceNote();
     interact.classList.toggle("show", !!s.play);
     document.getElementById("knockRow").hidden = s.play!=="knock";
     document.getElementById("choiceBox").hidden = s.play!=="choose";
@@ -640,6 +679,26 @@
   var savedView="dusk";
   try{ savedView=localStorage.getItem("mishmallow-view")||"dusk"; }catch(e){}
   if(["daylight","dusk","night"].indexOf(savedView)<0) savedView="dusk";
+
+  /* voice picker glyphs — tap to hear that character, never autoplay */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-vox]"),function(b){
+    b.addEventListener("click",function(ev){ ev.stopPropagation(); started=true;
+      chosenVoice=b.getAttribute("data-vox");
+      Array.prototype.forEach.call(document.querySelectorAll("[data-vox]"),function(x){
+        x.setAttribute("aria-pressed",x===b?"true":"false");});
+      var v=VOICE_LINES[chosenVoice];
+      if(window.speechSynthesis){ try{speechSynthesis.cancel();}catch(e){} }
+      speakLine(v.text, v.lang);
+      updateVoiceNote(); });
+  });
+  document.getElementById("stopBtn").addEventListener("click",function(ev){
+    ev.stopPropagation();
+    if(window.speechSynthesis){ try{speechSynthesis.cancel();}catch(e){} }
+  });
+  /* three tongues, again — the passage in each voice, sequentially */
+  document.getElementById("repeatBtn").addEventListener("click",function(ev){
+    ev.stopPropagation(); started=true; speakScene(SCENES[idx]);
+  });
 
   var padCtx=null, padNodes=null, padOn=false;
   var CHORDS={daylight:[261.6,329.6,392,493.9], dusk:[220,277.2,329.6,415.3], night:[196,246.9,293.7,370]};
