@@ -7,6 +7,7 @@ nav a{margin-right:14px;font-size:1.1rem}</style></head><body><main>
 <p>◎ Mishmallow · games</p><h1>For Gabe ♡</h1>
 <p>May you be safe. May you be happy. May the tide remember you kindly tomorrow.</p>
 <section class="glass"><h2>🏮 Light the seven lanterns</h2><p id="msg">Tap each lantern. pp → sfz, soft to bright.</p><div class="lanterns" id="l"></div></section>
+<section class="glass"><h2>✦ Lantern fireflies — origami gliders</h2><p>Little fliers, Conway's Life gliders folded as paper lanterns. Tap to seed a glider.</p><canvas id="ff" width="640" height="300" style="width:100%;border-radius:16px;background:#141b36;touch-action:manipulation"></canvas></section>
 <section class="glass"><h2>Play</h2><p>
 <a href="../spells/">✧ Spell Series — knock game · tide-name · cast pp→sfz · secret Ⅷ</a><br><br>
 <a href="../">Ⅰ Mishmallow</a> · <a href="../two/">Ⅱ all and every</a> · <a href="../three/">Ⅲ tomorrow remembered</a><br><br>
@@ -17,4 +18,15 @@ for(let i=0;i<7;i++){let b=document.createElement('button');b.textContent='🏮'
 b.onclick=()=>{if(b.classList.contains('lit'))return;b.classList.add('lit');n++;
 try{let a=new(window.AudioContext||webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=392*Math.pow(1.122,n);g.gain.value=.04+.02*n;o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.5)}catch(e){}
 M.textContent=n<7?('♡ '+n+' of 7 lit — keep going, Gabe'):'✧ sfz — all seven lit. For Gabe, with loving kindness. Knock three times backwards at the spells door for a surprise.'};
-L.appendChild(b)}</script></main></body></html>
+L.appendChild(b)}</script><script>// fireflies: Conway gliders as origami lanterns
+const c=document.getElementById('ff'),x=c.getContext('2d'),W=64,H=30,cell=10;let g=new Set();
+const key=(a,b)=>a+','+b;function glider(a,b){[[1,0],[2,1],[0,2],[1,2],[2,2]].forEach(d=>g.add(key((a+d[0])%W,(b+d[1])%H)))}
+glider(4,4);glider(30,10);glider(50,20);glider(15,22);
+c.onclick=e=>{let r=c.getBoundingClientRect();glider(Math.floor((e.clientX-r.left)/r.width*W),Math.floor((e.clientY-r.top)/r.height*H))};
+function step(){let cnt={};g.forEach(k=>{let[a,b]=k.split(',').map(Number);for(let i=-1;i<2;i++)for(let j=-1;j<2;j++){if(!i&&!j)continue;let n=key((a+i+W)%W,(b+j+H)%H);cnt[n]=(cnt[n]||0)+1}});
+let ng=new Set();Object.keys(cnt).forEach(k=>{if(cnt[k]==3||(cnt[k]==2&&g.has(k)))ng.add(k)});g=ng;
+x.clearRect(0,0,640,300);g.forEach(k=>{let[a,b]=k.split(',').map(Number);let px=a*cell+5,py=b*cell+5;
+let gr=x.createRadialGradient(px,py,0,px,py,9);gr.addColorStop(0,'rgba(255,230,160,1)');gr.addColorStop(1,'rgba(255,180,90,0)');
+x.fillStyle=gr;x.beginPath();x.arc(px,py,9,0,7);x.fill();
+x.fillStyle='#fff3d6';x.beginPath();x.moveTo(px,py-4);x.lineTo(px+4,py+3);x.lineTo(px-4,py+3);x.closePath();x.fill()})}
+setInterval(step,220);step();</script></main></body></html>
