@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>River Fun · Whirly Board — Red Rain</title>
+<meta name="description" content="River Fun — ride the Whirly Board, steer and balance through the current. Red Rain lives here, and in Rain Fun. Saelion keeps the flow as Guardian Flow.">
+<link rel="canonical" href="https://stevoblevo.github.io/river-fun/">
+<meta property="og:title" content="River Fun · Whirly Board — Red Rain">
+<meta property="og:description" content="Steer. Balance. Whirl. Red Rain inside River Fun, Guardian Flow on the bank.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://stevoblevo.github.io/river-fun/">
+<meta name="theme-color" content="#0e2a26">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>≋</text></svg>">
+<!--
+ RIVER FUN 2026-12-17 — Steven: "double down on river rain."
+ Whirly Board feature "Red Rain" lives inside River Fun AND Rain Fun
+ (session 2026-11-29). Saelion in-game as Guardian Flow.
+ Checklist: real kits ☀ Storeybrook 1.5.1 sb-washes/sb-sheet ·
+ ◐ Hypermetapunk 0.5.2 hmp-horizon/hmp-gridfloor/hmp-card--glass ·
+ ☾ Depthfield 2.5.1 df-world/df-caption · three lights 1·2·3 ·
+ ⛶ fullscreen f · fold/mobile · glyph nav · layered glass ·
+ glue rail one flow · sound synthesized only, no audio files ·
+ origami lantern fireflies = Conway gliders, tap sky to seed.
+ STAGED, not live: publish = push river-fun/ (+ rain-fun/) to
+ stevoblevo.github.io master while Steven watches; saelion.co route after.
+-->
+<link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/bundle.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/bundle.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/bundle.css">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;overflow-x:hidden;transition:background .8s,color .8s;-webkit-tap-highlight-color:transparent}
+body[data-light=sun]{background:#eef3df;color:#21301f}body[data-light=dusk]{background:#14262e;color:#eafff4}body[data-light=night]{background:#070d16;color:#dcf5e8}
+:focus-visible{outline:3px solid #7fe8c3;outline-offset:3px;border-radius:10px}
+.layer{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .9s}
+body[data-light=sun] #layerDay,body[data-light=dusk] #layerDusk,body[data-light=night] #layerNight{opacity:1}
+#layerDay .sb-washes{position:absolute;inset:0}#layerDusk .hmp-gridfloor{position:absolute;left:0;right:0;bottom:0;height:38%}
+#layerNight canvas.df-world{position:absolute;inset:0;width:100%;height:100%}
+#sky{position:fixed;inset:0;z-index:1;cursor:pointer}
+nav.bar{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:2px;max-width:calc(100vw - 16px);background:rgba(8,34,30,.66);backdrop-filter:blur(14px);border:1px solid rgba(127,232,195,.5);border-radius:999px;padding:5px 8px}
+nav.bar button,nav.bar a{min-width:44px;min-height:44px;display:grid;place-items:center;border:0;background:transparent;color:#eafff4;font-size:18px;border-radius:999px;cursor:pointer;text-decoration:none}
+nav.bar button[aria-pressed=true]{background:rgba(127,232,195,.35)}
+main{position:relative;z-index:2;max-width:880px;margin:0 auto;padding:96px 18px 72px;pointer-events:none}
+main a,main button,main canvas{pointer-events:auto}
+.glass{position:relative;background:rgba(190,255,230,.09);border:1px solid rgba(127,232,195,.42);backdrop-filter:blur(16px);border-radius:20px;padding:26px;margin:22px 0;box-shadow:0 18px 50px rgba(2,20,16,.35)}
+body[data-light=sun] .glass{background:rgba(255,255,255,.68)}
+h1{font-size:clamp(42px,10vw,84px);line-height:.96;margin:.12em 0}h2{font-size:clamp(24px,5vw,36px)}
+.era{letter-spacing:.3em;text-transform:uppercase;font-size:12px;opacity:.85}
+p{font-size:19px;line-height:1.65}p a{color:inherit;text-decoration-color:rgba(255,122,107,.8);text-underline-offset:3px}.line{font-style:italic;font-size:23px}
+.card{min-height:52px;border:1px solid rgba(127,232,195,.55);border-radius:999px;padding:12px 22px;background:rgba(8,40,34,.35);color:inherit;font:inherit;cursor:pointer}
+body[data-light=sun] .card{background:rgba(255,255,255,.6)}
+canvas.game{display:block;width:100%;height:auto;aspect-ratio:4/3;max-height:62vh;border-radius:16px;border:1px solid rgba(127,232,195,.5);background:linear-gradient(180deg,#123f3a,#0a2723);touch-action:none}
+.hud{display:flex;flex-wrap:wrap;gap:8px 18px;font-variant-numeric:tabular-nums;font-size:17px;margin:10px 0}
+.pad{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.pad button{flex:1 1 90px;min-height:56px;font-size:24px;border-radius:16px;border:1px solid rgba(127,232,195,.55);background:rgba(8,40,34,.4);color:inherit;cursor:pointer}
+body[data-light=sun] .pad button{background:rgba(255,255,255,.6)}
+.rail{display:flex;flex-wrap:wrap;gap:8px}.rail a{color:inherit;text-decoration:none;border:1px solid rgba(127,232,195,.5);border-radius:999px;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;background:rgba(8,40,34,.28)}
+body[data-light=sun] .rail a{background:rgba(255,255,255,.55)}
+.red{color:#ff7a6b}body[data-light=sun] .red{color:#c22e1f}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body data-light="dusk">
+<div class="layer" id="layerDay"><div class="sb-washes"><div class="sb-wash"></div><div class="sb-sun"></div></div></div>
+<div class="layer" id="layerDusk"><div class="hmp-horizon"></div><div class="hmp-gridfloor"></div></div>
+<div class="layer" id="layerNight"><canvas class="df-world" id="dfc"></canvas></div>
+<canvas id="sky" aria-label="Sky. Tap to seed a Conway glider lantern firefly."></canvas>
+<nav class="bar" aria-label="Lights">
+<button data-set="sun" aria-pressed="false" title="Daylight 1">☀</button>
+<button data-set="dusk" aria-pressed="true" title="Dusk 2">◐</button>
+<button data-set="night" aria-pressed="false" title="Night 3">☾</button>
+<a href="../rain-fun/" title="Rain Fun">🌧</a>
+<button id="fs" title="Fullscreen f">⛶</button>
+<button id="hush" title="Hush Esc">⏹</button>
+</nav>
+<main>
+<section class="glass" data-skin>
+<p class="era">≋ river fun · whirly board</p>
+<h1>Ride the river.<br><span class="red">Red Rain</span> rides too.</h1>
+<p class="line">Steer. Balance. Whirl — Guardian Flow keeps the bank.</p>
+<p>Red Rain lives inside River Fun, and inside <a href="../rain-fun/">Rain Fun</a> too — both doors, one weather. Saelion stands in the shallows as Guardian Flow, mint and steady, calling the current. Tap the sky: origami lantern fireflies, Conway gliders, born where you knock.</p>
+<p id="gen">generation 0 · lanterns aloft</p>
+<button class="card" data-say="I am Guardian Flow. Steer soft, balance true, and let the red rain whirl past you. The river remembers every ride kindly." data-lang="en-IE">✿ Guardian Flow — tap to hear</button>
+</section>
+
+<section class="glass" data-skin>
+<p class="era">Ⅰ the ride</p><h2>≋ Whirly Board</h2>
+<p>Drag on the water, hold ◀ ▶, or use ← →. Lean too hard and the board tips — ease back to centre to settle. Mint rings steady you, peaches score, rocks knock you sideways. When the <span class="red">red rain</span> streaks in, thread between the drops.</p>
+<canvas class="game" id="game" width="640" height="480" aria-label="River Fun game. Steer the whirly board with arrow keys or drag."></canvas>
+<div class="hud"><span id="hudDist">≋ 0 m</span><span id="hudScore">🍑 0</span><span id="hudTilt">balance —</span><span id="hudState">ready when you are</span></div>
+<div class="pad">
+<button id="left" aria-label="Steer left">◀</button>
+<button id="start">▶ ride</button>
+<button id="right" aria-label="Steer right">▶</button>
+</div>
+</section>
+
+<section class="glass" data-skin>
+<p class="era">Ⅱ red rain, both doors</p><h2>🌧 The other bank</h2>
+<p>The same red weather falls over <a href="../rain-fun/">Rain Fun</a> — dodge it there, collect the lanterns, and mind the puzzle hiding in the rain. A platformer sleeps behind a knock. Guardian Flow hums the clue on the other side.</p>
+<button class="card" data-say="Red rain in the river, red rain in the rain. Two doors, one weather, and a little platformer sleeping behind a backwards knock." data-lang="en-IE">🌧 both doors — tap to hear</button>
+</section>
+
+<section class="glass" data-skin>
+<p class="era">◎ one flow</p>
+<div class="rail">
+<a href="https://saelion.co/">⌂ saelion.co</a>
+<a href="../hub/">◎ hub</a>
+<a href="../rain-fun/">🌧 rain fun</a>
+<a href="https://saelion-mishmallow.pages.dev/">◎ mishmallow</a>
+<a href="../am/">◎ am:mm</a>
+<a href="../americano-cubano/">☕ americano cubano</a>
+<a href="../peach-fall/">🍑 peach fall</a>
+<a href="../700-hours/">⏳ 700 hours</a>
+<a href="../after-image/">🎺 after image</a>
+<a href="../hypnogogia/">☾ hypnogogia</a>
+<a href="../cast/">✦ cast</a>
+<a href="https://saelion.co/slipwake">≋ slipwake</a>
+</div>
+</section>
+</main>
+<script>
+const body=document.body,lights=['sun','dusk','night'];
+function setLight(l){body.dataset.light=l;try{localStorage.setItem('river-light',l)}catch(e){}
+document.querySelectorAll('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===l));
+document.querySelectorAll('[data-skin]').forEach(s=>{s.classList.remove('sb-sheet','hmp-card','hmp-card--glass','df-caption');
+if(l==='sun')s.classList.add('sb-sheet');if(l==='dusk')s.classList.add('hmp-card','hmp-card--glass');if(l==='night')s.classList.add('df-caption');});}
+document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>setLight(b.dataset.set));
+try{const s=localStorage.getItem('river-light');setLight(lights.includes(s)?s:'dusk')}catch(e){setLight('dusk')}
+addEventListener('keydown',e=>{if(e.key>='1'&&e.key<='3')setLight(lights[+e.key-1]);
+if(e.key==='f'||e.key==='F')toggleFs();if(e.key==='Escape')hush();});
+function toggleFs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
+document.getElementById('fs').onclick=toggleFs;
+function hush(){try{speechSynthesis.cancel()}catch(e){}}
+document.getElementById('hush').onclick=hush;
+document.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>{try{
+const u=new SpeechSynthesisUtterance(b.dataset.say);u.lang=b.dataset.lang;u.rate=.88;u.pitch=.92;
+const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith(b.dataset.lang.slice(0,2)));if(v)u.voice=v;
+speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}});
+/* synthesized sound only */
+let AC=null;function ac(){AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC;}
+function tone(f,dur,type,g0){try{const c=ac(),o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.value=f;
+g.gain.setValueAtTime(g0||.1,c.currentTime);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(dur||.6));
+o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+(dur||.6)+.05);}catch(e){}}
+/* ---- Whirly Board ride ---- */
+const gc=document.getElementById('game'),gx=gc.getContext('2d');
+const W=640,H=480;let running=false,raf=null,last=0;
+let px=W/2,tilt=0,steer=0,dist=0,score=0,speed=150,items=[],drops=[],spawn=0,rainT=0,whirl=0;
+const hudD=document.getElementById('hudDist'),hudS=document.getElementById('hudScore'),
+hudT=document.getElementById('hudTilt'),hudSt=document.getElementById('hudState');
+function reset(){px=W/2;tilt=0;dist=0;score=0;speed=150;items=[];drops=[];spawn=0;rainT=6;whirl=0;}
+function spawnItem(){const kinds=['ring','peach','rock','peach','ring'];
+items.push({k:kinds[Math.floor(Math.random()*kinds.length)],x:60+Math.random()*(W-120),y:-30,r:16});}
+function drawGame(){
+const g=gx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#17584e');g.addColorStop(1,'#0a2e2a');
+gx.fillStyle=g;gx.fillRect(0,0,W,H);
+/* banks */
+gx.fillStyle='rgba(255,214,170,.5)';gx.fillRect(0,0,34,H);gx.fillRect(W-34,0,34,H);
+/* current streaks */
+gx.strokeStyle='rgba(180,255,230,.35)';gx.lineWidth=3;gx.beginPath();
+for(let i=0;i<9;i++){const x=60+i*65,y=((dist*3+i*97)%(H+80))-40;
+gx.moveTo(x,y);gx.quadraticCurveTo(x+10,y+26,x,y+52);}gx.stroke();
+/* red rain */
+gx.strokeStyle='rgba(255,90,70,.85)';gx.lineWidth=3;gx.beginPath();
+drops.forEach(d=>{gx.moveTo(d.x,d.y);gx.lineTo(d.x-6,d.y+22);});gx.stroke();
+/* items */
+items.forEach(it=>{if(it.k==='ring'){gx.strokeStyle='#7fe8c3';gx.lineWidth=5;
+gx.beginPath();gx.arc(it.x,it.y,it.r,0,7);gx.stroke();}
+else if(it.k==='peach'){gx.font='30px serif';gx.fillText('🍑',it.x-15,it.y+11);}
+else{gx.fillStyle='#5b6b72';gx.beginPath();gx.arc(it.x,it.y,it.r,0,7);gx.fill();
+gx.fillStyle='rgba(255,255,255,.35)';gx.beginPath();gx.arc(it.x-5,it.y-6,6,0,7);gx.fill();}});
+/* Guardian Flow on the bank */
+gx.font='34px serif';gx.fillText('✿',6,64);
+gx.fillStyle='rgba(234,255,244,.9)';gx.font='13px Georgia';gx.fillText('Guardian Flow',2,84);
+/* whirly board + rider */
+const by=H-92;gx.save();gx.translate(px,by);gx.rotate(tilt*.5);
+gx.fillStyle='#e8b06a';gx.beginPath();gx.ellipse(0,16,52,13,0,0,7);gx.fill();
+gx.strokeStyle='#ff7a6b';gx.lineWidth=4;gx.beginPath();gx.ellipse(0,16,52,13,0,Math.PI*(whirl%1),Math.PI*(whirl%1)+2.2);gx.stroke();
+gx.font='44px serif';gx.fillText('🧍‍♀️',-22,12);gx.restore();
+/* balance needle */
+gx.fillStyle='rgba(0,0,0,.35)';gx.fillRect(W/2-90,14,180,10);
+gx.fillStyle=Math.abs(tilt)>.75?'#ff7a6b':'#7fe8c3';
+gx.fillRect(W/2+tilt*86-4,12,8,14);}
+function stepGame(t){if(!running)return;const dt=Math.min(.05,(t-last)/1000||.016);last=t;
+dist+=speed*dt/12;speed=Math.min(330,speed+dt*4);whirl+=dt*2;
+tilt+=steer*dt*2.4;tilt*=Math.pow(.35,dt); /* settle toward centre */
+px+= (steer*260+tilt*190)*dt;px=Math.max(70,Math.min(W-70,px));
+if(Math.abs(tilt)>1){tilt=Math.sign(tilt)*.55;score=Math.max(0,score-1);
+hudSt.textContent='wobble! Guardian Flow steadies you';tone(196,.4,'triangle',.12);}
+spawn-=dt;if(spawn<=0){spawnItem();spawn=.75-Math.min(.35,dist/900);}
+rainT-=dt;if(rainT<=0){for(let i=0;i<14;i++)drops.push({x:50+Math.random()*(W-100),y:-20-Math.random()*160});
+rainT=7+Math.random()*5;hudSt.textContent='🌧 red rain — thread the drops';tone(880,.5,'sine',.05);}
+const by=H-92;
+items=items.filter(it=>{it.y+=speed*dt;
+if(Math.abs(it.y-by)<34&&Math.abs(it.x-px)<46){
+if(it.k==='peach'){score+=2;hudSt.textContent='🍑 peach! +2';tone(1046,.35);}
+else if(it.k==='ring'){score+=1;tilt*=.3;hudSt.textContent='◎ mint ring — balanced';tone(784,.4);}
+else{tilt+= (px<it.x?-0.7:0.7);hudSt.textContent='🪨 rock knock!';tone(147,.35,'triangle',.14);}
+return false;}return it.y<H+40;});
+drops=drops.filter(d=>{d.y+=430*dt;d.x-=40*dt;
+if(Math.abs(d.y-by)<26&&Math.abs(d.x-px)<30){tilt+=(Math.random()<.5?-.5:.5);
+hudSt.textContent='🌧 red drop clipped the board';tone(523,.3,'triangle',.08);return false;}
+return d.y<H+30;});
+hudD.textContent='≋ '+Math.floor(dist)+' m';hudS.textContent='🍑 '+score;
+hudT.textContent='balance '+(Math.abs(tilt)<.25?'true':Math.abs(tilt)<.7?'leaning':'wobbling!');
+drawGame();raf=requestAnimationFrame(stepGame);}
+const startBtn=document.getElementById('start');
+startBtn.onclick=()=>{if(running){running=false;cancelAnimationFrame(raf);
+startBtn.textContent='▶ ride';hudSt.textContent='paused on the bank';return;}
+reset();running=true;last=performance.now();startBtn.textContent='⏸ rest';
+hudSt.textContent='riding — steer soft';tone(659,.5);raf=requestAnimationFrame(stepGame);};
+function hold(id,v){const b=document.getElementById(id);
+const on=e=>{e.preventDefault();steer=v;},off=()=>{if(steer===v)steer=0;};
+b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);
+b.addEventListener('pointerleave',off);b.addEventListener('pointercancel',off);}
+hold('left',-1);hold('right',1);
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){steer=-1;e.preventDefault();}
+if(e.key==='ArrowRight'){steer=1;e.preventDefault();}});
+addEventListener('keyup',e=>{if(e.key==='ArrowLeft'&&steer===-1)steer=0;
+if(e.key==='ArrowRight'&&steer===1)steer=0;});
+let dragX=null;
+gc.addEventListener('pointerdown',e=>{dragX=e.clientX;gc.setPointerCapture(e.pointerId);});
+gc.addEventListener('pointermove',e=>{if(dragX===null)return;
+steer=Math.max(-1,Math.min(1,(e.clientX-dragX)/40));});
+const endDrag=()=>{dragX=null;steer=0;};
+gc.addEventListener('pointerup',endDrag);gc.addEventListener('pointercancel',endDrag);
+drawGame();
+/* Conway glider lantern fireflies */
+const cv=document.getElementById('sky'),ctx=cv.getContext('2d');
+let SW,SH,cell=18,cols,rows,grid=new Set(),gen=0,trail=[];
+const key=(x,y)=>x+','+y;
+function resize(){SW=cv.width=innerWidth;SH=cv.height=innerHeight;cols=Math.ceil(SW/cell);rows=Math.ceil(SH/cell);}
+resize();addEventListener('resize',resize);
+function glider(x,y){[[1,0],[2,1],[0,2],[1,2],[2,2]].forEach(([a,b])=>grid.add(key((x+a+cols)%cols,(y+b+rows)%rows)));}
+for(let i=0;i<7;i++)glider(Math.floor(Math.random()*cols*.8),Math.floor(Math.random()*rows*.6));
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function step(){const n=new Map();grid.forEach(k=>{const[x,y]=k.split(',').map(Number);
+for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){if(!a&&!b)continue;const kk=key((x+a+cols)%cols,(y+b+rows)%rows);n.set(kk,(n.get(kk)||0)+1);}});
+const next=new Set();n.forEach((c,k)=>{if(c===3||(c===2&&grid.has(k)))next.add(k);});
+grid=next;gen++;if(grid.size<8)glider(Math.floor(Math.random()*cols*.8),2);
+document.getElementById('gen').textContent='generation '+gen+' · '+grid.size+' lantern cells aloft';}
+function draw(){ctx.clearRect(0,0,SW,SH);
+trail.push(new Set(grid));if(trail.length>14)trail.shift();
+trail.forEach((g,i)=>{ctx.globalAlpha=.05+.5*(i/trail.length);ctx.fillStyle='#a9f2d4';
+g.forEach(k=>{const[x,y]=k.split(',').map(Number);const px2=x*cell,py2=y*cell;
+ctx.beginPath();ctx.moveTo(px2+cell/2,py2+2);ctx.lineTo(px2+cell-2,py2+cell-2);ctx.lineTo(px2+2,py2+cell-2);ctx.closePath();ctx.fill();});});
+ctx.globalAlpha=1;}
+draw();
+if(!reduced)setInterval(()=>{step();draw();},240);
+cv.addEventListener('pointerdown',e=>{glider(Math.floor(e.clientX/cell)-1,Math.floor(e.clientY/cell)-1);tone(740,.4);draw();});
+</script></body></html>

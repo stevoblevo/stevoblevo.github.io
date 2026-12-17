@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>700 Hours · Saelion</title>
+<meta name="description" content="700 hours of finished Saelion worlds and table reads. 7.29 done, honestly counted. Breathe, meet, exchange, obliterate.">
+<link rel="canonical" href="https://stevoblevo.github.io/700-hours/">
+<meta property="og:title" content="700 Hours · Saelion"><meta property="og:type" content="website">
+<meta property="og:url" content="https://stevoblevo.github.io/700-hours/">
+<meta name="theme-color" content="#1a1024">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>◎</text></svg>">
+<!--
+ 700 HOURS 2026-12-17 — commitment tracker, STAGED not published.
+ Facts: 18 MP3s 7:17:11 incl duplicate 44:01, unique ~6:33, longest 108:03.
+ Progress 7.29/700 = 1.04%. Only unique finished reachable work counts.
+ Real kits: Storeybrook 1.5.1 sb-washes/sb-sheet · Hypermetapunk 0.5.2
+ hmp-horizon/hmp-gridfloor/hmp-card--glass · Depthfield 2.5.1 df-world/df-caption.
+ Keys 1·2·3 lights · f fullscreen · Esc hush · tap sky = synthesized tone.
+ Glue links = live doors only; staged doors named, never linked to a 404.
+ Publish = push 700-hours/ to stevoblevo.github.io with Steven approving.
+-->
+<link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/bundle.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/bundle.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/bundle.css">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;overflow-x:hidden;transition:background .8s,color .8s;-webkit-tap-highlight-color:transparent}
+body[data-light=sun]{background:#f3ecdd;color:#2b2118}body[data-light=dusk]{background:#1d1430;color:#f2e9ff}body[data-light=night]{background:#0a0714;color:#e6dcff}
+:focus-visible{outline:3px solid #ffb3d9;outline-offset:3px;border-radius:10px}
+.layer{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .9s}
+body[data-light=sun] #layerDay,body[data-light=dusk] #layerDusk,body[data-light=night] #layerNight{opacity:1}
+#layerDay .sb-washes{position:absolute;inset:0}#layerDusk .hmp-gridfloor{position:absolute;left:0;right:0;bottom:0;height:38%}
+#layerNight canvas.df-world{position:absolute;inset:0;width:100%;height:100%}
+#sky{position:fixed;inset:0;z-index:1;cursor:pointer}
+nav.bar{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:2px;max-width:calc(100vw - 16px);background:rgba(24,12,34,.62);backdrop-filter:blur(14px);border:1px solid rgba(255,179,217,.45);border-radius:999px;padding:5px 8px}
+nav.bar button{min-width:44px;min-height:44px;display:grid;place-items:center;border:0;background:transparent;color:#fff0f8;font-size:18px;border-radius:999px;cursor:pointer}
+nav.bar button[aria-pressed=true]{background:rgba(255,179,217,.35)}
+main{position:relative;z-index:2;max-width:880px;margin:0 auto;padding:96px 18px 72px;pointer-events:none}
+main a,main button{pointer-events:auto}
+.glass{position:relative;background:rgba(255,220,240,.10);border:1px solid rgba(255,179,217,.42);backdrop-filter:blur(16px);border-radius:20px;padding:26px;margin:22px 0;box-shadow:0 18px 50px rgba(20,4,30,.35)}
+body[data-light=sun] .glass{background:rgba(255,255,255,.68)}
+h1{font-size:clamp(42px,10vw,84px);line-height:.96;margin:.12em 0}h2{font-size:clamp(24px,5vw,36px);margin:.2em 0 .5em}
+.era{letter-spacing:.3em;text-transform:uppercase;font-size:12px;opacity:.85}
+p,li{font-size:18px;line-height:1.65}.line{font-style:italic;font-size:22px}
+.big{font-size:clamp(40px,9vw,72px);font-variant-numeric:tabular-nums;line-height:1}
+.barwrap{height:26px;border-radius:999px;border:1px solid rgba(255,179,217,.6);overflow:hidden;background:rgba(10,4,20,.35)}
+body[data-light=sun] .barwrap{background:rgba(255,255,255,.7)}
+#fill{height:100%;width:0;background:linear-gradient(90deg,#ffb3d9,#ffd98a,#9fe8d8);transition:width 1.6s ease}
+.miles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr));gap:12px}
+.mile{border:1px solid rgba(255,179,217,.45);border-radius:16px;padding:16px;background:rgba(30,10,44,.28)}
+body[data-light=sun] .mile{background:rgba(255,255,255,.55)}
+.mile b{font-size:30px;display:block}.mile span{opacity:.88}
+table{width:100%;border-collapse:collapse;font-size:16px}th,td{padding:10px 8px;border-bottom:1px solid rgba(255,179,217,.35);text-align:left;vertical-align:top}
+.glue{display:flex;flex-wrap:wrap;gap:8px}.glue a{color:inherit;text-decoration:none;border:1px solid rgba(255,179,217,.5);border-radius:999px;padding:10px 16px;min-height:44px;display:inline-flex;align-items:center;background:rgba(40,14,54,.35)}
+body[data-light=sun] .glue a{background:rgba(255,255,255,.6)}
+.staged{opacity:.75;font-style:italic}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body data-light="dusk">
+<div class="layer" id="layerDay"><div class="sb-washes"></div></div>
+<div class="layer" id="layerDusk"><div class="hmp-horizon"></div><div class="hmp-gridfloor"></div></div>
+<div class="layer" id="layerNight"><canvas class="df-world" id="dfc"></canvas></div>
+<div id="sky" aria-hidden="true"></div>
+<nav class="bar" aria-label="Lights and fullscreen">
+<button data-set="sun" aria-pressed="false" aria-label="Storeybrook daylight">☀</button>
+<button data-set="dusk" aria-pressed="true" aria-label="Hypermetapunk dusk">◐</button>
+<button data-set="night" aria-pressed="false" aria-label="Depthfield night">☾</button>
+<button id="fs" aria-label="Fullscreen">⛶</button>
+</nav>
+<main>
+<section class="glass hmp-card--glass">
+<p class="era">Saelion · the commitment</p>
+<h1>700 Hours</h1>
+<p class="line">Breathe, meet, exchange, and obliterate — one finished hour at a time.</p>
+<p class="big"><span id="done">7.29</span> / 700</p>
+<div class="barwrap" role="progressbar" aria-label="Hours completed" aria-valuemin="0" aria-valuemax="700" aria-valuenow="7.29"><div id="fill"></div></div>
+<p><b>1.04% done.</b> 18 MP3s · 7:17:11 total, including a duplicate 44:01 —
+unique audio ≈ 6:33, and both numbers stay on the record.
+Longest single read: 108:03. Only unique, finished, reachable work counts.
+Duplicates, drafts, and staged pages never pad the bar.</p>
+</section>
+
+<section class="glass">
+<h2>Milestones</h2>
+<div class="miles">
+<div class="mile"><b>10</b><span>First light — staged doors live, no 404s</span></div>
+<div class="mile"><b>50</b><span>Season one — Peach Fall complete</span></div>
+<div class="mile"><b>100</b><span>The library — a stranger can get lost happily</span></div>
+<div class="mile"><b>250</b><span>Deep middle — eras &amp; playable games</span></div>
+<div class="mile"><b>500</b><span>The long shelf — weeks of browsing</span></div>
+<div class="mile"><b>700</b><span>The promise — reconciled file by file</span></div>
+</div>
+</section>
+
+<section class="glass">
+<h2>The honest pace</h2>
+<table><tr><th>Pace</th><th>Finished / week</th><th>To 700</th></tr>
+<tr><td>Slow ember</td><td>2 h</td><td>~6.7 years</td></tr>
+<tr><td>Steady</td><td>5 h</td><td>~2.7 years</td></tr>
+<tr><td><b>Committed</b></td><td><b>10 h</b></td><td><b>~16 months</b></td></tr>
+<tr><td>Two-a-day</td><td>14 h</td><td>just under a year</td></tr></table>
+<p>One Peach Fall season — 34 episodes, Jan 1 to Mar 1, 2027, four arcs —
+is roughly 3–7 finished hours. A whole season is about 1% of 700.
+That is the true shape of the promise, and why worlds, games, and
+long reads carry weight beside the episodes.</p>
+</section>
+
+<section class="glass">
+<h2>Phases</h2>
+<ul>
+<li><b>0 · Foundation — done.</b> 16 live doors, three kits, the Drive vault (~601 MB, owner-only).</li>
+<li><b>1 · Close the gaps → 10.</b> Publish the staged doors; Peach Fall Arc I.</li>
+<li><b>2 · First season → 50.</b> Peach Fall complete; Mesoforte playable.</li>
+<li><b>3 · Library → 100.</b> After Image / Hypnogogia playable slice.</li>
+<li><b>4 · Deep middle → 250.</b> 1526 / 1926 / 1933 eras; Rain Fun &amp; River Fun.</li>
+<li><b>5 · Long shelf → 500.</b> A catalogue browsable for weeks.</li>
+<li><b>6 · The promise → 700.</b> Every hour verified, then Steven names the next number.</li>
+</ul>
+</section>
+
+<section class="glass">
+<h2>Tracker</h2>
+<table><tr><th>Week of</th><th>Added</th><th>Cumulative</th><th>Proof</th></tr>
+<tr><td>2026-12-17 baseline</td><td>7.29 h</td><td><b>7.29 / 700</b></td>
+<td>18 MP3s, 7:17:11 incl. duplicate 44:01; unique ≈6:33; longest 108:03</td></tr>
+<tr><td>next week</td><td>—</td><td>—</td><td>append, never rewrite</td></tr></table>
+<p class="df-caption">Weekly: add finished runtimes, link proof, move the bar. Monthly: reconcile against the actual files.</p>
+</section>
+
+<section class="glass sb-sheet">
+<h2>≋ The glue — live doors</h2>
+<div class="glue">
+<a href="https://saelion.co/">◎ saelion.co</a><a href="https://saelion.co/ways">ways</a>
+<a href="https://saelion.co/toolkit">toolkit</a><a href="https://saelion.co/slipwake">slipwake</a>
+<a href="https://saelion-mishmallow.pages.dev/">mishmallow</a>
+<a href="https://saelion-mishmallow.pages.dev/spells/">spells</a>
+<a href="https://saelion-mishmallow.pages.dev/gabe/">for gabe</a>
+<a href="https://stevoblevo.github.io/hub/">hub</a><a href="https://stevoblevo.github.io/cast/">cast</a>
+<a href="https://stevoblevo.github.io/after-image/">after image</a>
+<a href="https://stevoblevo.github.io/hypnogogia/">hypnogogia</a>
+<a href="https://stevoblevo.github.io/bs/">bs</a><a href="https://stevoblevo.github.io/redeemer/">redeemer</a>
+<a href="https://stevoblevo.github.io/everfallen/">everfallen</a>
+<a href="https://stevoblevo.github.io/grotto/">grotto</a>
+<a href="https://stevoblevo.github.io/mishmallow/">mishmallow · ghio</a>
+</div>
+<p class="staged">Staged, awaiting Steven's go (named, never linked to a 404):
+am · golden-table · dry-yoga · mm · americano-cubano · peach-fall · 700-hours.
+A missing door shows 101 / LOL / LOLO / OLO and drifts home.</p>
+</section>
+</main>
+<script>
+const DONE=7.29,TOTAL=700;
+requestAnimationFrame(()=>{document.getElementById('fill').style.width=(DONE/TOTAL*100)+'%';});
+let ac=null;
+function tone(f){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f||523.25;
+g.gain.setValueAtTime(.0001,ac.currentTime);g.gain.exponentialRampToValueAtTime(.12,ac.currentTime+.04);
+g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+1.1);o.connect(g).connect(ac.destination);
+o.start();o.stop(ac.currentTime+1.2);}catch(e){}}
+function setLight(v){document.body.dataset.light=v;
+document.querySelectorAll('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===v?'true':'false'));
+tone(v==='sun'?659.25:v==='dusk'?523.25:392);}
+document.querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()=>setLight(b.dataset.set)));
+document.getElementById('fs').addEventListener('click',()=>{
+if(document.fullscreenElement)document.exitFullscreen();
+else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();});
+document.getElementById('sky').addEventListener('click',e=>tone(392+ (e.clientX/innerWidth)*392));
+addEventListener('keydown',e=>{
+if(e.key==='1')setLight('sun');else if(e.key==='2')setLight('dusk');else if(e.key==='3')setLight('night');
+else if(e.key==='f'||e.key==='F')document.getElementById('fs').click();
+else if(e.key==='Escape'&&ac)ac.suspend();});
+(function stars(){const c=document.getElementById('dfc'),x=c.getContext('2d');let w,h,pts=[];
+function size(){w=c.width=innerWidth;h=c.height=innerHeight;
+pts=Array.from({length:140},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.6+.3,p:Math.random()*6.28}));}
+size();addEventListener('resize',size);
+(function draw(t){x.clearRect(0,0,w,h);x.fillStyle='#e6dcff';
+pts.forEach(p=>{x.globalAlpha=.35+.65*Math.abs(Math.sin(t/900+p.p));
+x.beginPath();x.arc(p.x,p.y,p.r,0,6.29);x.fill();});x.globalAlpha=1;
+requestAnimationFrame(draw);})(0);})();
+</script></body></html>

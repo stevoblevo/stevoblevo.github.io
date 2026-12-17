@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rain Fun · Whirly Board — Red Rain · a puzzle sleeps here</title>
+<meta name="description" content="Rain Fun — dodge the red rain, catch mint lanterns and peaches. Whirly Board Red Rain lives here and in River Fun. Something platform-shaped sleeps behind a knock.">
+<link rel="canonical" href="https://stevoblevo.github.io/rain-fun/">
+<meta property="og:title" content="Rain Fun · Whirly Board — Red Rain">
+<meta property="og:description" content="Dodge the red. Catch the mint. Knock backwards through the lights.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://stevoblevo.github.io/rain-fun/">
+<meta name="theme-color" content="#241016">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌧</text></svg>">
+<!--
+ RAIN FUN 2026-12-17 — Steven: "double down on river rain."
+ Whirly Board feature "Red Rain" lives inside Rain Fun AND River Fun;
+ a platformer hides in Rain Fun, unlockable as a PEG — puzzle Easter
+ egg, puzzle is the key mechanic (session 2026-11-29). Saelion in-game
+ as Guardian Flow. PEG here: knock backwards through the lights
+ (☾ then ◐ then ☀ — light buttons or the three stones) to reveal it.
+ Checklist: real kits ☀ Storeybrook 1.5.1 sb-washes/sb-sheet ·
+ ◐ Hypermetapunk 0.5.2 hmp-horizon/hmp-gridfloor/hmp-card--glass ·
+ ☾ Depthfield 2.5.1 df-world/df-caption · three lights 1·2·3 ·
+ ⛶ fullscreen f · fold/mobile · glyph nav · layered glass ·
+ glue rail one flow · sound synthesized only, no audio files ·
+ origami lantern fireflies = Conway gliders, tap sky to seed.
+ STAGED, not live: publish = push rain-fun/ (+ river-fun/) to
+ stevoblevo.github.io master while Steven watches; saelion.co route after.
+-->
+<link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/bundle.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/bundle.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/bundle.css">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;overflow-x:hidden;transition:background .8s,color .8s;-webkit-tap-highlight-color:transparent}
+body[data-light=sun]{background:#f3ecdd;color:#33211c}body[data-light=dusk]{background:#2a1626;color:#ffeef2}body[data-light=night]{background:#0d0714;color:#f3dcff}
+:focus-visible{outline:3px solid #ffb3a7;outline-offset:3px;border-radius:10px}
+.layer{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .9s}
+body[data-light=sun] #layerDay,body[data-light=dusk] #layerDusk,body[data-light=night] #layerNight{opacity:1}
+#layerDay .sb-washes{position:absolute;inset:0}#layerDusk .hmp-gridfloor{position:absolute;left:0;right:0;bottom:0;height:38%}
+#layerNight canvas.df-world{position:absolute;inset:0;width:100%;height:100%}
+#sky{position:fixed;inset:0;z-index:1;cursor:pointer}
+nav.bar{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:2px;max-width:calc(100vw - 16px);background:rgba(36,12,24,.66);backdrop-filter:blur(14px);border:1px solid rgba(255,179,167,.5);border-radius:999px;padding:5px 8px}
+nav.bar button,nav.bar a{min-width:44px;min-height:44px;display:grid;place-items:center;border:0;background:transparent;color:#ffeef2;font-size:18px;border-radius:999px;cursor:pointer;text-decoration:none}
+nav.bar button[aria-pressed=true]{background:rgba(255,122,107,.4)}
+main{position:relative;z-index:2;max-width:880px;margin:0 auto;padding:96px 18px 72px;pointer-events:none}
+main a,main button,main canvas{pointer-events:auto}
+.glass{position:relative;background:rgba(255,220,220,.09);border:1px solid rgba(255,179,167,.42);backdrop-filter:blur(16px);border-radius:20px;padding:26px;margin:22px 0;box-shadow:0 18px 50px rgba(30,4,16,.35)}
+body[data-light=sun] .glass{background:rgba(255,255,255,.68)}
+h1{font-size:clamp(42px,10vw,84px);line-height:.96;margin:.12em 0}h2{font-size:clamp(24px,5vw,36px)}
+.era{letter-spacing:.3em;text-transform:uppercase;font-size:12px;opacity:.85}
+p{font-size:19px;line-height:1.65}p a{color:inherit;text-decoration-color:rgba(255,122,107,.8);text-underline-offset:3px}.line{font-style:italic;font-size:23px}
+.card{min-height:52px;border:1px solid rgba(255,179,167,.55);border-radius:999px;padding:12px 22px;background:rgba(50,14,30,.35);color:inherit;font:inherit;cursor:pointer}
+body[data-light=sun] .card{background:rgba(255,255,255,.6)}
+canvas.game{display:block;width:100%;height:auto;aspect-ratio:4/3;max-height:62vh;border-radius:16px;border:1px solid rgba(255,179,167,.5);background:linear-gradient(180deg,#33182e,#160a1c);touch-action:none}
+.hud{display:flex;flex-wrap:wrap;gap:8px 18px;font-variant-numeric:tabular-nums;font-size:17px;margin:10px 0}
+.pad{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.pad button{flex:1 1 80px;min-height:56px;font-size:24px;border-radius:16px;border:1px solid rgba(255,179,167,.55);background:rgba(50,14,30,.4);color:inherit;cursor:pointer}
+body[data-light=sun] .pad button{background:rgba(255,255,255,.6)}
+.stones{display:flex;gap:10px;flex-wrap:wrap}
+.stones button{flex:1 1 80px;min-height:64px;font-size:30px;border-radius:16px;border:1px solid rgba(255,179,167,.55);background:rgba(50,14,30,.4);color:inherit;cursor:pointer}
+body[data-light=sun] .stones button{background:rgba(255,255,255,.6)}
+.stones button.lit{background:rgba(255,122,107,.45)}
+#peg{display:none}#peg.open{display:block}
+.rail{display:flex;flex-wrap:wrap;gap:8px}.rail a{color:inherit;text-decoration:none;border:1px solid rgba(255,179,167,.5);border-radius:999px;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;background:rgba(50,14,30,.28)}
+body[data-light=sun] .rail a{background:rgba(255,255,255,.55)}
+.red{color:#ff7a6b}body[data-light=sun] .red{color:#c22e1f}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body data-light="dusk">
+<div class="layer" id="layerDay"><div class="sb-washes"><div class="sb-wash"></div><div class="sb-sun"></div></div></div>
+<div class="layer" id="layerDusk"><div class="hmp-horizon"></div><div class="hmp-gridfloor"></div></div>
+<div class="layer" id="layerNight"><canvas class="df-world" id="dfc"></canvas></div>
+<canvas id="sky" aria-label="Sky. Tap to seed a Conway glider lantern firefly."></canvas>
+<nav class="bar" aria-label="Lights">
+<button data-set="sun" aria-pressed="false" title="Daylight 1">☀</button>
+<button data-set="dusk" aria-pressed="true" title="Dusk 2">◐</button>
+<button data-set="night" aria-pressed="false" title="Night 3">☾</button>
+<a href="../river-fun/" title="River Fun">≋</a>
+<button id="fs" title="Fullscreen f">⛶</button>
+<button id="hush" title="Hush Esc">⏹</button>
+</nav>
+<main>
+<section class="glass" data-skin>
+<p class="era">🌧 rain fun · whirly board</p>
+<h1>Dodge the <span class="red">red</span>.<br>Catch the mint.</h1>
+<p class="line">Guardian Flow holds the umbrella — mostly.</p>
+<p>Red Rain lives inside Rain Fun, and inside <a href="../river-fun/">River Fun</a> too — both doors, one weather. Saelion keeps the flow here as Guardian Flow, mint flats in the puddles. And something platform-shaped sleeps behind a knock, if you listen. Tap the sky: origami lantern fireflies, Conway gliders.</p>
+<p id="gen">generation 0 · lanterns aloft</p>
+<button class="card" data-say="I am Guardian Flow. Dodge the red, catch the mint, and if you want what sleeps here, knock backwards through the lights." data-lang="en-IE">✿ Guardian Flow — tap to hear</button>
+</section>
+
+<section class="glass" data-skin>
+<p class="era">Ⅰ the rain</p><h2>🌧 Red Rain catcher</h2>
+<p>Drag, hold ◀ ▶, or use ← →. Catch mint lanterns and peaches on the whirly board. <span class="red">Red drops</span> cost a heart — three splashes and Guardian Flow wrings you out.</p>
+<canvas class="game" id="game" width="640" height="480" aria-label="Rain Fun game. Move the catcher with arrow keys or drag, dodge red drops."></canvas>
+<div class="hud"><span id="hudScore">🍑 0</span><span id="hudHearts">♡♡♡</span><span id="hudState">ready when you are</span></div>
+<div class="pad">
+<button id="left" aria-label="Move left">◀</button>
+<button id="start">▶ rain</button>
+<button id="right" aria-label="Move right">▶</button>
+</div>
+</section>
+
+<section class="glass" data-skin>
+<p class="era">Ⅱ a puzzle sleeps here</p><h2>🚪 Knock, backwards</h2>
+<p>Guardian Flow knocks <em>backwards through the lights</em> when she wants the hidden door. Three stones remember the order — or use the lights up top, same knock.</p>
+<div class="stones" role="group" aria-label="Knock stones">
+<button data-knock="sun" aria-label="Knock sun stone">☀</button>
+<button data-knock="dusk" aria-label="Knock dusk stone">◐</button>
+<button data-knock="night" aria-label="Knock night stone">☾</button>
+</div>
+<p id="knockLine" aria-live="polite">The door is listening…</p>
+</section>
+
+<section class="glass" id="peg" data-skin>
+<p class="era">✦ peg · puzzle easter egg · unlocked</p><h2>🕹 The little platformer</h2>
+<p>You knocked it open. Run with ◀ ▶ or ← →, jump with ⤒, ↑, or space. Gather the peaches, mind the red puddle, reach Guardian Flow's door.</p>
+<canvas class="game" id="plat" width="640" height="480" aria-label="Hidden platformer. Arrow keys to run, space to jump."></canvas>
+<div class="hud"><span id="platScore">🍑 0 / 5</span><span id="platState">the door is open</span></div>
+<div class="pad">
+<button id="pLeft" aria-label="Run left">◀</button>
+<button id="pJump" aria-label="Jump">⤒</button>
+<button id="pRight" aria-label="Run right">▶</button>
+</div>
+</section>
+
+<section class="glass" data-skin>
+<p class="era">◎ one flow</p>
+<div class="rail">
+<a href="https://saelion.co/">⌂ saelion.co</a>
+<a href="../hub/">◎ hub</a>
+<a href="../river-fun/">≋ river fun</a>
+<a href="https://saelion-mishmallow.pages.dev/">◎ mishmallow</a>
+<a href="../am/">◎ am:mm</a>
+<a href="../americano-cubano/">☕ americano cubano</a>
+<a href="../peach-fall/">🍑 peach fall</a>
+<a href="../700-hours/">⏳ 700 hours</a>
+<a href="../after-image/">🎺 after image</a>
+<a href="../hypnogogia/">☾ hypnogogia</a>
+<a href="../cast/">✦ cast</a>
+<a href="https://saelion.co/slipwake">≋ slipwake</a>
+</div>
+</section>
+</main>
+<script>
+const body=document.body,lights=['sun','dusk','night'];
+function setLight(l){body.dataset.light=l;try{localStorage.setItem('rain-light',l)}catch(e){}
+document.querySelectorAll('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===l));
+document.querySelectorAll('[data-skin]').forEach(s=>{s.classList.remove('sb-sheet','hmp-card','hmp-card--glass','df-caption');
+if(l==='sun')s.classList.add('sb-sheet');if(l==='dusk')s.classList.add('hmp-card','hmp-card--glass');if(l==='night')s.classList.add('df-caption');});}
+try{const s=localStorage.getItem('rain-light');setLight(lights.includes(s)?s:'dusk')}catch(e){setLight('dusk')}
+addEventListener('keydown',e=>{if(e.key>='1'&&e.key<='3')knock(lights[+e.key-1]);
+if(e.key==='f'||e.key==='F')toggleFs();if(e.key==='Escape')hush();});
+function toggleFs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
+document.getElementById('fs').onclick=toggleFs;
+function hush(){try{speechSynthesis.cancel()}catch(e){}}
+document.getElementById('hush').onclick=hush;
+document.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>{try{
+const u=new SpeechSynthesisUtterance(b.dataset.say);u.lang=b.dataset.lang;u.rate=.88;u.pitch=.92;
+const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith(b.dataset.lang.slice(0,2)));if(v)u.voice=v;
+speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}});
+/* synthesized sound only */
+let AC=null;function ac(){AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC;}
+function tone(f,dur,type,g0){try{const c=ac(),o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.value=f;
+g.gain.setValueAtTime(g0||.1,c.currentTime);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(dur||.6));
+o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+(dur||.6)+.05);}catch(e){}}
+function rainNoise(){try{const c=ac(),len=c.sampleRate*1.2,buf=c.createBuffer(1,len,c.sampleRate),
+d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*.25;
+const src=c.createBufferSource();src.buffer=buf;const fl=c.createBiquadFilter();
+fl.type='lowpass';fl.frequency.value=900;const g=c.createGain();
+g.gain.setValueAtTime(.06,c.currentTime);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+1.2);
+src.connect(fl).connect(g).connect(c.destination);src.start();}catch(e){}}
+/* ---- PEG knock: backwards through the lights ☾ ◐ ☀ ---- */
+const seq=['night','dusk','sun'];let prog=0,unlocked=false;
+const knockLine=document.getElementById('knockLine');
+function knock(l){setLight(l);tone({sun:784,dusk:587,night:440}[l],.45);
+if(unlocked)return;
+if(l===seq[prog]){prog++;
+document.querySelectorAll('[data-knock]').forEach(b=>b.classList.toggle('lit',seq.slice(0,prog).includes(b.dataset.knock)));
+knockLine.textContent=prog<3?('knock… '+prog+' of 3 — keep going backwards'):'✦ the door sighs open';
+if(prog===3)unlockPeg();}
+else{prog=(l===seq[0])?1:0;
+document.querySelectorAll('[data-knock]').forEach(b=>b.classList.toggle('lit',prog===1&&b.dataset.knock==='night'));
+knockLine.textContent='the door hums, unmoved. Backwards, Guardian Flow said.';}}
+document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>knock(b.dataset.set));
+document.querySelectorAll('[data-knock]').forEach(b=>b.onclick=()=>knock(b.dataset.knock));
+try{if(localStorage.getItem('rain-peg')==='open'){/* still make them knock? no — kindness: remember */}}catch(e){}
+function unlockPeg(){unlocked=true;try{localStorage.setItem('rain-peg','open')}catch(e){}
+const peg=document.getElementById('peg');peg.classList.add('open');
+[523,659,784,1046].forEach((f,i)=>setTimeout(()=>tone(f,.5),i*140));
+glider(Math.floor(cols/2),3);draw();
+peg.scrollIntoView({behavior:'smooth',block:'start'});startPlat();}
+/* ---- Red Rain catcher ---- */
+const gc=document.getElementById('game'),gx=gc.getContext('2d');
+const W=640,H=480;let running=false,raf=null,last=0;
+let px=W/2,move=0,score=0,hearts=3,items=[],spawn=0,fall=210,whirl=0;
+const hudS=document.getElementById('hudScore'),hudH=document.getElementById('hudHearts'),hudSt=document.getElementById('hudState');
+function heartsText(){hudH.textContent='♥'.repeat(hearts)+'♡'.repeat(3-hearts);}
+function reset(){px=W/2;score=0;hearts=3;items=[];spawn=0;fall=210;heartsText();
+hudS.textContent='🍑 0';}
+function spawnItem(){const r=Math.random();
+items.push({k:r<.42?'red':(r<.72?'lantern':'peach'),x:40+Math.random()*(W-80),y:-24,vy:fall*(0.85+Math.random()*.5)});}
+function drawGame(){const g=gx.createLinearGradient(0,0,0,H);
+g.addColorStop(0,'#3a1c36');g.addColorStop(1,'#180b20');gx.fillStyle=g;gx.fillRect(0,0,W,H);
+gx.fillStyle='rgba(255,122,107,.22)';gx.beginPath();gx.ellipse(W/2,H-14,W/2,26,0,0,7);gx.fill();
+items.forEach(it=>{if(it.k==='red'){gx.strokeStyle='#ff5a46';gx.lineWidth=4;gx.beginPath();
+gx.moveTo(it.x,it.y);gx.lineTo(it.x-5,it.y+24);gx.stroke();
+gx.fillStyle='#ff5a46';gx.beginPath();gx.arc(it.x-5,it.y+27,5,0,7);gx.fill();}
+else if(it.k==='lantern'){gx.font='30px serif';gx.fillText('🏮',it.x-15,it.y+12);}
+else{gx.font='30px serif';gx.fillText('🍑',it.x-15,it.y+12);}});
+gx.font='30px serif';gx.fillText('✿',8,44);
+gx.fillStyle='rgba(255,238,242,.9)';gx.font='13px Georgia';gx.fillText('Guardian Flow',2,64);
+const by=H-58;gx.save();gx.translate(px,by);
+gx.fillStyle='#e8b06a';gx.beginPath();gx.ellipse(0,14,56,13,0,0,7);gx.fill();
+gx.strokeStyle='#ff7a6b';gx.lineWidth=4;gx.beginPath();
+gx.ellipse(0,14,56,13,0,Math.PI*(whirl%1),Math.PI*(whirl%1)+2.2);gx.stroke();
+gx.font='42px serif';gx.fillText('🧍‍♀️',-21,10);gx.restore();}
+function stepGame(t){if(!running)return;const dt=Math.min(.05,(t-last)/1000||.016);last=t;
+whirl+=dt*2;fall=Math.min(380,fall+dt*5);px+=move*360*dt;px=Math.max(60,Math.min(W-60,px));
+spawn-=dt;if(spawn<=0){spawnItem();spawn=.55;}
+const by=H-58;
+items=items.filter(it=>{it.y+=it.vy*dt;
+if(Math.abs(it.y-by)<30&&Math.abs(it.x-px)<50){
+if(it.k==='red'){hearts--;heartsText();hudSt.textContent='🌧 splash! red rain got in';
+tone(220,.4,'triangle',.14);rainNoise();
+if(hearts<=0){running=false;startBtn.textContent='▶ rain again';
+hudSt.textContent='wrung out at 🍑 '+score+' — Guardian Flow hands you a towel';}}
+else if(it.k==='lantern'){score+=1;hudSt.textContent='🏮 lantern caught';tone(880,.35);}
+else{score+=2;hudSt.textContent='🍑 peach! +2';tone(1046,.35);}
+hudS.textContent='🍑 '+score;return false;}
+return it.y<H+30;});
+drawGame();if(running)raf=requestAnimationFrame(stepGame);}
+const startBtn=document.getElementById('start');
+startBtn.onclick=()=>{if(running){running=false;cancelAnimationFrame(raf);
+startBtn.textContent='▶ rain';hudSt.textContent='paused under the awning';return;}
+reset();running=true;last=performance.now();startBtn.textContent='⏸ awning';
+hudSt.textContent='raining red — dodge, catch mint';rainNoise();raf=requestAnimationFrame(stepGame);};
+function hold(id,set){const b=document.getElementById(id);
+const on=e=>{e.preventDefault();set(1);},off=()=>set(0);
+b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);
+b.addEventListener('pointerleave',off);b.addEventListener('pointercancel',off);}
+hold('left',v=>move=v?-1:(move===-1?0:move));
+hold('right',v=>move=v?1:(move===1?0:move));
+let dragX=null;
+gc.addEventListener('pointerdown',e=>{dragX=e.clientX;gc.setPointerCapture(e.pointerId);});
+gc.addEventListener('pointermove',e=>{if(dragX===null)return;
+move=Math.max(-1,Math.min(1,(e.clientX-dragX)/30));});
+const endDrag=()=>{dragX=null;move=0;};
+gc.addEventListener('pointerup',endDrag);gc.addEventListener('pointercancel',endDrag);
+heartsText();drawGame();
+/* ---- hidden platformer ---- */
+const pc=document.getElementById('plat'),pxx=pc.getContext('2d');
+const plats=[{x:0,y:440,w:640,h:40},{x:90,y:360,w:130,h:16},{x:280,y:300,w:130,h:16},
+{x:450,y:240,w:130,h:16},{x:180,y:190,w:110,h:16},{x:40,y:120,w:110,h:16},{x:470,y:120,w:150,h:16}];
+let hero,peaches,pMove=0,pRaf=null,pLast=0,pRun=false;
+const platScore=document.getElementById('platScore'),platState=document.getElementById('platState');
+function resetPlat(){hero={x:36,y:396,vx:0,vy:0,w:30,h:44,ground:false};
+peaches=[{x:140,y:322},{x:335,y:262},{x:505,y:202},{x:225,y:152},{x:540,y:82}].map(p=>({...p,got:false}));
+platScore.textContent='🍑 0 / 5';}
+function drawPlat(){const g=pxx.createLinearGradient(0,0,0,H);
+g.addColorStop(0,'#241432');g.addColorStop(1,'#0e1a24');pxx.fillStyle=g;pxx.fillRect(0,0,W,H);
+pxx.strokeStyle='rgba(255,90,70,.5)';pxx.lineWidth=2;pxx.beginPath();
+for(let i=0;i<26;i++){const x=(i*53+((performance.now()/9)%53))%W,y=(i*97)%H;
+pxx.moveTo(x,y);pxx.lineTo(x-4,y+16);}pxx.stroke();
+plats.forEach(p=>{pxx.fillStyle='rgba(127,232,195,.28)';pxx.fillRect(p.x,p.y,p.w,p.h);
+pxx.strokeStyle='rgba(127,232,195,.8)';pxx.strokeRect(p.x,p.y,p.w,p.h);});
+pxx.fillStyle='rgba(255,90,70,.55)';pxx.beginPath();pxx.ellipse(360,448,86,12,0,0,7);pxx.fill();
+peaches.forEach(p=>{if(!p.got){pxx.font='28px serif';pxx.fillText('🍑',p.x-14,p.y+10);}});
+pxx.font='40px serif';pxx.fillText('🚪',566,116);
+pxx.font='15px Georgia';pxx.fillStyle='rgba(255,238,242,.92)';pxx.fillText('Guardian Flow',540,74);
+pxx.font='40px serif';pxx.fillText('🧍‍♀️',hero.x-5,hero.y+38);}
+function stepPlat(t){if(!pRun)return;const dt=Math.min(.04,(t-pLast)/1000||.016);pLast=t;
+hero.vx=pMove*230;hero.vy+=1500*dt;hero.x+=hero.vx*dt;hero.y+=hero.vy*dt;
+hero.x=Math.max(0,Math.min(W-hero.w,hero.x));hero.ground=false;
+plats.forEach(p=>{if(hero.x+hero.w>p.x&&hero.x<p.x+p.w&&
+hero.y+hero.h>=p.y&&hero.y+hero.h<=p.y+26&&hero.vy>=0){
+hero.y=p.y-hero.h;hero.vy=0;hero.ground=true;}});
+if(hero.y>H-60&&hero.x>270&&hero.x<450){platState.textContent='🌧 red puddle! back to the start, kindly';
+tone(220,.4,'triangle',.12);const got=peaches.filter(p=>p.got).length;resetPlat();
+peaches.forEach((p,i)=>p.got=i<got);platScore.textContent='🍑 '+got+' / 5';}
+peaches.forEach(p=>{if(!p.got&&Math.abs(p.x-(hero.x+15))<32&&Math.abs(p.y-(hero.y+22))<40){
+p.got=true;tone(1046,.35);
+platScore.textContent='🍑 '+peaches.filter(q=>q.got).length+' / 5';}});
+if(hero.x>556&&hero.y<130){const n=peaches.filter(p=>p.got).length;
+platState.textContent=n===5?'✦ door reached, all peaches — Guardian Flow bows':'🚪 door reached with 🍑 '+n+' — the rest still ripen';
+if(n===5){pRun=false;[784,988,1175].forEach((f,i)=>setTimeout(()=>tone(f,.5),i*150));}}
+drawPlat();if(pRun)pRaf=requestAnimationFrame(stepPlat);}
+function jump(){if(hero&&hero.ground){hero.vy=-640;hero.ground=false;tone(659,.3);}}
+function startPlat(){resetPlat();pRun=true;pLast=performance.now();
+platState.textContent='the door is open — run, little guardian';
+cancelAnimationFrame(pRaf);pRaf=requestAnimationFrame(stepPlat);}
+hold('pLeft',v=>pMove=v?-1:(pMove===-1?0:pMove));
+hold('pRight',v=>pMove=v?1:(pMove===1?0:pMove));
+document.getElementById('pJump').addEventListener('pointerdown',e=>{e.preventDefault();jump();});
+addEventListener('keydown',e=>{
+if(e.key==='ArrowLeft'){move=-1;pMove=-1;e.preventDefault();}
+if(e.key==='ArrowRight'){move=1;pMove=1;e.preventDefault();}
+if((e.key==='ArrowUp'||e.key===' ')&&unlocked){jump();e.preventDefault();}});
+addEventListener('keyup',e=>{
+if(e.key==='ArrowLeft'){if(move===-1)move=0;if(pMove===-1)pMove=0;}
+if(e.key==='ArrowRight'){if(move===1)move=0;if(pMove===1)pMove=0;}});
+/* Conway glider lantern fireflies */
+const cv=document.getElementById('sky'),ctx=cv.getContext('2d');
+let SW,SH,cell=18,cols,rows,grid=new Set(),gen=0,trail=[];
+const key=(x,y)=>x+','+y;
+function resize(){SW=cv.width=innerWidth;SH=cv.height=innerHeight;cols=Math.ceil(SW/cell);rows=Math.ceil(SH/cell);}
+resize();addEventListener('resize',resize);
+function glider(x,y){[[1,0],[2,1],[0,2],[1,2],[2,2]].forEach(([a,b])=>grid.add(key((x+a+cols)%cols,(y+b+rows)%rows)));}
+for(let i=0;i<7;i++)glider(Math.floor(Math.random()*cols*.8),Math.floor(Math.random()*rows*.6));
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function step(){const n=new Map();grid.forEach(k=>{const[x,y]=k.split(',').map(Number);
+for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){if(!a&&!b)continue;const kk=key((x+a+cols)%cols,(y+b+rows)%rows);n.set(kk,(n.get(kk)||0)+1);}});
+const next=new Set();n.forEach((c,k)=>{if(c===3||(c===2&&grid.has(k)))next.add(k);});
+grid=next;gen++;if(grid.size<8)glider(Math.floor(Math.random()*cols*.8),2);
+document.getElementById('gen').textContent='generation '+gen+' · '+grid.size+' lantern cells aloft';}
+function draw(){ctx.clearRect(0,0,SW,SH);
+trail.push(new Set(grid));if(trail.length>14)trail.shift();
+trail.forEach((g,i)=>{ctx.globalAlpha=.05+.5*(i/trail.length);ctx.fillStyle='#ffc7b8';
+g.forEach(k=>{const[x,y]=k.split(',').map(Number);const qx=x*cell,qy=y*cell;
+ctx.beginPath();ctx.moveTo(qx+cell/2,qy+2);ctx.lineTo(qx+cell-2,qy+cell-2);ctx.lineTo(qx+2,qy+cell-2);ctx.closePath();ctx.fill();});});
+ctx.globalAlpha=1;}
+draw();
+if(!reduced)setInterval(()=>{step();draw();},240);
+cv.addEventListener('pointerdown',e=>{glider(Math.floor(e.clientX/cell)-1,Math.floor(e.clientY/cell)-1);tone(740,.4);draw();});
+</script></body></html>

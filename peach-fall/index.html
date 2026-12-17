@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Peach Fall · Ambassadors Season</title>
+<meta name="description" content="Peach Fall next season Jan 1–Mar 1 2027: 34 episodes, 4 arcs, ambassadors, six-seven trip. Ask Marcy, the pot answers.">
+<link rel="canonical" href="https://stevoblevo.github.io/peach-fall/">
+<link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/tokens.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/bundle.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/tokens.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/bundle.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/tokens.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/bundle.css">
+<style>body{margin:0;font-family:Georgia,serif;background:#1a1024;color:#f7ead9;min-height:100vh}
+main{max-width:760px;margin:auto;padding:8vh 6vw}h1{font-size:clamp(2.4rem,9vw,4.5rem);line-height:1.02}
+.glass{background:rgba(255,235,220,.08);border:1px solid rgba(255,200,170,.35);border-radius:24px;padding:1.2rem 1.4rem;backdrop-filter:blur(14px);margin:1rem 0}
+button{font:inherit;background:#e8a37c;border:0;border-radius:999px;padding:.7rem 1.3rem;cursor:pointer}
+a{color:#ffd9b0}nav a{margin-right:1rem}.peach{font-size:3rem}</style></head>
+<body><main>
+<nav><a href="https://saelion.co/">◎ home</a><a href="https://stevoblevo.github.io/hub/">hub</a><a href="https://stevoblevo.github.io/am/">AM:MM</a><a href="https://saelion-mishmallow.pages.dev/spells/">spells</a></nav>
+<p class="peach">🍑</p><h1>Peach Fall</h1>
+<p>Ambassadors Season · Jan 1 – Mar 1, 2027<br>34 episodes · 4 arcs · six stops, seventh home</p>
+<div class="glass"><h2>Ask Marcy — the pot answers</h2>
+<p id="pot">The pot is warm. Ask, and it will answer. (Play, never a forecast.)</p>
+<button id="ask">Ask the pot</button></div>
+<div class="glass"><h2>The arcs</h2><ol>
+<li>I · The Pot Warms — eps 1–9</li><li>II · Ambassadors Out — eps 10–17</li>
+<li>III · Six-Seven Trip — eps 18–26</li><li>IV · Peach Fall, Then Red Rain — eps 27–34</li></ol>
+<p>Finale Mar 1 at the golden table. Everyone can play. No 404s: 101 · LOL · LOLO · OLO.</p></div>
+<button id="fs">⛶ fullscreen</button>
+</main><script>
+const answers=["Yes, loves. Six stops out, seventh home. 🍑","34 episodes, 4 arcs — both readings honored.","Ambassadors: Marcy Wall, Gina bell, Brinkstons three lights.","Peach falls, then red rain. Ticket never expires.","101 · LOL · LOLO · OLO — no 404s on this road.","Flan on March 1. Christmas all year round."];
+let i=0;document.getElementById('ask').onclick=()=>{document.getElementById('pot').textContent=answers[i++%answers.length];
+try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();
+o.frequency.value=392;g.gain.setValueAtTime(.12,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+1.2);
+o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+1.2);}catch(e){}};
+document.getElementById('fs').onclick=()=>document.documentElement.requestFullscreen?.();
+addEventListener('keydown',e=>{if(e.key==='f')document.documentElement.requestFullscreen?.()});
+</script></body></html>
