@@ -1,12 +1,12 @@
 {
-  "current": "0.31",
+  "current": "0.31.1",
   "source": "https://github.com/stevoblevo/livloch",
   "versions": [
     {
       "v": "0.31",
       "path": "v0.31/",
       "source": "release/0.31",
-      "note": "Play on: take the hero in a Lean back or a Dreamwalk and give it back; a first screen with one thing to do (Walk in first, the chosen hero told once, the rest in two folds); plays with no network (Three.js and the fonts are in the folder, from 0.30.1, which was published on saelion.co only)"
+      "note": "Play on: take the hero in a Lean back or a Dreamwalk and give it back; a first screen with one thing to do (Walk in first, the chosen hero told once, the rest in two folds); plays with no network (Three.js and the fonts are in the folder, from 0.30.1, which was published on saelion.co only). 0.31.1 (root only): the troopers and the hollows stand up again; from 0.29 to 0.31 they were drawn lying flat on the snow"
     },
     {
       "v": "0.30",
