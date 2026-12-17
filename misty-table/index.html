@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Misty Table · pots, moss &amp; white balls</title>
+<meta name="description" content="A misty wooden table: terracotta pots seated in cup holders with water, literal plants growing from them by Conway Life, moss placemats growing moss, mini white table-tennis balls bouncing around the pots, and a magic bar.">
+<link rel="canonical" href="https://stevoblevo.github.io/misty-table/">
+<meta property="og:title" content="Misty Table · pots, moss &amp; white balls">
+<meta property="og:description" content="Terracotta pots in water-filled cup holders. Moss placemats growing moss. White balls bouncing round the pots. A magic bar at the end of the table.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://stevoblevo.github.io/misty-table/">
+<meta name="theme-color" content="#16302a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪴</text></svg>">
+<!--
+ MISTY TABLE 2026-12-17 — Steven, staged only, do NOT publish from here.
+ Checklist (site_toolkit_publishing): real kits ☀ Storeybrook 1.5.1
+ sb-washes/sb-sheet · ◐ Hypermetapunk 0.5.2 hmp-horizon/hmp-gridfloor/
+ hmp-card--glass · ☾ Depthfield 2.5.1 df-world/df-caption (same kit URLs
+ as river-fun) · three lights 1·2·3 · ⛶ fullscreen f · fold/mobile ·
+ glyph nav, sparse words · layered glass · glue rail one flow
+ (hub/am/golden-table/river-fun/rain-fun) · sound synthesized only.
+ Central mechanic, literal: cup holders are pot holders with water —
+ a terracotta pot sits in each, plants grow out of the pots driven by
+ Conway Life; moss placemats on the table visibly grow moss over time
+ (Conway + green spread); mini white table-tennis balls bounce around
+ the pots, playable paddle below. Magic bar: dragon fruit fly, banana
+ cherry, wispy whipped cream meringue, macaron making, laser light
+ show (synthesized, toggle). Micro warranty doors are name-only:
+ no product claims, prices or terms stated.
+ Publish (main chat, Steven watching): push misty-table/ to
+ stevoblevo.github.io master in one approval batch; saelion.co route after.
+-->
+<link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/bundle.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/bundle.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/bundle.css">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;overflow-x:hidden;transition:background .8s,color .8s;-webkit-tap-highlight-color:transparent}
+body[data-light=sun]{background:#eef3df;color:#21301f}body[data-light=dusk]{background:#14262e;color:#eafff4}body[data-light=night]{background:#070d16;color:#dcf5e8}
+:focus-visible{outline:3px solid #7fe8c3;outline-offset:3px;border-radius:10px}
+.layer{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .9s}
+body[data-light=sun] #layerDay,body[data-light=dusk] #layerDusk,body[data-light=night] #layerNight{opacity:1}
+#layerDay .sb-washes{position:absolute;inset:0}#layerDusk .hmp-gridfloor{position:absolute;left:0;right:0;bottom:0;height:38%}
+#layerNight canvas.df-world{position:absolute;inset:0;width:100%;height:100%}
+nav.bar{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:2px;max-width:calc(100vw - 16px);background:rgba(8,34,30,.66);backdrop-filter:blur(14px);border:1px solid rgba(127,232,195,.5);border-radius:999px;padding:5px 8px}
+nav.bar button,nav.bar a{min-width:44px;min-height:44px;display:grid;place-items:center;border:0;background:transparent;color:#eafff4;font-size:18px;border-radius:999px;cursor:pointer;text-decoration:none}
+nav.bar button[aria-pressed=true]{background:rgba(127,232,195,.35)}
+main{position:relative;z-index:2;max-width:880px;margin:0 auto;padding:96px 18px 72px}
+.glass{position:relative;background:rgba(190,255,230,.09);border:1px solid rgba(127,232,195,.42);backdrop-filter:blur(16px);border-radius:20px;padding:26px;margin:22px 0;box-shadow:0 18px 50px rgba(2,20,16,.35)}
+body[data-light=sun] .glass{background:rgba(255,255,255,.68)}
+h1{font-size:clamp(42px,10vw,84px);line-height:.96;margin:.12em 0}h2{font-size:clamp(24px,5vw,36px);margin:.2em 0}
+.era{letter-spacing:.3em;text-transform:uppercase;font-size:12px;opacity:.85}
+p{font-size:19px;line-height:1.65}p a{color:inherit;text-decoration-color:rgba(255,122,107,.8);text-underline-offset:3px}.line{font-style:italic;font-size:23px}
+.card{min-height:52px;border:1px solid rgba(127,232,195,.55);border-radius:999px;padding:12px 22px;background:rgba(8,40,34,.35);color:inherit;font:inherit;cursor:pointer}
+body[data-light=sun] .card{background:rgba(255,255,255,.6)}
+canvas.scene{display:block;width:100%;height:auto;border-radius:16px;border:1px solid rgba(127,232,195,.5);touch-action:none;background:#3a2a1c}
+.hud{display:flex;flex-wrap:wrap;gap:8px 18px;font-variant-numeric:tabular-nums;font-size:17px;margin:10px 0}
+.pad{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.pad button{flex:1 1 90px;min-height:56px;font-size:22px;border-radius:16px;border:1px solid rgba(127,232,195,.55);background:rgba(8,40,34,.4);color:inherit;cursor:pointer;font-family:inherit}
+body[data-light=sun] .pad button{background:rgba(255,255,255,.6)}
+.rail{display:flex;flex-wrap:wrap;gap:8px}.rail a{color:inherit;text-decoration:none;border:1px solid rgba(127,232,195,.5);border-radius:999px;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;background:rgba(8,40,34,.28)}
+body[data-light=sun] .rail a{background:rgba(255,255,255,.55)}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.door{border:1px solid rgba(127,232,195,.5);border-radius:18px;padding:22px 16px;text-align:center;background:rgba(8,40,34,.28);color:inherit;font:inherit;cursor:pointer;min-height:150px}
+body[data-light=sun] .door{background:rgba(255,255,255,.55)}
+.door .glyph{font-size:44px;display:block}.door .name{font-size:19px;line-height:1.4;display:block;margin-top:8px}
+.door .micro{letter-spacing:.25em;text-transform:uppercase;font-size:11px;opacity:.8;display:block;margin-top:8px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.swatches button{width:52px;height:52px;border-radius:50%;border:3px solid rgba(127,232,195,.5);cursor:pointer}
+.swatches button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 3px #7fe8c3}
+.macaron{width:150px;margin:18px auto 6px;text-align:center}
+.macaron .shell{height:34px;border-radius:75px 75px 18px 18px;transition:background .4s}
+.macaron .shell.bot{border-radius:18px 18px 75px 75px}
+.macaron .fill{height:16px;margin:2px 8px;border-radius:8px;transition:background .4s}
+.tray{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;min-height:26px;font-size:22px}
+@media(max-width:560px){.glass{padding:18px}.doors{grid-template-columns:1fr}p{font-size:17px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body data-light="dusk">
+<div class="layer" id="layerDay"><div class="sb-washes"><div class="sb-wash"></div><div class="sb-sun"></div></div></div>
+<div class="layer" id="layerDusk"><div class="hmp-horizon"></div><div class="hmp-gridfloor"></div></div>
+<div class="layer" id="layerNight"><canvas class="df-world" id="dfc"></canvas></div>
+<nav class="bar" aria-label="Lights">
+<button data-set="sun" aria-pressed="false" title="Daylight 1">☀</button>
+<button data-set="dusk" aria-pressed="true" title="Dusk 2">◐</button>
+<button data-set="night" aria-pressed="false" title="Night 3">☾</button>
+<a href="../golden-table/" title="Golden Table">✦</a>
+<button id="fs" title="Fullscreen f">⛶</button>
+<button id="hush" title="Hush Esc">⏹</button>
+</nav>
+<main>
+<section class="glass" data-skin>
+<p class="era">🪴 misty table</p>
+<h1>The table<br>grows things.</h1>
+<p class="line">Cup holders are pot holders. With water.</p>
+<p>A terracotta pot sits in every cup holder, water shining round its rim, and literal plants grow up out of the pots — Conway Life decides which shoots thrive. The placemats are moss placemats: watch them, they grow moss while you look. Mini white balls bounce around the pots, never through them. Tap the table to seed a glider and a patch of moss.</p>
+<canvas class="scene" id="table" width="800" height="520" aria-label="Misty wooden table. Terracotta pots in water-filled cup holders grow plants by Conway Life, moss placemats grow moss, white balls bounce around the pots. Tap to seed."></canvas>
+<div class="hud"><span id="hudGen">generation 0</span><span id="hudMoss">🌿 moss 0%</span><span id="hudShoots">🪴 shoots 0</span></div>
+<button class="card" data-say="Cup holders are pot holders, with water. Terracotta pots, literal plants, moss growing on the placemats, and little white balls bouncing round the pots. The misty table grows things." data-lang="en-IE">🪴 the table — tap to hear</button>
+</section>
+
+<section class="glass" data-skin>
+<p class="era">Ⅰ table tennis, round the pots</p><h2>🏓 Mini white balls</h2>
+<p>Drag, hold ◀ ▶, or use ← →. The paddle is yours; the terracotta pots in their cup holders are obstacles — balls bounce around them, off the moss placemats, and back to you. Add balls until the table is busy.</p>
+<canvas class="scene" id="game" width="640" height="480" aria-label="Table tennis mini game. Move the paddle to bounce white balls around terracotta pots."></canvas>
+<div class="hud"><span id="hudRally">rally 0</span><span id="hudBest">best 0</span><span id="hudBalls">balls 1</span><span id="hudState">ready when you are</span></div>
+<div class="pad">
+<button id="left" aria-label="Paddle left">◀</button>
+<button id="start">▶ play</button>
+<button id="addBall">＋ ball</button>
+<button id="right" aria-label="Paddle right">▶</button>
+</div>
+</section>
+
+<section class="glass" data-skin>
+<p class="era">Ⅱ magic bar</p><h2>✨ At the end of the table</h2>
+<p>The dragon fruit fly makes its rounds over a banana cherry and a wispy whipped-cream meringue. Make macarons below, then throw the laser light show over the mist.</p>
+<canvas class="scene" id="magic" width="800" height="360" aria-label="Magic bar. An animated dragon fruit fly circles a banana cherry and wispy whipped cream meringue. Laser light show toggles below."></canvas>
+<div class="pad">
+<button id="laser" aria-pressed="false">✦ laser light show</button>
+</div>
+<p class="era" style="margin-top:22px">macaron cookie making</p>
+<p>Pick a shell, pick a filling, make the macaron.</p>
+<div class="swatches" id="shells" aria-label="Macaron shell colour"></div>
+<div class="swatches" id="fills" aria-label="Macaron filling colour"></div>
+<div class="macaron" aria-hidden="true"><div class="shell" id="macTop"></div><div class="fill" id="macFill"></div><div class="shell bot" id="macBot"></div></div>
+<div class="tray" id="tray" aria-label="Macarons made"></div>
+<div class="pad"><button id="makeMac">◎ make macaron</button></div>
+</section>
+
+<section class="glass" data-skin>
+<p class="era">Ⅲ micro warranty doors</p><h2>🚪 Name-only doors</h2>
+<p>Two doors, names only — no claims, prices or terms stated here. Tap a door to hear its name.</p>
+<div class="doors">
+<button class="door" data-say="shark lift-away DLX navigator" data-lang="en"><span class="glyph">🚪</span><span class="name">shark lift-away DLX navigator</span><span class="micro">micro warranty door</span></button>
+<button class="door" data-say="Warrior Bushcraft box set" data-lang="en"><span class="glyph">🚪</span><span class="name">Warrior Bushcraft box set</span><span class="micro">micro warranty door</span></button>
+</div>
+</section>
+
+<section class="glass" data-skin>
+<p class="era">◎ one flow</p>
+<div class="rail">
+<a href="https://saelion.co/">⌂ saelion.co</a>
+<a href="../hub/">◎ hub</a>
+<a href="../am/">◎ am:mm</a>
+<a href="../golden-table/">✦ golden table</a>
+<a href="../river-fun/">≋ river fun</a>
+<a href="../rain-fun/">🌧 rain fun</a>
+<a href="https://saelion-mishmallow.pages.dev/">◎ mishmallow</a>
+<a href="../after-image/">🎺 after image</a>
+<a href="../hypnogogia/">☾ hypnogogia</a>
+<a href="../cast/">✦ cast</a>
+</div>
+</section>
+</main>
+<script>
+'use strict';
+const body=document.body,lights=['sun','dusk','night'];
+function setLight(l){body.dataset.light=l;try{localStorage.setItem('misty-light',l)}catch(e){}
+document.querySelectorAll('[data-set]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.set===l)));
+document.querySelectorAll('[data-skin]').forEach(s=>{s.classList.remove('sb-sheet','hmp-card','hmp-card--glass','df-caption');
+if(l==='sun')s.classList.add('sb-sheet');if(l==='dusk')s.classList.add('hmp-card','hmp-card--glass');if(l==='night')s.classList.add('df-caption');});}
+document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>setLight(b.dataset.set));
+try{const s=localStorage.getItem('misty-light');setLight(lights.includes(s)?s:'dusk')}catch(e){setLight('dusk')}
+function toggleFs(){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen();}
+document.getElementById('fs').onclick=toggleFs;
+function hush(){try{speechSynthesis.cancel()}catch(e){}stopLaserSound();}
+document.getElementById('hush').onclick=hush;
+addEventListener('keydown',e=>{if(e.key>='1'&&e.key<='3')setLight(lights[+e.key-1]);
+if(e.key==='f'||e.key==='F')toggleFs();if(e.key==='Escape')hush();});
+document.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>{try{
+const u=new SpeechSynthesisUtterance(b.dataset.say);u.lang=b.dataset.lang;u.rate=.88;u.pitch=.92;
+const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith(b.dataset.lang.slice(0,2)));if(v)u.voice=v;
+speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}tone(660,.35,'sine',.05);});
+/* synthesized sound only */
+let AC=null;function ac(){if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC;}
+function tone(f,dur,type,g0){try{const c=ac(),o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.value=f;
+g.gain.setValueAtTime(g0||.09,c.currentTime);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(dur||.5));
+o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+(dur||.5)+.05);}catch(e){}}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function hash(x,y){let h=(x*374761393+y*668265263)^0x5bf03635;h=(h^(h>>13))*1274126177;return((h^(h>>16))>>>0)/4294967295;}
+
+/* ===== central table: pots in cup holders, Conway plants, moss mats ===== */
+const tc=document.getElementById('table'),tx=tc.getContext('2d');
+const TW=800,TH=520;
+/* cup holders are pot holders: ring + water, terracotta pot seated in it */
+const pots=[{x:170,y:150,r:52},{x:400,y:110,r:58},{x:630,y:150,r:52},{x:280,y:360,r:56},{x:530,y:370,r:56}]
+.map(p=>({...p,vigor:.4,shoots:5}));
+/* moss placemats */
+const mats=[{x:60,y:210,w:300,h:110},{x:450,y:215,w:300,h:110},{x:250,y:425,w:300,h:70}];
+/* Conway grid over the whole tabletop */
+const COLS=50,ROWS=32,CW=TW/COLS,CH=TH/ROWS;
+let grid=new Set(),gen=0;const key=(x,y)=>x+','+y;
+function seedGlider(cx,cy){[[1,0],[2,1],[0,2],[1,2],[2,2]].forEach(([a,b])=>grid.add(key((cx+a+COLS)%COLS,(cy+b+ROWS)%ROWS)));}
+function seedBlinker(cx,cy){[-1,0,1].forEach(a=>grid.add(key((cx+a+COLS)%COLS,cy)));}
+pots.forEach(p=>{seedGlider(Math.round(p.x/CW)-1,Math.round(p.y/CH)-1);seedBlinker(Math.round(p.x/CW),Math.round(p.y/CH)+2);});
+mats.forEach(m=>{for(let i=0;i<26;i++){const gx=Math.floor((m.x+Math.random()*m.w)/CW),gy=Math.floor((m.y+Math.random()*m.h)/CH);grid.add(key(gx,gy));}
+seedGlider(Math.floor((m.x+40)/CW),Math.floor((m.y+20)/CH));});
+function inMat(px,py){return mats.some(m=>px>m.x&&px<m.x+m.w&&py>m.y&&py<m.y+m.h);}
+function stepLife(){
+const n=new Map();
+grid.forEach(k=>{const p=k.split(','),x=+p[0],y=+p[1];
+for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){if(!a&&!b)continue;
+const kk=key((x+a+COLS)%COLS,(y+b+ROWS)%ROWS);n.set(kk,(n.get(kk)||0)+1);}});
+const next=new Set();
+n.forEach((c,k)=>{if(c===3||(c===2&&grid.has(k)))next.add(k);});
+/* moss spread: live moss creeps to a neighbouring placemat cell,
+   so the mats visibly green over time, then hold at a lush ceiling */
+let mossCells=0,matCells=0;
+for(let gx=0;gx<COLS;gx++)for(let gy=0;gy<ROWS;gy++){const px=gx*CW+CW/2,py=gy*CH+CH/2;
+if(inMat(px,py)){matCells++;if(next.has(key(gx,gy)))mossCells++;}}
+if(mossCells<matCells*.72){const grown=new Set(next);
+next.forEach(k=>{const p=k.split(','),x=+p[0],y=+p[1],px=x*CW+CW/2,py=y*CH+CH/2;
+if(inMat(px,py)&&Math.random()<.16){const dx=[1,-1,0,0][Math.floor(Math.random()*4)],dy=[0,0,1,-1][Math.floor(Math.random()*4)];
+const nx=x+dx,ny=y+dy;if(nx>=0&&ny>=0&&nx<COLS&&ny<ROWS&&inMat(nx*CW+CW/2,ny*CH+CH/2))grown.add(key(nx,ny));}});
+grid=grown;}else grid=next;
+gen++;
+if(grid.size<40){pots.forEach(p=>seedGlider(Math.round(p.x/CW)-1,Math.round(p.y/CH)-1));}
+let moss=0;grid.forEach(k=>{const p=k.split(',');if(inMat(+p[0]*CW+CW/2,+p[1]*CH+CH/2))moss++;});
+pots.forEach(p=>{let live=0;grid.forEach(k=>{const q=k.split(','),px=+q[0]*CW,py=+q[1]*CH;
+if(Math.hypot(px-p.x,py-p.y)<p.r+34)live++;});
+p.vigor+=(Math.min(1,live/26)-p.vigor)*.25;p.shoots=3+Math.round(p.vigor*9);});
+document.getElementById('hudGen').textContent='generation '+gen;
+document.getElementById('hudMoss').textContent='🌿 moss '+Math.round(100*moss/Math.max(1,matCells))+'% of placemats';
+document.getElementById('hudShoots').textContent='🪴 shoots '+pots.reduce((s,p)=>s+p.shoots,0);
+}
+/* mini white balls bouncing around the pots (hero) */
+const heroBalls=[0,1,2].map(i=>({x:120+i*260,y:90+i*130,vx:(i%2?1:-1)*(120+i*30),vy:90+i*40,r:13}));
+function bounceBalls(balls,dt,W,H,obstacles,onHit){
+balls.forEach(b=>{b.x+=b.vx*dt;b.y+=b.vy*dt;
+if(b.x<b.r){b.x=b.r;b.vx=Math.abs(b.vx);}if(b.x>W-b.r){b.x=W-b.r;b.vx=-Math.abs(b.vx);}
+if(b.y<b.r){b.y=b.r;b.vy=Math.abs(b.vy);}if(b.y>H-b.r){b.y=H-b.r;b.vy=-Math.abs(b.vy);}
+obstacles.forEach(o=>{const dx=b.x-o.x,dy=b.y-o.y,d=Math.hypot(dx,dy),min=o.r+b.r;
+if(d>0&&d<min){const nx=dx/d,ny=dy/d;b.x=o.x+nx*min;b.y=o.y+ny*min;
+const dot=b.vx*nx+b.vy*ny;if(dot<0){b.vx-=2*dot*nx;b.vy-=2*dot*ny;if(onHit)onHit(b);}}});});}
+function drawPot(c,p,t){
+/* cup holder ring, water inside it */
+c.beginPath();c.arc(p.x,p.y,p.r+16,0,7);c.fillStyle='rgba(20,14,8,.55)';c.fill();
+c.beginPath();c.arc(p.x,p.y,p.r+12,0,7);c.fillStyle='#6b4a2f';c.fill();
+c.beginPath();c.arc(p.x,p.y,p.r+7,0,7);
+const wg=c.createRadialGradient(p.x-10,p.y-12,4,p.x,p.y,p.r+7);
+wg.addColorStop(0,'rgba(190,240,255,.95)');wg.addColorStop(1,'rgba(70,150,180,.9)');c.fillStyle=wg;c.fill();
+c.strokeStyle='rgba(255,255,255,.65)';c.lineWidth=2;
+c.beginPath();c.ellipse(p.x,p.y,p.r-2,(p.r-2)*.92,0,Math.PI*1.05,Math.PI*1.55);c.stroke();
+/* terracotta pot seated in the holder */
+c.beginPath();c.arc(p.x,p.y,p.r,0,7);c.fillStyle='#b85c38';c.fill();
+c.beginPath();c.arc(p.x,p.y,p.r-7,0,7);c.fillStyle='#c96a42';c.fill();
+c.beginPath();c.arc(p.x,p.y,p.r-15,0,7);c.fillStyle='#4a3220';c.fill(); /* soil */
+c.strokeStyle='rgba(255,210,180,.5)';c.lineWidth=3;
+c.beginPath();c.arc(p.x,p.y,p.r-3,Math.PI*1.1,Math.PI*1.6);c.stroke();
+/* literal plant: stems + leaves, height/count from Conway vigor */
+for(let i=0;i<p.shoots;i++){const a=hash(i,p.x)*Math.PI*2,rr=hash(p.y,i)*(p.r-24);
+const sx=p.x+Math.cos(a)*rr,sy=p.y+Math.sin(a)*rr*.8;
+const sway=reduced?0:Math.sin(t/900+i*1.7+p.x)*4;
+const hgt=(26+hash(i*3,p.y)*46)*(.45+p.vigor);
+const txp=sx+Math.cos(a)*14+sway,typ=sy-hgt;
+c.strokeStyle='#2e7d46';c.lineWidth=3;c.beginPath();c.moveTo(sx,sy);
+c.quadraticCurveTo(sx+sway*.4,sy-hgt*.55,txp,typ);c.stroke();
+for(let leaf=0;leaf<3;leaf++){const f=.45+leaf*.24,lx=sx+(txp-sx)*f,ly=sy+(typ-sy)*f,dir=leaf%2?1:-1;
+c.save();c.translate(lx,ly);c.rotate(dir*.8+sway*.01);
+c.fillStyle=leaf===2?'#57b96e':'#3f9e57';c.beginPath();
+c.ellipse(dir*11,0,13,5.5,0,0,7);c.fill();c.restore();}
+if(hash(i,p.x+p.y)>.72){c.fillStyle='#ffb7c9';c.beginPath();c.arc(txp,typ,5,0,7);c.fill();
+c.fillStyle='#fff3b0';c.beginPath();c.arc(txp,typ,2,0,7);c.fill();}}
+}
+function drawTable(t){
+/* wooden tabletop planks */
+const g=tx.createLinearGradient(0,0,0,TH);g.addColorStop(0,'#7a5230');g.addColorStop(1,'#54371f');
+tx.fillStyle=g;tx.fillRect(0,0,TW,TH);
+for(let i=0;i<6;i++){const y=i*(TH/6);tx.fillStyle=i%2?'rgba(255,220,170,.06)':'rgba(0,0,0,.08)';
+tx.fillRect(0,y,TW,TH/6);tx.strokeStyle='rgba(30,18,8,.55)';tx.lineWidth=2;
+tx.beginPath();tx.moveTo(0,y);tx.lineTo(TW,y);tx.stroke();
+tx.strokeStyle='rgba(60,38,18,.35)';tx.lineWidth=1;
+for(let j=0;j<4;j++){const gy=y+12+j*18+hash(i,j)*8;tx.beginPath();tx.moveTo(0,gy);
+for(let x=0;x<=TW;x+=80)tx.lineTo(x,gy+Math.sin(x/90+i+j)*3);tx.stroke();}}
+/* moss placemats: woven mat, then living moss from the Life grid */
+mats.forEach(m=>{tx.fillStyle='#8a7a52';tx.beginPath();tx.roundRect(m.x,m.y,m.w,m.h,18);tx.fill();
+tx.strokeStyle='rgba(70,58,32,.6)';tx.lineWidth=2;tx.stroke();
+tx.strokeStyle='rgba(255,240,200,.18)';tx.lineWidth=1;
+for(let x=m.x+10;x<m.x+m.w-6;x+=14){tx.beginPath();tx.moveTo(x,m.y+6);tx.lineTo(x,m.y+m.h-6);tx.stroke();}});
+grid.forEach(k=>{const p=k.split(','),gx=+p[0],gy=+p[1],px=gx*CW+CW/2,py=gy*CH+CH/2;
+if(!inMat(px,py))return;const h=hash(gx,gy);
+tx.fillStyle=h>.6?'#4da653':h>.3?'#357a3e':'#5cb85e';
+for(let tuft=0;tuft<3;tuft++){tx.beginPath();
+tx.arc(px+(hash(gx+tuft,gy)-.5)*12,py+(hash(gx,gy+tuft)-.5)*10,4.5+h*4,0,7);tx.fill();}});
+/* pots over mats, balls around pots */
+pots.forEach(p=>drawPot(tx,p,t));
+heroBalls.forEach(b=>{tx.fillStyle='rgba(0,0,0,.3)';tx.beginPath();tx.ellipse(b.x+4,b.y+7,b.r,b.r*.55,0,0,7);tx.fill();
+const bg=tx.createRadialGradient(b.x-4,b.y-5,2,b.x,b.y,b.r);
+bg.addColorStop(0,'#ffffff');bg.addColorStop(1,'#cfd8dc');tx.fillStyle=bg;
+tx.beginPath();tx.arc(b.x,b.y,b.r,0,7);tx.fill();
+tx.strokeStyle='rgba(255,122,107,.8)';tx.lineWidth=2;tx.beginPath();tx.arc(b.x,b.y,b.r-3,.4,2.2);tx.stroke();});
+/* mist drifting over everything */
+for(let i=0;i<7;i++){const mx=((t/60*(6+i*2)+i*190)%(TW+320))-160,my=60+i*68+Math.sin(t/1400+i)*14;
+const mg=tx.createRadialGradient(mx,my,10,mx,my,150);
+mg.addColorStop(0,'rgba(240,255,250,.20)');mg.addColorStop(1,'rgba(240,255,250,0)');
+tx.fillStyle=mg;tx.beginPath();tx.ellipse(mx,my,170,42,0,0,7);tx.fill();}
+}
+let lastT=performance.now(),lifeAcc=0;
+function tableLoop(t){const dt=Math.min(.05,(t-lastT)/1000);lastT=t;
+if(!reduced){bounceBalls(heroBalls,dt,TW,TH,pots.map(p=>({x:p.x,y:p.y,r:p.r+14})));
+lifeAcc+=dt;if(lifeAcc>.42){lifeAcc=0;stepLife();}}
+drawTable(t);requestAnimationFrame(tableLoop);}
+stepLife();requestAnimationFrame(tableLoop);
+tc.addEventListener('pointerdown',e=>{const r=tc.getBoundingClientRect();
+const px=(e.clientX-r.left)*TW/r.width,py=(e.clientY-r.top)*TH/r.height;
+seedGlider(Math.floor(px/CW)-1,Math.floor(py/CH)-1);
+for(let i=0;i<14;i++)grid.add(key(Math.max(0,Math.min(COLS-1,Math.floor(px/CW)+Math.floor(Math.random()*5)-2)),
+Math.max(0,Math.min(ROWS-1,Math.floor(py/CH)+Math.floor(Math.random()*5)-2))));
+stepLife();tone(740,.4,'sine',.06);});
+
+/* ===== playable table tennis round the pots ===== */
+const gc=document.getElementById('game'),gx2=gc.getContext('2d');
+const GW=640,GH=480;
+const gamePots=[{x:150,y:150,r:44},{x:490,y:150,r:44},{x:320,y:265,r:40}];
+const gameMats=[{x:36,y:36,w:200,h:90},{x:404,y:36,w:200,h:90},{x:220,y:330,w:200,h:70}];
+let playing=false,raf=null,lastG=0,paddleX=GW/2,steer=0,rally=0,best=0;
+let balls=[{x:GW/2,y:120,vx:150,vy:210,r:12}];
+const hudR=document.getElementById('hudRally'),hudB=document.getElementById('hudBest'),
+hudN=document.getElementById('hudBalls'),hudS=document.getElementById('hudState');
+function drawGame(t){
+const g=gx2.createLinearGradient(0,0,0,GH);g.addColorStop(0,'#6d4827');g.addColorStop(1,'#4c3018');
+gx2.fillStyle=g;gx2.fillRect(0,0,GW,GH);
+for(let i=0;i<5;i++){gx2.strokeStyle='rgba(30,18,8,.5)';gx2.lineWidth=2;
+gx2.beginPath();gx2.moveTo(0,i*(GH/5));gx2.lineTo(GW,i*(GH/5));gx2.stroke();}
+gameMats.forEach((m,mi)=>{gx2.fillStyle='#8a7a52';gx2.beginPath();gx2.roundRect(m.x,m.y,m.w,m.h,14);gx2.fill();
+for(let i=0;i<46;i++){const px=m.x+8+hash(i,mi)*(m.w-16),py=m.y+8+hash(mi,i)*(m.h-16);
+gx2.fillStyle=hash(i*2,mi)>.5?'#4da653':'#357a3e';gx2.beginPath();gx2.arc(px,py,4+hash(i,mi*3)*4,0,7);gx2.fill();}});
+/* net */
+gx2.strokeStyle='rgba(255,255,255,.75)';gx2.lineWidth=3;gx2.setLineDash([8,7]);
+gx2.beginPath();gx2.moveTo(14,GH/2);gx2.lineTo(GW-14,GH/2);gx2.stroke();gx2.setLineDash([]);
+gamePots.forEach(p=>drawPot(gx2,{...p,vigor:.75,shoots:6},t||0));
+balls.forEach(b=>{gx2.fillStyle='rgba(0,0,0,.3)';gx2.beginPath();gx2.ellipse(b.x+3,b.y+6,b.r,b.r*.55,0,0,7);gx2.fill();
+const bg=gx2.createRadialGradient(b.x-4,b.y-5,2,b.x,b.y,b.r);
+bg.addColorStop(0,'#ffffff');bg.addColorStop(1,'#cfd8dc');gx2.fillStyle=bg;
+gx2.beginPath();gx2.arc(b.x,b.y,b.r,0,7);gx2.fill();});
+/* paddle */
+gx2.fillStyle='#c0392b';gx2.beginPath();gx2.roundRect(paddleX-52,GH-34,104,16,8);gx2.fill();
+gx2.fillStyle='#e8b06a';gx2.fillRect(paddleX-7,GH-18,14,16);
+/* mist */
+for(let i=0;i<4;i++){const mx=(((t||0)/70*(8+i*3)+i*220)%(GW+280))-140,my=70+i*110;
+const mg=gx2.createRadialGradient(mx,my,8,mx,my,130);
+mg.addColorStop(0,'rgba(240,255,250,.16)');mg.addColorStop(1,'rgba(240,255,250,0)');
+gx2.fillStyle=mg;gx2.beginPath();gx2.ellipse(mx,my,150,36,0,0,7);gx2.fill();}
+}
+function stepGame(t){if(!playing)return;const dt=Math.min(.04,(t-lastG)/1000||.016);lastG=t;
+paddleX=Math.max(56,Math.min(GW-56,paddleX+steer*430*dt));
+balls.forEach(b=>{const prevY=b.y;b.x+=b.vx*dt;b.y+=b.vy*dt;
+if(b.x<b.r){b.x=b.r;b.vx=Math.abs(b.vx);tone(520,.18,'triangle',.05);}
+if(b.x>GW-b.r){b.x=GW-b.r;b.vx=-Math.abs(b.vx);tone(520,.18,'triangle',.05);}
+if(b.y<b.r){b.y=b.r;b.vy=Math.abs(b.vy);tone(587,.18,'triangle',.05);}
+if(b.vy>0&&prevY+b.r<=GH-34&&b.y+b.r>=GH-34&&Math.abs(b.x-paddleX)<58){
+b.y=GH-34-b.r;b.vy=-Math.abs(b.vy)*1.03;b.vx+=((b.x-paddleX)/52)*190;
+const sp=Math.hypot(b.vx,b.vy),cap=560;if(sp>cap){b.vx*=cap/sp;b.vy*=cap/sp;}
+rally++;best=Math.max(best,rally);hudS.textContent='🏓 round the pots!';tone(880,.22,'sine',.08);}
+if(b.y>GH+24){b.x=GW/2+(Math.random()*160-80);b.y=90;b.vx=(Math.random()<.5?-1:1)*150;b.vy=215;
+rally=0;hudS.textContent='missed — served again, kindly';tone(330,.35,'triangle',.07);}});
+bounceBalls(balls,0,GW,GH,gamePots.map(p=>({x:p.x,y:p.y,r:p.r+12})),()=>tone(698,.2,'sine',.06));
+hudR.textContent='rally '+rally;hudB.textContent='best '+best;hudN.textContent='balls '+balls.length;
+drawGame(t);raf=requestAnimationFrame(stepGame);}
+const startBtn=document.getElementById('start');
+startBtn.onclick=()=>{if(playing){playing=false;cancelAnimationFrame(raf);
+startBtn.textContent='▶ play';hudS.textContent='resting in the mist';drawGame(performance.now());return;}
+playing=true;lastG=performance.now();startBtn.textContent='⏸ rest';
+hudS.textContent='playing — bounce round the pots';tone(659,.4);raf=requestAnimationFrame(stepGame);};
+document.getElementById('addBall').onclick=()=>{if(balls.length>=5){hudS.textContent='five balls is a busy table';return;}
+balls.push({x:100+Math.random()*440,y:80,vx:(Math.random()<.5?-1:1)*(130+Math.random()*90),vy:200,r:12});
+hudN.textContent='balls '+balls.length;tone(988,.3);if(!playing)drawGame(performance.now());};
+function hold(id,v){const b=document.getElementById(id);
+const on=e=>{e.preventDefault();steer=v;},off=()=>{if(steer===v)steer=0;};
+b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);
+b.addEventListener('pointerleave',off);b.addEventListener('pointercancel',off);}
+hold('left',-1);hold('right',1);
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){steer=-1;e.preventDefault();}
+if(e.key==='ArrowRight'){steer=1;e.preventDefault();}});
+addEventListener('keyup',e=>{if(e.key==='ArrowLeft'&&steer===-1)steer=0;
+if(e.key==='ArrowRight'&&steer===1)steer=0;});
+let drag=false;
+gc.addEventListener('pointerdown',e=>{drag=true;gc.setPointerCapture(e.pointerId);movePaddle(e);});
+gc.addEventListener('pointermove',e=>{if(drag)movePaddle(e);});
+gc.addEventListener('pointerup',()=>drag=false);gc.addEventListener('pointercancel',()=>drag=false);
+function movePaddle(e){const r=gc.getBoundingClientRect();
+paddleX=Math.max(56,Math.min(GW-56,(e.clientX-r.left)*GW/r.width));if(!playing)drawGame(performance.now());}
+drawGame(0);
+
+/* ===== magic bar ===== */
+const mc=document.getElementById('magic'),mx2=mc.getContext('2d');
+const MW=800,MH=360;let laserOn=false,laserTimer=null,laserStep=0;
+function drawMagic(t){
+const g=mx2.createLinearGradient(0,0,0,MH);g.addColorStop(0,'#241a33');g.addColorStop(1,'#3a2418');
+mx2.fillStyle=g;mx2.fillRect(0,0,MW,MH);
+/* bar counter */
+mx2.fillStyle='#5a3a20';mx2.fillRect(0,MH-74,MW,74);
+mx2.fillStyle='rgba(255,220,170,.25)';mx2.fillRect(0,MH-74,MW,5);
+/* banana cherry */
+mx2.save();mx2.translate(190,MH-96);mx2.rotate(-.25);
+mx2.strokeStyle='#f6c945';mx2.lineWidth=30;mx2.lineCap='round';
+mx2.beginPath();mx2.arc(0,-46,72,Math.PI*.12,Math.PI*.92);mx2.stroke();
+mx2.strokeStyle='#ffe08a';mx2.lineWidth=10;
+mx2.beginPath();mx2.arc(0,-46,72,Math.PI*.2,Math.PI*.85);mx2.stroke();mx2.restore();
+mx2.strokeStyle='#3f7d3a';mx2.lineWidth=4;mx2.beginPath();
+mx2.moveTo(252,MH-150);mx2.quadraticCurveTo(286,MH-196,318,MH-188);mx2.stroke();
+const cg=mx2.createRadialGradient(244,MH-158,3,252,MH-148,24);
+cg.addColorStop(0,'#ff8fa3');cg.addColorStop(1,'#b3122e');mx2.fillStyle=cg;
+mx2.beginPath();mx2.arc(252,MH-146,23,0,7);mx2.fill();
+/* wispy whipped cream meringue */
+mx2.save();mx2.translate(590,MH-80);
+for(let i=0;i<6;i++){const w=118-i*16,y=-i*27,sway=reduced?0:Math.sin(t/800+i)*5;
+mx2.fillStyle='rgba(255,252,246,'+(0.96-i*.07)+')';mx2.beginPath();
+mx2.ellipse(sway,y,w/2,20-i*1.6,0,0,7);mx2.fill();}
+mx2.strokeStyle='rgba(255,255,255,.75)';mx2.lineWidth=3;
+for(let i=0;i<3;i++){const sway=reduced?0:Math.sin(t/650+i*2)*10;
+mx2.beginPath();mx2.moveTo(-34+i*34,-158);
+mx2.bezierCurveTo(-52+i*34+sway,-196,6+i*30-sway,-214,-16+i*34,-248);mx2.stroke();}
+mx2.restore();
+/* dragon fruit fly: pink speckled body, green scales, flutter wings */
+const fx=reduced?400:400+Math.sin(t/1500)*250,fy=reduced?110:112+Math.sin(t/430)*46;
+const flap=reduced?.5:Math.sin(t/28)*.85;
+mx2.save();mx2.translate(fx,fy);mx2.rotate(Math.cos(t/1500)*.22);
+[-1,1].forEach(s=>{mx2.save();mx2.rotate(s*(.65+flap*.5));
+mx2.fillStyle='rgba(220,245,255,.55)';mx2.beginPath();
+mx2.ellipse(s*40,-26,44,15,s*.5,0,7);mx2.fill();mx2.restore();});
+const dg=mx2.createRadialGradient(-12,-14,6,0,0,58);
+dg.addColorStop(0,'#ff7fa5');dg.addColorStop(1,'#d81b60');mx2.fillStyle=dg;
+mx2.beginPath();mx2.ellipse(0,0,56,38,0,0,7);mx2.fill();
+mx2.fillStyle='#fff5f7';mx2.beginPath();mx2.ellipse(10,4,34,23,0,0,7);mx2.fill();
+mx2.fillStyle='#33222a';for(let i=0;i<26;i++){mx2.beginPath();
+mx2.arc(-16+hash(i,7)*52,-14+hash(7,i)*34,1.8,0,7);mx2.fill();}
+mx2.fillStyle='#57b96e';
+for(let i=0;i<7;i++){const a=-2.6+i*.75;mx2.save();
+mx2.translate(Math.cos(a)*52,Math.sin(a)*34);mx2.rotate(a);
+mx2.beginPath();mx2.moveTo(0,0);mx2.lineTo(20,-6);mx2.lineTo(16,7);mx2.closePath();mx2.fill();mx2.restore();}
+mx2.fillStyle='#241722';mx2.beginPath();mx2.arc(52,-16,7,0,7);mx2.fill();
+mx2.fillStyle='#fff';mx2.beginPath();mx2.arc(54,-18,2.4,0,7);mx2.fill();
+mx2.strokeStyle='#57b96e';mx2.lineWidth=3;
+mx2.beginPath();mx2.moveTo(48,-30);mx2.quadraticCurveTo(66,-52,80,-46);mx2.stroke();
+mx2.beginPath();mx2.moveTo(40,-34);mx2.quadraticCurveTo(50,-60,66,-60);mx2.stroke();
+mx2.restore();
+/* sparkle trail behind the fly */
+for(let i=1;i<9;i++){const px=reduced?400-i*22:400+Math.sin((t-i*130)/1500)*250,
+py=reduced?110:112+Math.sin((t-i*130)/430)*46;
+mx2.fillStyle='rgba(255,183,213,'+(0.5-i*.05)+')';mx2.beginPath();
+mx2.arc(px,py,4-i*.3,0,7);mx2.fill();}
+/* laser light show, synthesized beams */
+if(laserOn){const cols=['#ff2e88','#22e6ff','#a6ff3e','#ffe93e','#b26bff'];
+mx2.globalCompositeOperation='lighter';
+for(let i=0;i<9;i++){const ox=i%2?MW-24:24,oy=20+((i*47)%70);
+const ang=(i%2?Math.PI:0)+Math.sin(t/380+i*1.35)*.62+(i%2?-.35:.35);
+mx2.strokeStyle=cols[i%cols.length];mx2.globalAlpha=.75;mx2.lineWidth=3;
+mx2.shadowColor=cols[i%cols.length];mx2.shadowBlur=14;
+mx2.beginPath();mx2.moveTo(ox,oy);
+mx2.lineTo(ox+Math.cos(ang)*900,oy+Math.abs(Math.sin(ang))*520+90);mx2.stroke();}
+mx2.globalAlpha=1;mx2.shadowBlur=0;mx2.globalCompositeOperation='source-over';}
+/* mist over the bar */
+for(let i=0;i<4;i++){const px=((t/80*(7+i*2)+i*260)%(MW+300))-150,py=MH-60-i*8;
+const mg=mx2.createRadialGradient(px,py,8,px,py,140);
+mg.addColorStop(0,'rgba(240,255,250,.15)');mg.addColorStop(1,'rgba(240,255,250,0)');
+mx2.fillStyle=mg;mx2.beginPath();mx2.ellipse(px,py,160,30,0,0,7);mx2.fill();}
+requestAnimationFrame(drawMagic);
+}
+requestAnimationFrame(drawMagic);
+function stopLaserSound(){if(laserTimer){clearInterval(laserTimer);laserTimer=null;}}
+const laserBtn=document.getElementById('laser');
+laserBtn.onclick=()=>{laserOn=!laserOn;
+laserBtn.setAttribute('aria-pressed',String(laserOn));
+laserBtn.textContent=laserOn?'⏹ laser light show':'✦ laser light show';
+stopLaserSound();
+if(laserOn){const notes=[523,659,784,1046,784,880,1174,1046];
+laserTimer=setInterval(()=>{tone(notes[laserStep++%notes.length],.32,'sawtooth',.028);},240);}};
+/* macaron cookie making */
+const shellCols=['#f7a8b8','#a8e6cf','#ffe29a','#c3aed6','#f6c48f','#9ad1f7'];
+const fillCols=['#fff5e6','#7a4a2b','#ff8fa3','#b7e4a8','#5a3a6e'];
+let shell=shellCols[0],fill=fillCols[0],made=0;
+function swatchRow(id,cols,pick){const row=document.getElementById(id);
+cols.forEach((col,i)=>{const b=document.createElement('button');b.style.background=col;
+b.setAttribute('aria-pressed',String(i===0));b.title=col;b.setAttribute('aria-label','colour '+col);
+b.onclick=()=>{row.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));
+b.setAttribute('aria-pressed','true');pick(col);tone(700+i*60,.25,'sine',.05);};
+row.appendChild(b);});}
+function paintMac(){document.getElementById('macTop').style.background=shell;
+document.getElementById('macBot').style.background=shell;
+document.getElementById('macFill').style.background=fill;}
+swatchRow('shells',shellCols,c=>{shell=c;paintMac();});
+swatchRow('fills',fillCols,c=>{fill=c;paintMac();});
+paintMac();
+document.getElementById('makeMac').onclick=()=>{made++;
+const s=document.createElement('span');s.textContent='◎';s.style.color=shell;
+s.title='macaron '+made;document.getElementById('tray').appendChild(s);
+tone(1046,.5,'sine',.08);setTimeout(()=>tone(1568,.6,'sine',.06),140);};
+</script></body></html>
