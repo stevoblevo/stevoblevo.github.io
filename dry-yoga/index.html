@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dry Yoga Trifold · pp mp mf ff</title>
+<meta name="description" content="A concept design spec: the dry yoga trifold as posture language — pp mp mf ff, three panels, Mesoforte dynamics, Saelion worlds in one flow. Concept only, not a product.">
+<link rel="canonical" href="https://stevoblevo.github.io/dry-yoga/">
+<meta property="og:title" content="Dry Yoga Trifold · pp mp mf ff">
+<meta property="og:description" content="Three panels, two hinges, one field. Unfolding is a crescendo you do with your hands.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://stevoblevo.github.io/dry-yoga/">
+<meta name="theme-color" content="#101826">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>≋</text></svg>">
+<!--
+ DRY YOGA TRIFOLD 2026-12-16 — Steven: "dry yoga trifold / Lenovo dry fold =
+ optimal device developing for now". CONCEPT DESIGN SPEC ONLY: not a Lenovo
+ or Google product, no hardware/price/availability claims.
+ Kits verified on record (no "5D670" kit exists on record — not invented):
+ ☀ Storeybrook 1.5.1 sb-washes/sb-wash/sb-sun sb-sheet sb-tape sb-btn sb-chip sb-seal
+ ◐ Hypermetapunk 0.5.2 hmp-horizon hmp-sun hmp-gridfloor hmp-card--glass hmp-chrome hmp-btn hmp-ticker
+ ☾ Depthfield 2.5.1 df-world df-caption df-door df-btn df-hudchip
+ Keys 1·2·3 lights · p/m/f postures via buttons · f fullscreen · Esc hush
+ Tap sky seeds Conway glider. Sound synthesized. Voices tap-to-hear.
+-->
+<link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/bundle.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/bundle.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/bundle.css">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;overflow-x:hidden;transition:background .8s,color .8s;-webkit-tap-highlight-color:transparent}
+body[data-light=sun]{background:#eef3ec;color:#22302a}body[data-light=dusk]{background:#1a1630;color:#e8ecff}body[data-light=night]{background:#050b16;color:#dcecf5}
+:focus-visible{outline:3px solid #7fd4ff;outline-offset:3px;border-radius:10px}
+.layer{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .9s}
+body[data-light=sun] #layerDay,body[data-light=dusk] #layerDusk,body[data-light=night] #layerNight{opacity:1}
+#layerDay .sb-washes{position:absolute;inset:0}#layerDusk .hmp-gridfloor{position:absolute;left:0;right:0;bottom:0;height:38%}
+#layerNight canvas.df-world{position:absolute;inset:0;width:100%;height:100%}
+#sky{position:fixed;inset:0;z-index:1;cursor:pointer}
+nav.bar{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:2px;max-width:calc(100vw - 16px);background:rgba(8,18,32,.58);backdrop-filter:blur(14px);border:1px solid rgba(170,225,255,.4);border-radius:999px;padding:5px 8px}
+nav.bar button{min-width:44px;min-height:44px;display:grid;place-items:center;border:0;background:transparent;color:#eaf7ff;font-size:18px;border-radius:999px;cursor:pointer}
+nav.bar button[aria-pressed=true]{background:rgba(127,212,255,.35)}
+main{position:relative;z-index:2;max-width:900px;margin:0 auto;padding:96px 18px 72px;pointer-events:none}
+main a,main button{pointer-events:auto}
+.glass{position:relative;background:rgba(220,242,255,.13);border:1px solid rgba(170,225,255,.42);backdrop-filter:blur(16px);border-radius:20px;padding:26px;margin:22px 0;box-shadow:0 18px 50px rgba(0,20,40,.28)}
+body[data-light=sun] .glass{background:rgba(255,255,255,.66)}
+h1{font-size:clamp(40px,9vw,78px);line-height:.95;margin:.12em 0}h2{font-size:clamp(23px,5vw,34px)}
+.era{letter-spacing:.3em;text-transform:uppercase;font-size:12px;opacity:.85}
+p{font-size:18px;line-height:1.65}.line{font-style:italic;font-size:22px}
+small{opacity:.85}
+/* the trifold itself */
+.stage{perspective:1200px;padding:18px 0 6px}
+.tri{display:flex;justify-content:center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,1.4,.4,1)}
+.panel{flex:1 1 0;max-width:240px;min-height:300px;padding:18px 14px;border:1px solid rgba(170,225,255,.55);border-radius:14px;
+ background:linear-gradient(160deg,rgba(190,240,225,.28),rgba(120,180,255,.14) 55%,rgba(255,210,170,.18));
+ backdrop-filter:blur(10px);transition:transform .9s cubic-bezier(.3,1.4,.4,1),opacity .6s;transform-origin:center}
+body[data-light=sun] .panel{background:linear-gradient(160deg,rgba(255,255,255,.75),rgba(210,240,225,.6))}
+.panel b{font-size:30px;display:block}.panel .tense{letter-spacing:.25em;font-size:11px;text-transform:uppercase;opacity:.8}
+.panel p{font-size:15px}
+#tri[data-posture=pp] .p1{transform:rotateY(52deg)}#tri[data-posture=pp] .p2{transform:rotateY(-18deg)}
+#tri[data-posture=pp] .p3{transform:rotateY(-64deg);opacity:.45}
+#tri[data-posture=mp] .p1{transform:rotateY(26deg)}#tri[data-posture=mp] .p2{transform:none}
+#tri[data-posture=mp] .p3{transform:rotateY(-40deg);opacity:.75}
+#tri[data-posture=mf] .panel{transform:none;opacity:1}
+#tri[data-posture=ff]{transform:rotateX(-6deg)}
+#tri[data-posture=ff] .p1{transform:rotateY(38deg)}#tri[data-posture=ff] .p2{transform:translateY(-16px) scale(1.05)}
+#tri[data-posture=ff] .p3{transform:rotateY(-38deg)}
+.dyn{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 4px}
+.dyn button{min-width:64px;min-height:52px;border-radius:14px;border:1px solid rgba(170,225,255,.55);
+ background:rgba(0,20,40,.22);color:inherit;font:italic 20px Georgia,serif;cursor:pointer;padding:6px 10px}
+body[data-light=sun] .dyn button{background:rgba(255,255,255,.6)}
+.dyn button[aria-pressed=true]{background:rgba(127,212,255,.4);box-shadow:0 0 18px rgba(127,212,255,.5)}
+.dyn small{display:block;font:11px Georgia,serif;font-style:normal;letter-spacing:.12em}
+#postureSay{text-align:center;min-height:1.6em}
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:12px}
+.card{border:1px solid rgba(170,225,255,.45);border-radius:16px;padding:16px;background:rgba(0,20,40,.18);text-align:left;color:inherit;font:inherit;cursor:pointer;min-height:44px}
+body[data-light=sun] .card{background:rgba(255,255,255,.55)}
+.floors{display:flex;flex-wrap:wrap;gap:6px}
+.floors button{min-width:44px;min-height:44px;border-radius:10px;border:1px solid rgba(170,225,255,.5);
+ background:rgba(0,20,40,.2);color:inherit;font:inherit;cursor:pointer}
+body[data-light=sun] .floors button{background:rgba(255,255,255,.55)}
+.floors button[aria-pressed=true]{background:rgba(127,212,255,.45)}
+.floors button.f13{border-style:dashed}
+.rail{display:flex;flex-wrap:wrap;gap:8px}.rail a{color:inherit;text-decoration:none;border:1px solid rgba(170,225,255,.5);border-radius:999px;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;background:rgba(0,20,40,.18)}
+#gen{font-variant-numeric:tabular-nums;opacity:.85}
+@media (max-width:560px){.panel{min-height:230px;padding:12px 9px}.panel p{font-size:13px}.glass{padding:20px 16px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body data-light="dusk">
+<div class="layer" id="layerDay"><div class="sb-washes"><div class="sb-wash"></div><div class="sb-sun"></div></div></div>
+<div class="layer" id="layerDusk"><div class="hmp-horizon"></div><div class="hmp-gridfloor"></div></div>
+<div class="layer" id="layerNight"><canvas class="df-world" id="dfc"></canvas></div>
+<canvas id="sky" aria-label="Origami lantern fireflies. Tap to seed a Conway glider."></canvas>
+<nav class="bar" aria-label="Lights">
+<button data-set="sun" aria-pressed="false" title="☀ daylight · Storeybrook 1.5.1">☀</button>
+<button data-set="dusk" aria-pressed="true" title="◐ dusk · Hypermetapunk 0.5.2">◐</button>
+<button data-set="night" aria-pressed="false" title="☾ night · Depthfield 2.5.1">☾</button>
+<button id="fs" title="Fullscreen f">⛶</button>
+<button id="hush" title="Hush Esc">⏹</button>
+</nav>
+<main>
+<section class="glass" data-skin>
+<p class="era">≋ dry yoga trifold · concept spec</p>
+<h1>Three panels.<br>Two hinges.<br>One field.</h1>
+<p class="line">Unfolding is a crescendo you do with your hands.</p>
+<p>The optimal device to develop for now — as a <em>posture language</em>, not a product.
+No wet hinge theatre. The fold itself is the interface, quiet as paper: Ⅰ what was ·
+Ⅱ what is · Ⅲ what knocks next. Angle changes emphasis, never access. Nothing is
+ever lost by folding.</p>
+<p><small>Concept design only — not a Lenovo or Google product; no hardware, price, or
+availability claims. Kits: ☀ Storeybrook 1.5.1 · ◐ Hypermetapunk 0.5.2 · ☾ Depthfield 2.5.1.</small></p>
+<div class="stage"><div class="tri" id="tri" data-posture="mf" aria-label="Trifold model, three panels">
+<div class="panel p1"><b>Ⅰ</b><span class="tense">what was</span><p>1926 jazz room. The ticket stub. Rain already fallen.</p></div>
+<div class="panel p2"><b>Ⅱ</b><span class="tense">what is</span><p>1933. The table. Your hands, deciding the dynamic.</p></div>
+<div class="panel p3"><b>Ⅲ</b><span class="tense">what knocks</span><p>The door without a handle. Red Rain pooling. Tomorrow, remembered.</p></div>
+</div></div>
+<div class="dyn" role="group" aria-label="Posture dynamics">
+<button data-posture="pp" aria-pressed="false">pp<small>pianissimo</small></button>
+<button data-posture="mp" aria-pressed="false">mp<small>mezzo-piano</small></button>
+<button data-posture="mf" aria-pressed="true">mf<small>mesoforte</small></button>
+<button data-posture="ff" aria-pressed="false">ff<small>fortissimo</small></button>
+</div>
+<p id="postureSay" aria-live="polite">mf — flat, all three panels one field. The whole flow at once.</p>
+<p id="gen">generation 0 · lantern cells aloft — tap the sky</p>
+<button class="card" data-say="Soft is not weak. The fold is the instrument, and your hands are the crescendo." data-lang="en-IE">✿ Saelion — tap to hear<br><em>Soft is not weak. The fold is the instrument.</em></button>
+</section>
+
+<section class="glass" data-skin>
+<p class="era">Ⅰ worlds on the fold</p><h2>Dry device, wet worlds</h2>
+<div class="cast">
+<button class="card" data-say="Rain Fun. Flat and full, rain across all three panels. The device stays dry so the rain can be real." data-lang="en-IE">≋ <b>Rain Fun</b><br><small>mf flat — rain field, Red Rain pooling on Ⅲ; pp — one dry panel, rain heard, not seen</small></button>
+<button class="card" data-say="After Image. Nineteen twenty six, nineteen thirty three, and the afterimage itself, playing back a bit differently." data-lang="en-IE">◐ <b>After Image</b><br><small>mp book — Ⅰ 1926 · Ⅱ 1933 · Ⅲ the playback; the hinge is the threshold</small></button>
+<button class="card" data-say="Mishmallow. The door knocks on the third panel while it is still closed. Unfolding is answering." data-lang="en-IE">◎ <b>Mishmallow</b><br><small>pp→mf crescendo is the chapter; spells pp to sfz map one to one</small></button>
+<button class="card" data-say="Sub T Grotto. A triptych of shelves under the river. Each panel a shelf, the fold a staircase down." data-lang="en-IE">🕳 <b>Sub T Grotto</b><br><small>ff triptych — shelves under the river; a shelf never forgets</small></button>
+</div>
+</section>
+
+<section class="glass" data-skin>
+<p class="era">Ⅱ twelve factors, thirteen floors</p><h2>The floor the elevator skips</h2>
+<p>Build the twelve honestly — then spend what you saved on floor 13, where the worlds
+actually live: the unlisted room, the hidden platformer, the encore spell.</p>
+<div class="floors" id="floors" role="group" aria-label="Floors one to thirteen"></div>
+<p id="floorSay" aria-live="polite">tap a floor — 13 knocks</p>
+</section>
+
+<section class="glass" data-skin>
+<p class="era">Ⅲ held names · lightly</p><h2>Names awaiting their fold</h2>
+<p><small>Held exactly as given; roles open, Steven's casting.</small></p>
+<div class="cast">
+<button class="card" data-say="Luna terry flops. And Jesse Pinkerston." data-lang="en-IE">✧ Luna terry flops<br><small>· Jesse Pinkerston</small></button>
+<button class="card" data-say="The triple Brinkston girls. Ainsley, Tinsley, and Paige." data-lang="en-IE">✧✧✧ Brinkston girls<br><small>Ainsley · Tinsley · Paige</small></button>
+<button class="card" data-say="Ella. And Ava. Separate." data-lang="en-IE">✧ Ella · Ava<br><small>separate, as directed</small></button>
+<button class="card" data-say="Brinkleberry. Tegan Brixton. Sub T L L L. And the flan reveal." data-lang="en-IE">♡ Brinkleberry<br><small>Tegan Brixton · Sub T LLL · the flan reveal</small></button>
+</div>
+<button class="card" data-say="Lagano, lagano. Savijamo se tiho, i svetlost ostaje." data-lang="sr-RS" style="margin-top:12px">≋ Sae, in Serbian — tap to hear<br><em>Lagano, lagano. Savijamo se tiho, i svetlost ostaje.</em></button>
+</section>
+
+<section class="glass" data-skin>
+<p class="era">◎ one flow</p>
+<div class="rail">
+<a href="https://saelion.co/">⌂ saelion.co</a>
+<a href="../hub/">◎ hub</a>
+<a href="../golden-table/">✦ golden table</a>
+<a href="https://saelion-mishmallow.pages.dev/">◎ mishmallow</a>
+<a href="../redeemer/">✦ redeemer</a>
+<a href="../everfallen/">❄ everfallen</a>
+<a href="../grotto/">🕳 grotto</a>
+<a href="../after-image/era/">◐ after image</a>
+<a href="../hypnogogia/">☾ hypnogogia</a>
+<a href="../cast/">✦ cast</a>
+</div>
+<p><small>♡ loving kindness, in every posture. Design spec: dry-yoga-trifold/design.md</small></p>
+</section>
+</main>
+<script>
+const body=document.body,lights=['sun','dusk','night'];
+function setLight(l){body.dataset.light=l;try{localStorage.setItem('dry-yoga-light',l)}catch(e){}
+document.querySelectorAll('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===l));
+document.querySelectorAll('[data-skin]').forEach(s=>{s.classList.remove('sb-sheet','hmp-card','hmp-card--glass','df-caption');
+if(l==='sun')s.classList.add('sb-sheet');if(l==='dusk')s.classList.add('hmp-card','hmp-card--glass');if(l==='night')s.classList.add('df-caption');});}
+document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>setLight(b.dataset.set));
+try{const s=localStorage.getItem('dry-yoga-light');setLight(lights.includes(s)?s:'dusk')}catch(e){setLight('dusk')}
+function toggleFs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
+document.getElementById('fs').onclick=toggleFs;
+function hush(){try{speechSynthesis.cancel()}catch(e){}}
+document.getElementById('hush').onclick=hush;
+addEventListener('keydown',e=>{if(e.key>='1'&&e.key<='3')setLight(lights[+e.key-1]);
+if(e.key==='f'||e.key==='F')toggleFs();if(e.key==='Escape')hush();});
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;tx=null;
+if(Math.abs(d)>80){let i=lights.indexOf(body.dataset.light);i=(i+(d<0?1:2))%3;setLight(lights[i]);}},{passive:true});
+// voices tap-to-hear, never autoplay
+document.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>{try{
+const u=new SpeechSynthesisUtterance(b.dataset.say);u.lang=b.dataset.lang;u.rate=.88;u.pitch=.92;
+const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith(b.dataset.lang.slice(0,2)));if(v)u.voice=v;
+speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}});
+// synthesized sound only
+let AC=null;function tone(f,g0){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();
+const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.type='sine';
+g.gain.setValueAtTime(g0||.12,AC.currentTime);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+1.2);
+o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+1.25);}catch(e){}}
+// postures pp mp mf ff
+const tri=document.getElementById('tri'),say=document.getElementById('postureSay');
+const POST={pp:[392,.05,'pp — tent of two panels, third asleep. One line, whispered; fireflies sparse.'],
+mp:[523,.09,'mp — half-open book. Two tenses side by side; the glue rail awake.'],
+mf:[659,.13,'mf — flat, all three panels one field. The whole flow at once.'],
+ff:[784,.18,'ff — standing triptych. One panel performs, the others hold the frame.']};
+document.querySelectorAll('[data-posture]').forEach(b=>b.onclick=()=>{
+tri.dataset.posture=b.dataset.posture;
+document.querySelectorAll('[data-posture]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+const[f,g,t]=POST[b.dataset.posture];say.textContent=t;tone(f,g);
+seed(b.dataset.posture==='pp'?1:b.dataset.posture==='ff'?5:3);});
+// 12-factor -> 13 floors
+const VIRTUE=['one codebase, many worlds','dependencies named, not assumed','config in the open air','backing services as doors','build, release, run — in that order','stateless panels, stateful hearts','ports bound, hinges free','concurrency: gliders, not queues','disposability: fold and go','dev/prod parity, pp to ff','logs as lantern trails','admin as a tap, not a ticket'];
+const floors=document.getElementById('floors'),floorSay=document.getElementById('floorSay');
+for(let i=1;i<=13;i++){const b=document.createElement('button');b.textContent=i;
+if(i===13)b.className='f13';b.setAttribute('aria-pressed','false');
+b.onclick=()=>{floors.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+if(i<13){floorSay.textContent='floor '+i+' — '+VIRTUE[i-1]+'.';tone(330+i*22,.08);}
+else{floorSay.textContent='floor 13 — the unlisted room. The door knocks first, friendly. ♡';tone(880,.16);seed(4);}};
+floors.appendChild(b);}
+// Conway origami-lantern fireflies
+const cv=document.getElementById('sky'),ctx=cv.getContext('2d');
+let W,H,cell=18,cols,rows,grid=new Set(),gen=0,trail=[];
+const key=(x,y)=>x+','+y;
+function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;cols=Math.ceil(W/cell);rows=Math.ceil(H/cell);}
+resize();addEventListener('resize',resize);
+function glider(x,y){[[1,0],[2,1],[0,2],[1,2],[2,2]].forEach(([a,b])=>grid.add(key((x+a+cols)%cols,(y+b+rows)%rows)));}
+function seed(n){for(let i=0;i<n;i++)glider(Math.floor(Math.random()*cols*.85),Math.floor(Math.random()*rows*.5));draw();}
+seed(6);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function step(){const n=new Map();grid.forEach(k=>{const[x,y]=k.split(',').map(Number);
+for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){if(!a&&!b)continue;const kk=key((x+a+cols)%cols,(y+b+rows)%rows);n.set(kk,(n.get(kk)||0)+1);}});
+const next=new Set();n.forEach((c,k)=>{if(c===3||(c===2&&grid.has(k)))next.add(k);});
+grid=next;gen++;if(grid.size<8)glider(Math.floor(Math.random()*cols*.8),2);
+document.getElementById('gen').textContent='generation '+gen+' · '+grid.size+' lantern cells aloft — tap the sky';}
+function draw(){ctx.clearRect(0,0,W,H);
+trail.push(new Set(grid));if(trail.length>12)trail.shift();
+trail.forEach((g,i)=>{ctx.globalAlpha=.05+.45*(i/trail.length);ctx.fillStyle='#a8ecd8';
+g.forEach(k=>{const[x,y]=k.split(',').map(Number);const px=x*cell,py=y*cell;
+ctx.beginPath();ctx.moveTo(px+cell/2,py+2);ctx.lineTo(px+cell-2,py+cell-2);ctx.lineTo(px+2,py+cell-2);ctx.closePath();ctx.fill();});});
+ctx.globalAlpha=1;}
+draw();
+if(!reduced)setInterval(()=>{step();draw();},260);
+cv.addEventListener('pointerdown',e=>{glider(Math.floor(e.clientX/cell)-1,Math.floor(e.clientY/cell)-1);tone(880,.07);draw();});
+</script></body></html>

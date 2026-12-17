@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Americano y Cubano · taller · foro del placer · Ask Marcy</title>
+<meta name="description" content="Americano y Cubano — taller de oficio y foro del placer, todos pueden jugar. Ask Marcy: la olla responde en juego, nunca como pronóstico.">
+<link rel="canonical" href="https://stevoblevo.github.io/americano-cubano/">
+<meta property="og:title" content="Americano y Cubano · taller · foro del placer">
+<meta property="og:description" content="Espuma, cafecito, colada para compartir — y el americano en su orden. Ask Marcy pot answers, in play.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://stevoblevo.github.io/americano-cubano/">
+<meta name="theme-color" content="#1a1024">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>◎</text></svg>">
+<!--
+ AMERICANO Y CUBANO 2026-12-16 — Steven: advance the Americano y Cubano
+ workshop skill and pleasure forum; Ask Marcy pot answers.
+ Template: am/index.html (AM:MM). Real kits: ☀ Storeybrook 1.5.1
+ sb-washes/sb-sheet · ◐ Hypermetapunk 0.5.2 hmp-horizon/hmp-gridfloor/
+ hmp-card--glass · ☾ Depthfield 2.5.1 df-world/df-caption.
+ Keys 1·2·3 lights · f fullscreen · Esc hush · swipe lights · tap sky
+ seeds a Conway glider lantern. Sound synthesized, no files.
+ ES/EN toggle. Forum is local-only: prompts + your own notes in this
+ browser — no fake posts, no fake users, nothing sent or published.
+ Marcy answers are play, labelled play — never fact, never a forecast.
+ STAGED 2026-12-16, not live. STOP before approval/publish.
+-->
+<link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/bundle.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/bundle.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/bundle.css">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;overflow-x:hidden;transition:background .8s,color .8s;-webkit-tap-highlight-color:transparent}
+body[data-light=sun]{background:#f3ecdd;color:#2b2118}body[data-light=dusk]{background:#1d1430;color:#f2e9ff}body[data-light=night]{background:#0a0714;color:#e6dcff}
+:focus-visible{outline:3px solid #ffb3d9;outline-offset:3px;border-radius:10px}
+.layer{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .9s}
+body[data-light=sun] #layerDay,body[data-light=dusk] #layerDusk,body[data-light=night] #layerNight{opacity:1}
+#layerDay .sb-washes{position:absolute;inset:0}#layerDusk .hmp-gridfloor{position:absolute;left:0;right:0;bottom:0;height:38%}
+#layerNight canvas.df-world{position:absolute;inset:0;width:100%;height:100%}
+#sky{position:fixed;inset:0;z-index:1;cursor:pointer}
+nav.bar{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:2px;max-width:calc(100vw - 16px);background:rgba(24,12,34,.62);backdrop-filter:blur(14px);border:1px solid rgba(255,196,140,.5);border-radius:999px;padding:5px 8px}
+nav.bar button{min-width:44px;min-height:44px;display:grid;place-items:center;border:0;background:transparent;color:#fff0f8;font-size:18px;border-radius:999px;cursor:pointer;font-family:inherit}
+nav.bar button[aria-pressed=true]{background:rgba(255,179,217,.35)}
+nav.bar #langBtn{font-size:15px;letter-spacing:.08em;padding:0 12px}
+main{position:relative;z-index:2;max-width:880px;margin:0 auto;padding:96px 18px 72px;pointer-events:none}
+main a,main button,main input,main textarea{pointer-events:auto}
+.glass{position:relative;background:rgba(255,220,240,.10);border:1px solid rgba(255,196,140,.45);backdrop-filter:blur(16px);border-radius:20px;padding:26px;margin:22px 0;box-shadow:0 18px 50px rgba(20,4,30,.35)}
+body[data-light=sun] .glass{background:rgba(255,255,255,.68)}
+h1{font-size:clamp(40px,10vw,80px);line-height:.98;margin:.12em 0}h2{font-size:clamp(24px,5vw,36px);margin:.2em 0 .4em}h3{font-size:23px;margin:.2em 0}
+.era{letter-spacing:.3em;text-transform:uppercase;font-size:12px;opacity:.85}
+p{font-size:19px;line-height:1.65}.line{font-style:italic;font-size:23px}.small{font-size:16px;opacity:.9}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
+.cup{border:1px solid rgba(255,196,140,.5);border-radius:18px;padding:20px;background:rgba(30,10,44,.28)}
+body[data-light=sun] .cup{background:rgba(255,255,255,.55)}
+.cup .glyph{font-size:40px;line-height:1}
+ul.steps{list-style:none;padding:0;margin:14px 0}
+ul.steps li{margin:8px 0}
+ul.steps button{width:100%;text-align:left;min-height:52px;border:1px solid rgba(255,196,140,.45);border-radius:14px;padding:12px 16px;background:transparent;color:inherit;font:inherit;font-size:17px;line-height:1.45;cursor:pointer}
+ul.steps button[aria-pressed=true]{opacity:.62;text-decoration:line-through;background:rgba(255,196,140,.18)}
+label.ctl{display:block;font-size:16px;margin:18px 0 6px}
+input[type=range]{width:100%;min-height:44px;accent-color:#e8a15c}
+.readout{font-variant-numeric:tabular-nums;font-size:20px}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.seg button,.pot button,.card{min-height:52px;border:1px solid rgba(255,196,140,.55);border-radius:999px;padding:12px 22px;background:rgba(40,14,54,.35);color:inherit;font:inherit;cursor:pointer}
+body[data-light=sun] .seg button,body[data-light=sun] .pot button,body[data-light=sun] .card{background:rgba(255,255,255,.6)}
+.seg button[aria-pressed=true]{background:rgba(255,179,217,.4)}
+.card{border-radius:16px;text-align:left;width:100%}
+.foam{height:18px;border:1px solid rgba(255,196,140,.6);border-radius:999px;overflow:hidden;margin:10px 0}
+.foam i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a4b1f,#e8c39a,#fff3df);transition:width .25s}
+.pot{display:flex;gap:8px;flex-wrap:wrap}.pot input{flex:1 1 220px;min-height:52px;border-radius:999px;border:1px solid rgba(255,196,140,.6);background:rgba(10,4,20,.35);color:inherit;padding:0 20px;font:inherit;font-size:18px}
+body[data-light=sun] .pot input{background:rgba(255,255,255,.8)}
+#answer{font-size:22px;font-style:italic;min-height:1.6em}
+.tag{display:inline-block;border:1px solid rgba(255,196,140,.65);border-radius:999px;padding:6px 14px;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:12px}
+.chip{border:1px solid rgba(255,196,140,.5);border-radius:16px;padding:16px;background:rgba(30,10,44,.28);color:inherit;font:inherit;cursor:pointer;min-height:72px;text-align:left;font-size:17px;line-height:1.45}
+body[data-light=sun] .chip{background:rgba(255,255,255,.55)}
+.chip[aria-pressed=true]{background:rgba(255,179,217,.35)}
+textarea{width:100%;min-height:110px;border-radius:16px;border:1px solid rgba(255,196,140,.6);background:rgba(10,4,20,.35);color:inherit;padding:16px;font:inherit;font-size:18px;line-height:1.55;resize:vertical}
+body[data-light=sun] textarea{background:rgba(255,255,255,.8)}
+.note{border:1px solid rgba(255,196,140,.45);border-radius:16px;padding:16px;margin:12px 0;background:rgba(30,10,44,.28)}
+body[data-light=sun] .note{background:rgba(255,255,255,.55)}
+.note p{margin:.3em 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.note .meta{font-size:14px;opacity:.8}
+.note button{min-width:44px;min-height:44px;border-radius:999px;border:1px solid rgba(255,196,140,.55);background:transparent;color:inherit;font:inherit;cursor:pointer}
+.gold{background:linear-gradient(135deg,rgba(255,196,140,.28),rgba(255,179,217,.16),rgba(255,220,160,.24))}
+.rail{display:flex;flex-wrap:wrap;gap:8px}.rail a{color:inherit;text-decoration:none;border:1px solid rgba(255,196,140,.55);border-radius:999px;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;background:rgba(30,10,44,.28)}
+#gen{font-variant-numeric:tabular-nums;opacity:.85}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body data-light="dusk">
+<div class="layer" id="layerDay"><div class="sb-washes"><div class="sb-wash"></div><div class="sb-sun"></div></div></div>
+<div class="layer" id="layerDusk"><div class="hmp-horizon"></div><div class="hmp-gridfloor"></div></div>
+<div class="layer" id="layerNight"><canvas class="df-world" id="dfc"></canvas></div>
+<canvas id="sky" aria-label="Cielo. Toca para sembrar una linterna / Sky. Tap to seed a Conway glider lantern."></canvas>
+<nav class="bar" aria-label="Luces / Lights">
+<button data-set="sun" aria-pressed="false" title="Daylight 1">☀</button>
+<button data-set="dusk" aria-pressed="true" title="Dusk 2">◐</button>
+<button data-set="night" aria-pressed="false" title="Night 3">☾</button>
+<button id="langBtn" aria-pressed="false" title="English / Español">EN</button>
+<button id="fs" title="Fullscreen f">⛶</button>
+<button id="hush" title="Hush Esc">⏹</button>
+</nav>
+<main>
+<section class="glass" data-skin>
+<p class="era" data-es="◎ taller · foro del placer · todos pueden jugar" data-en="◎ workshop · pleasure forum · everyone can play">◎ taller · foro del placer · todos pueden jugar</p>
+<h1 data-es="Americano<br>y Cubano." data-en="Americano<br>&amp; Cubano.">Americano<br>y Cubano.</h1>
+<p class="line" data-es="Dos tazas, un oficio. La espuma se bate, el agua se ordena, la colada se comparte." data-en="Two cups, one craft. Whip the espuma, order the water, share the colada.">Dos tazas, un oficio. La espuma se bate, el agua se ordena, la colada se comparte.</p>
+<p data-es="Aquí se practica con las manos: proporciones del americano, primeras gotas del cubano, y un foro del placer donde cada quien trae lo suyo. Toca el cielo y nace una linterna." data-en="Practice with your hands here: americano ratios, the cubano's first drops, and a pleasure forum where everyone brings their own. Tap the sky and a lantern is born.">Aquí se practica con las manos: proporciones del americano, primeras gotas del cubano, y un foro del placer donde cada quien trae lo suyo. Toca el cielo y nace una linterna.</p>
+<p id="gen">generación 0 · linternas en el aire</p>
+</section>
+
+<section class="glass" data-skin>
+<p class="era" data-es="Ⅰ el taller · oficio" data-en="Ⅰ the workshop · skill">Ⅰ el taller · oficio</p>
+<h2 data-es="Practica, marca, prueba" data-en="Practice, check off, taste">Practica, marca, prueba</h2>
+<p class="small" data-es="Toca cada paso al hacerlo. Nada se guarda fuera de esta página." data-en="Tap each step as you do it. Nothing is kept beyond this page.">Toca cada paso al hacerlo. Nada se guarda fuera de esta página.</p>
+<div class="duo">
+<article class="cup">
+<p class="glyph" aria-hidden="true">☕</p>
+<h3>Americano</h3>
+<p data-es="Espresso doble — unos 36 g en taza — alargado con agua caliente, nunca hirviendo: 85–93 °C cuida el dulzor. El orden cambia la crema." data-en="A double espresso — about 36 g in the cup — lengthened with hot water, never boiling: 85–93 °C protects the sweetness. Order changes the crema.">Espresso doble — unos 36 g en taza — alargado con agua caliente, nunca hirviendo: 85–93 °C cuida el dulzor. El orden cambia la crema.</p>
+<div class="seg" role="group" aria-label="Orden / Order">
+<button id="ordWater" aria-pressed="true" data-es="agua primero" data-en="water first">agua primero</button>
+<button id="ordShot" aria-pressed="false" data-es="espresso primero" data-en="espresso first">espresso primero</button>
+</div>
+<p id="orderLine" aria-live="polite"></p>
+<label class="ctl" for="water" data-es="Agua caliente (ml)" data-en="Hot water (ml)">Agua caliente (ml)</label>
+<input type="range" id="water" min="60" max="240" step="10" value="150">
+<p class="readout" id="ratioLine" aria-live="polite"></p>
+<ul class="steps" data-steps="americano"></ul>
+</article>
+<article class="cup">
+<p class="glyph" aria-hidden="true">✦</p>
+<h3>Cubano · cafecito</h3>
+<p data-es="Azúcar en la jarrita, las primeras gotas del espresso encima, y a batir: la espuma — espumita pálida y espesa — nace antes que el resto del café." data-en="Sugar in the little pitcher, the espresso's first drops on top, then whip: the espuma — pale, thick foam — is born before the rest of the coffee.">Azúcar en la jarrita, las primeras gotas del espresso encima, y a batir: la espuma — espumita pálida y espesa — nace antes que el resto del café.</p>
+<label class="ctl" for="sugar" data-es="Azúcar (cucharaditas por cafecito)" data-en="Sugar (teaspoons per cafecito)">Azúcar (cucharaditas por cafecito)</label>
+<input type="range" id="sugar" min="0.5" max="3" step="0.5" value="1.5">
+<p class="readout" id="sugarLine" aria-live="polite"></p>
+<div class="foam" aria-hidden="true"><i id="foamBar"></i></div>
+<p id="foamLine" aria-live="polite"></p>
+<div class="seg">
+<button id="whip" data-es="≋ batir la espuma" data-en="≋ whip the espuma">≋ batir la espuma</button>
+<button id="whipReset" data-es="otra vez" data-en="again">otra vez</button>
+</div>
+<ul class="steps" data-steps="cubano"></ul>
+<p data-es="¿Vienen más? Colada: cuatro a seis cafecitos en una jarra, servidos en tacitas para compartir — ventanita, calle, mesa dorada. Sin leche; la espuma hace la crema." data-en="More people coming? Colada: four to six cafecitos in one pitcher, poured into little tacitas to share — ventanita window, street, golden table. No milk; the espuma is the crema.">¿Vienen más? Colada: cuatro a seis cafecitos en una jarra, servidos en tacitas para compartir — ventanita, calle, mesa dorada. Sin leche; la espuma hace la crema.</p>
+</article>
+</div>
+<p><button class="card" data-say-es="Americano y cubano. Bate la espuma con las primeras gotas, comparte la colada, y que nadie se quede sin tacita." data-say-en="Americano and cubano. Whip the espuma from the first drops, share the colada, and let no one be left without a little cup.">♡ <span data-es="tócala para oírla" data-en="tap to hear it">tócala para oírla</span></button></p>
+</section>
+
+<section class="glass" data-skin>
+<p class="era" data-es="Ⅱ foro del placer · todos pueden jugar" data-en="Ⅱ pleasure forum · everyone can play">Ⅱ foro del placer · todos pueden jugar</p>
+<h2 data-es="Trae un placer pequeño" data-en="Bring a small pleasure">Trae un placer pequeño</h2>
+<p><span class="tag" data-es="solo en este navegador" data-en="this browser only">solo en este navegador</span></p>
+<p data-es="Elige una invitación y escribe lo tuyo. Esto vive únicamente aquí, en tu navegador: no se publica, no se envía, no hay cuentas ni mensajes de nadie más. Borra cuando quieras." data-en="Pick a prompt and write your own. This lives only here, in your browser: nothing is published or sent, there are no accounts and no one else's posts. Delete anytime.">Elige una invitación y escribe lo tuyo. Esto vive únicamente aquí, en tu navegador: no se publica, no se envía, no hay cuentas ni mensajes de nadie más. Borra cuando quieras.</p>
+<div class="chips" id="prompts"></div>
+<p id="promptLine" class="line" aria-live="polite"></p>
+<label class="ctl" for="noteText" data-es="Tu nota" data-en="Your note">Tu nota</label>
+<textarea id="noteText" data-es-ph="Un placer, un sabor, un momento…" data-en-ph="A pleasure, a taste, a moment…" placeholder="Un placer, un sabor, un momento…"></textarea>
+<p><button class="card" id="saveNote" data-es="♡ guardar aquí" data-en="♡ keep it here">♡ guardar aquí</button></p>
+<div id="notes" aria-live="polite"></div>
+</section>
+
+<section class="glass" data-skin>
+<p class="era" data-es="Ⅲ ask marcy · la olla" data-en="Ⅲ ask marcy · the pot">Ⅲ ask marcy · la olla</p>
+<h2 data-es="Pregúntale a Marcy" data-en="Ask Marcy">Pregúntale a Marcy</h2>
+<p><span class="tag" data-es="juego · nunca un pronóstico · nunca un hecho" data-en="play · never a forecast · never a fact">juego · nunca un pronóstico · nunca un hecho</span></p>
+<form class="pot" id="potForm">
+<input id="ask" type="text" autocomplete="off" data-es-ph="Pregúntale a Marcy lo que sea…" data-en-ph="Ask Marcy anything…" placeholder="Pregúntale a Marcy lo que sea…" aria-label="Ask Marcy">
+<button type="submit">◎ <span data-es="preguntar" data-en="ask">preguntar</span></button>
+</form>
+<p id="answer" aria-live="polite"></p>
+<p><button class="card" data-say-es="Pregúntale a Marcy. La olla responde jugando, con cariño, y nada de lo que dice es un pronóstico." data-say-en="Ask Marcy. The pot answers in play, kindly, and nothing it says is ever a forecast.">✿ Marcy — <span data-es="tócala para oírla" data-en="tap to hear her">tócala para oírla</span></button></p>
+</section>
+
+<section class="glass gold" data-skin>
+<p class="era" data-es="Ⅳ la mesa dorada" data-en="Ⅳ the golden table">Ⅳ la mesa dorada</p>
+<h2 data-es="Oro rosado, palmas, frambuesa" data-en="Rose gold, palms, raspberry">Oro rosado, palmas, frambuesa</h2>
+<p data-es="La colada llega a la mesa dorada: luz de oro rosado, palmas y sábila, frambuesas al alcance de la mano. Respirar, encontrarse, intercambiar — y que la taza pase de mano en mano." data-en="The colada reaches the golden table: rose-gold light, palms and aloe, raspberries within reach. Breathe, meet, exchange — and let the cup pass hand to hand.">La colada llega a la mesa dorada: luz de oro rosado, palmas y sábila, frambuesas al alcance de la mano. Respirar, encontrarse, intercambiar — y que la taza pase de mano en mano.</p>
+<p><button class="card" id="steamBtn" data-es="≋ vapor de la mesa" data-en="≋ steam off the table">≋ vapor de la mesa</button></p>
+<p id="steamLine" aria-live="polite"></p>
+</section>
+
+<section class="glass" data-skin>
+<p class="era" data-es="◎ un solo flujo" data-en="◎ one flow">◎ un solo flujo</p>
+<div class="rail">
+<a href="https://saelion.co/">⌂ saelion.co</a>
+<a href="../hub/">◎ hub</a>
+<a href="../am/">◎ AM:MM · Marcy</a>
+<a href="../golden-table/">✦ golden table</a>
+<a href="https://saelion-mishmallow.pages.dev/">◎ mishmallow</a>
+<a href="https://saelion-mishmallow.pages.dev/spells/">✧ spells</a>
+<a href="https://saelion-mishmallow.pages.dev/gabe/">♡ for Gabe</a>
+<a href="../grotto/">🕳 grotto</a>
+<a href="../everfallen/">❄ everfallen</a>
+<a href="../redeemer/">✦ redeemer</a>
+<a href="../after-image/">🎺 after image</a>
+<a href="../hypnogogia/">☾ hypnogogia</a>
+<a href="../cast/">✦ cast</a>
+<a href="https://saelion.co/slipwake">≋ slipwake</a>
+</div>
+</section>
+</main>
+<script>
+const body=document.body,lights=['sun','dusk','night'];
+let lang='es';
+try{const l=localStorage.getItem('americano-lang');if(l==='en'||l==='es')lang=l;}catch(e){}
+const T={
+es:{gen:(g,n)=>'generación '+g+' · '+n+' celdas-linterna en el aire',
+orderWater:'Agua primero, espresso encima: la crema flota entera, como un long black. Taza tibia, vertido suave.',
+orderShot:'Espresso primero, agua encima: la crema se rompe y se mezcla — el americano clásico de cafetería, más redondo.',
+ratio:(w,r,s)=>'36 g de espresso + '+w+' ml de agua · 1 : '+r+' · '+s,
+strength:w=>w<=90?'intenso, casi un espresso largo':w<=150?'equilibrado, dulzor al frente':w<=200?'suave y claro, para conversar':'muy ligero, té de café — prueba menos agua',
+sugar:v=>v+' cucharadita'+(v===1?'':'s')+' de azúcar por cafecito'+(v<1?' — apenas un guiño':v>2?' — dulce de ventanita':' — punto clásico'),
+foam:n=>n===0?'La espuma espera las primeras gotas.':n<8?'Batiendo… el azúcar se disuelve, '+n+' vueltas.':n<16?'Se aclara: espumita en camino, '+n+' vueltas.':n<24?'Casi: pálida y espesa, '+n+' vueltas.':'Espuma lista. Vierte el resto, pliega, sirve en tacitas.',
+steps:{americano:['Calienta la taza y el agua (85–93 °C).','Saca el espresso doble: ~36 g, crema avellana.','Une en tu orden elegido, sin remover de más.','Prueba: ¿dulzor o amargor? Ajusta el agua, no el café.'],
+cubano:['Azúcar en la jarrita; taza pequeña tibia.','Primeras gotas del espresso sobre el azúcar.','Bate fuerte hasta espuma pálida y espesa.','Vierte el resto, pliega la espuma, sirve ya.']},
+prompts:['¿Qué placer pequeño te salvó el día?','Tu primer sorbo de hoy, ¿a qué sabía?','¿Con quién compartirías una colada ahora?','Un sabor que te devuelve a un lugar.','¿Qué harías con una hora dorada?','El placer que nadie te enseñó.'],
+promptPick:'Elegida. Escribe lo tuyo, sin prisa.',
+empty:'Todavía nada aquí. Tu primera nota puede ser una sola línea.',
+del:'borrar',saved:'Guardada aquí, solo en este navegador.',
+needText:'Escribe algo primero — una línea basta.',
+noteMeta:d=>'tu nota · '+d,
+answer0:'La olla está tibia. Pregunta, y mira qué recuerda el vapor. (Juego, siempre juego.)',
+answers:['OLO. La olla dice: bate primero, decide después. La espuma sabe esperar. (Juego, no un hecho.)',
+'101 — Marcy revuelve y el vapor deletrea: comparte la colada y la tarde se ablanda. (Juego, nunca un pronóstico.)',
+'LOL de la olla: hoy el americano quiere agua primero y la crema entera. (Juego.)',
+'LOLO. Una tacita más en la mesa dorada y nadie queda fuera. (Juego, con cariño.)',
+'La olla tararea en mf: frambuesa, palma, oro rosado — y el cafecito llegando. (Juego.)',
+'101 — nada se pierde en esta cocina; todo queda en prenda, tibio, hasta que vuelvas. (Juego.)'],
+steam:'Vapor subiendo de la mesa dorada. Respirar, encontrarse, intercambiar.'},
+en:{gen:(g,n)=>'generation '+g+' · '+n+' lantern cells aloft',
+orderWater:'Water first, espresso on top: the crema floats whole, long-black style. Warm cup, gentle pour.',
+orderShot:'Espresso first, water on top: the crema breaks and folds in — the classic café americano, rounder.',
+ratio:(w,r,s)=>'36 g espresso + '+w+' ml water · 1 : '+r+' · '+s,
+strength:w=>w<=90?'intense, nearly a long espresso':w<=150?'balanced, sweetness up front':w<=200?'soft and clear, made for talking':'very light, coffee tea — try less water',
+sugar:v=>v+' teaspoon'+(v===1?'':'s')+' of sugar per cafecito'+(v<1?' — barely a wink':v>2?' — ventanita sweet':' — the classic point'),
+foam:n=>n===0?'The espuma waits for the first drops.':n<8?'Whipping… the sugar dissolves, '+n+' turns.':n<16?'It lightens: espumita on its way, '+n+' turns.':n<24?'Almost: pale and thick, '+n+' turns.':'Espuma ready. Pour the rest, fold, serve in tacitas.',
+steps:{americano:['Warm the cup and the water (85–93 °C).','Pull the double espresso: ~36 g, hazelnut crema.','Join in your chosen order; do not over-stir.','Taste: sweetness or bitterness? Adjust water, not coffee.'],
+cubano:['Sugar in the little pitcher; warm small cup.','First drops of espresso onto the sugar.','Whip hard to a pale, thick espuma.','Pour the rest, fold the foam, serve at once.']},
+prompts:['What small pleasure saved your day?','Your first sip today — what did it taste of?','Who would you share a colada with right now?','A flavour that returns you to a place.','What would you do with one golden hour?','The pleasure nobody taught you.'],
+promptPick:'Chosen. Write your own, no hurry.',
+empty:'Nothing here yet. Your first note can be a single line.',
+del:'delete',saved:'Kept here, in this browser only.',
+needText:'Write something first — one line is enough.',
+noteMeta:d=>'your note · '+d,
+answer0:'The pot is warm. Ask, and see what the steam remembers. (Play, always play.)',
+answers:['OLO. The pot says: whip first, decide after. Espuma knows how to wait. (Play, not a fact.)',
+'101 — Marcy stirs and the steam spells: share the colada and the afternoon softens. (Play, never a forecast.)',
+'LOL from the pot: today the americano wants water first, crema whole. (Play.)',
+'LOLO. One more tacita on the golden table and no one is left out. (Play, with loving kindness.)',
+'The pot hums at mf: raspberry, palm, rose gold — and the cafecito arriving. (Play.)',
+'101 — nothing is lost in this kitchen; everything is held in pledge, warm, until you return. (Play.)'],
+steam:'Steam rising off the golden table. Breathe, meet, exchange.'}};
+/* lights — same as am/ */
+function setLight(l){body.dataset.light=l;try{localStorage.setItem('americano-light',l)}catch(e){}
+document.querySelectorAll('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===l));
+document.querySelectorAll('[data-skin]').forEach(s=>{s.classList.remove('sb-sheet','hmp-card','hmp-card--glass','df-caption');
+if(l==='sun')s.classList.add('sb-sheet');if(l==='dusk')s.classList.add('hmp-card','hmp-card--glass');if(l==='night')s.classList.add('df-caption');});}
+document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>setLight(b.dataset.set));
+try{const s=localStorage.getItem('americano-light');setLight(lights.includes(s)?s:'dusk')}catch(e){setLight('dusk')}
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(document.activeElement&&document.activeElement.tagName||''))return;
+if(e.key>='1'&&e.key<='3')setLight(lights[+e.key-1]);
+if(e.key==='f'||e.key==='F')toggleFs();if(e.key==='Escape')hush();});
+let tx=null,txOk=false;
+addEventListener('touchstart',e=>{tx=e.touches[0].clientX;txOk=!e.target.closest('input,textarea,button,a');},{passive:true});
+addEventListener('touchend',e=>{if(tx===null||!txOk)return;const d=e.changedTouches[0].clientX-tx;tx=null;
+if(Math.abs(d)>70){let i=lights.indexOf(body.dataset.light);i=(i+(d<0?1:2))%3;setLight(lights[i]);}},{passive:true});
+function toggleFs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
+document.getElementById('fs').onclick=toggleFs;
+function hush(){try{speechSynthesis.cancel()}catch(e){}}
+document.getElementById('hush').onclick=hush;
+/* synthesized sound, no files */
+let AC=null;
+function ac(){AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC;}
+function tone(f){try{const c=ac(),o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.type='sine';
+g.gain.setValueAtTime(.12,c.currentTime);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+1.1);
+o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+1.15);}catch(e){}}
+function steam(){try{const c=ac(),len=c.sampleRate*1.4,buf=c.createBuffer(1,len,c.sampleRate),d=buf.getChannelData(0);
+for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+const src=c.createBufferSource();src.buffer=buf;const fl=c.createBiquadFilter();fl.type='bandpass';fl.frequency.value=3200;fl.Q.value=.7;
+const g=c.createGain();g.gain.value=.16;src.connect(fl).connect(g).connect(c.destination);src.start();}catch(e){}}
+document.querySelectorAll('[data-say-es]').forEach(b=>b.onclick=()=>{try{
+const u=new SpeechSynthesisUtterance(lang==='es'?b.dataset.sayEs:b.dataset.sayEn);
+u.lang=lang==='es'?'es-ES':'en-IE';u.rate=.88;u.pitch=.92;
+const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith(u.lang.slice(0,2)));if(v)u.voice=v;
+speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}});
+/* workshop state */
+let order='water',whips=0,promptIdx=0;
+const $=id=>document.getElementById(id);
+function renderSteps(){document.querySelectorAll('[data-steps]').forEach(ul=>{
+const done=[...ul.querySelectorAll('button')].map(b=>b.getAttribute('aria-pressed')==='true');
+ul.innerHTML='';T[lang].steps[ul.dataset.steps].forEach((s,i)=>{const li=document.createElement('li');
+const b=document.createElement('button');b.textContent=(done[i]?'✓ ':'○ ')+s;b.setAttribute('aria-pressed',done[i]?'true':'false');
+b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);
+b.textContent=(on?'✓ ':'○ ')+s;if(on)tone(660);};li.appendChild(b);ul.appendChild(li);});});}
+function renderWorkshop(){
+$('ordWater').setAttribute('aria-pressed',order==='water');$('ordShot').setAttribute('aria-pressed',order==='shot');
+$('orderLine').textContent=order==='water'?T[lang].orderWater:T[lang].orderShot;
+const w=+$('water').value;$('ratioLine').textContent=T[lang].ratio(w,(w/36).toFixed(1),T[lang].strength(w));
+$('sugarLine').textContent=T[lang].sugar(+$('sugar').value);
+$('foamBar').style.width=Math.min(100,whips/24*100)+'%';$('foamLine').textContent=T[lang].foam(whips);}
+$('ordWater').onclick=()=>{order='water';renderWorkshop();tone(523);};
+$('ordShot').onclick=()=>{order='shot';renderWorkshop();tone(440);};
+$('water').addEventListener('input',renderWorkshop);$('sugar').addEventListener('input',renderWorkshop);
+$('whip').onclick=()=>{whips=Math.min(24,whips+2);renderWorkshop();tone(500+whips*18);
+if(whips>=24){steam();glider(Math.floor(cols/2),3);draw();}};
+$('whipReset').onclick=()=>{whips=0;renderWorkshop();};
+/* pleasure forum — local only */
+let notes=[];try{notes=JSON.parse(localStorage.getItem('americano-forum-local')||'[]');if(!Array.isArray(notes))notes=[];}catch(e){notes=[];}
+function renderPrompts(){const box=$('prompts');box.innerHTML='';
+T[lang].prompts.forEach((p,i)=>{const b=document.createElement('button');b.className='chip';b.textContent='♡ '+p;
+b.setAttribute('aria-pressed',i===promptIdx);b.onclick=()=>{promptIdx=i;renderPrompts();
+$('promptLine').textContent=p+' — '+T[lang].promptPick;tone(740);};box.appendChild(b);});}
+function renderNotes(){const box=$('notes');box.innerHTML='';
+if(!notes.length){const p=document.createElement('p');p.className='small';p.textContent=T[lang].empty;box.appendChild(p);return;}
+notes.forEach((n,i)=>{const d=document.createElement('div');d.className='note';
+const m=document.createElement('p');m.className='meta';
+m.textContent=T[lang].noteMeta(new Date(n.ts).toLocaleString(lang==='es'?'es':'en'))+' · ♡ '+(T[lang].prompts[n.p]||'');
+const t=document.createElement('p');t.textContent=n.text;
+const del=document.createElement('button');del.textContent='× '+T[lang].del;
+del.onclick=()=>{notes.splice(i,1);persist();renderNotes();};
+d.append(m,t,del);box.appendChild(d);});}
+function persist(){try{localStorage.setItem('americano-forum-local',JSON.stringify(notes));}catch(e){}}
+$('saveNote').onclick=()=>{const text=$('noteText').value.trim();
+if(!text){$('promptLine').textContent=T[lang].needText;return;}
+notes.unshift({p:promptIdx,text,ts:Date.now()});persist();$('noteText').value='';
+$('promptLine').textContent=T[lang].saved;renderNotes();tone(784);glider(Math.floor(Math.random()*cols*.8),2);draw();};
+/* Marcy pot — play, never fact/forecast */
+let ai=0;$('answer').textContent=T[lang].answer0;
+$('potForm').addEventListener('submit',e=>{e.preventDefault();
+const q=$('ask').value.trim();
+$('answer').textContent=(q?'“'+q+'” — ':'')+T[lang].answers[ai++%T[lang].answers.length];
+glider(Math.floor(cols/2),3);tone(659);draw();});
+$('steamBtn').onclick=()=>{steam();$('steamLine').textContent=T[lang].steam;glider(Math.floor(Math.random()*cols*.8),2);draw();};
+/* language */
+function setLang(l){lang=l;document.documentElement.lang=l;
+try{localStorage.setItem('americano-lang',l)}catch(e){}
+document.querySelectorAll('[data-es]').forEach(el=>{el.innerHTML=el.dataset[l];});
+document.querySelectorAll('[data-es-ph]').forEach(el=>{el.placeholder=el.dataset[l+'Ph'];});
+const lb=$('langBtn');lb.textContent=l==='es'?'EN':'ES';lb.setAttribute('aria-pressed',l==='en');
+renderSteps();renderWorkshop();renderPrompts();renderNotes();
+if(ai===0)$('answer').textContent=T[lang].answer0;
+$('gen').textContent=T[lang].gen(gen,grid.size);}
+$('langBtn').onclick=()=>{setLang(lang==='es'?'en':'es');tone(587);};
+/* Conway glider lantern fireflies — as am/ */
+const cv=document.getElementById('sky'),ctx=cv.getContext('2d');
+let W,H,cell=18,cols,rows,grid=new Set(),gen=0,trail=[];
+const key=(x,y)=>x+','+y;
+function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;cols=Math.ceil(W/cell);rows=Math.ceil(H/cell);}
+resize();addEventListener('resize',resize);
+function glider(x,y){[[1,0],[2,1],[0,2],[1,2],[2,2]].forEach(([a,b])=>grid.add(key((x+a+cols)%cols,(y+b+rows)%rows)));}
+for(let i=0;i<7;i++)glider(Math.floor(Math.random()*cols*.8),Math.floor(Math.random()*rows*.6));
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function step(){const n=new Map();grid.forEach(k=>{const[x,y]=k.split(',').map(Number);
+for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){if(!a&&!b)continue;const kk=key((x+a+cols)%cols,(y+b+rows)%rows);n.set(kk,(n.get(kk)||0)+1);}});
+const next=new Set();n.forEach((c,k)=>{if(c===3||(c===2&&grid.has(k)))next.add(k);});
+grid=next;gen++;if(grid.size<8)glider(Math.floor(Math.random()*cols*.8),2);
+document.getElementById('gen').textContent=T[lang].gen(gen,grid.size);}
+function draw(){ctx.clearRect(0,0,W,H);
+trail.push(new Set(grid));if(trail.length>14)trail.shift();
+trail.forEach((g,i)=>{ctx.globalAlpha=.05+.5*(i/trail.length);ctx.fillStyle='#ffc7a3';
+g.forEach(k=>{const[x,y]=k.split(',').map(Number);const px=x*cell,py=y*cell;
+ctx.beginPath();ctx.moveTo(px+cell/2,py+2);ctx.lineTo(px+cell-2,py+cell-2);ctx.lineTo(px+2,py+cell-2);ctx.closePath();ctx.fill();});});
+ctx.globalAlpha=1;}
+draw();setLang(lang);
+if(!reduced)setInterval(()=>{step();draw();},240);
+cv.addEventListener('pointerdown',e=>{glider(Math.floor(e.clientX/cell)-1,Math.floor(e.clientY/cell)-1);tone(740);draw();});
+</script></body></html>

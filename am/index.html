@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AM:MM · Ask Marcy Mishmallow</title>
+<meta name="description" content="AM:MM — Ask Marcy Mishmallow. The weather pot, lit saxophone Muzak, Bird King tonight. No 404s here: 101, LOL, LOLO, OLO.">
+<link rel="canonical" href="https://stevoblevo.github.io/am/">
+<meta property="og:title" content="AM:MM · Ask Marcy Mishmallow">
+<meta property="og:description" content="Ask Marcy. The weather pot answers, the saxophone lights up, everyone can play.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://stevoblevo.github.io/am/">
+<meta name="theme-color" content="#1a1024">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>◎</text></svg>">
+<!--
+ AM:MM ASK MARCY MISHMALLOW 2026-12-16 — Steven, verbatim beats:
+ "I want to hear the weather pot... saelion.co/am. AM:MM. Ask Marcy Mishmallow."
+ "I'm not supposed to be seeing any 404s. If you want to show me a 101 or an
+  LOL or a LOLO I'm okay with that or an OLO."
+ "Paige, Ainsley, Annika, Daria... bring them in, Wendy, because we're going
+  to Bird King tonight." "We need the lit up saxophone... guide it all in
+  with the MF too. All these AM MMs, they're all MFers."
+ Marcy / Annika / Daria / Gina: name-only, no invented biographies.
+ Weather answers are play, labelled as play — never a forecast.
+ Real kits: ☀ Storeybrook 1.5.1 sb-washes/sb-sheet · ◐ Hypermetapunk 0.5.2
+ hmp-horizon/hmp-gridfloor/hmp-card--glass · ☾ Depthfield 2.5.1 df-world/df-caption
+ Keys 1·2·3 lights · f fullscreen · Esc hush · swipe lights · tap sky seeds glider.
+ Sound synthesized (sax = sawtooth + lowpass + vibrato). Voices tap-to-hear.
+ STAGED 2026-12-16, not yet live: publish = push am/ to stevoblevo.github.io
+ master (approval while Steven watches), then route saelion.co/am if he says.
+-->
+<link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/bundle.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/bundle.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/bundle.css">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;overflow-x:hidden;transition:background .8s,color .8s;-webkit-tap-highlight-color:transparent}
+body[data-light=sun]{background:#f3ecdd;color:#2b2118}body[data-light=dusk]{background:#1d1430;color:#f2e9ff}body[data-light=night]{background:#0a0714;color:#e6dcff}
+:focus-visible{outline:3px solid #ffb3d9;outline-offset:3px;border-radius:10px}
+.layer{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .9s}
+body[data-light=sun] #layerDay,body[data-light=dusk] #layerDusk,body[data-light=night] #layerNight{opacity:1}
+#layerDay .sb-washes{position:absolute;inset:0}#layerDusk .hmp-gridfloor{position:absolute;left:0;right:0;bottom:0;height:38%}
+#layerNight canvas.df-world{position:absolute;inset:0;width:100%;height:100%}
+#sky{position:fixed;inset:0;z-index:1;cursor:pointer}
+nav.bar{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:2px;max-width:calc(100vw - 16px);background:rgba(24,12,34,.62);backdrop-filter:blur(14px);border:1px solid rgba(255,179,217,.45);border-radius:999px;padding:5px 8px}
+nav.bar button{min-width:44px;min-height:44px;display:grid;place-items:center;border:0;background:transparent;color:#fff0f8;font-size:18px;border-radius:999px;cursor:pointer}
+nav.bar button[aria-pressed=true]{background:rgba(255,179,217,.35)}
+main{position:relative;z-index:2;max-width:880px;margin:0 auto;padding:96px 18px 72px;pointer-events:none}
+main a,main button,main input{pointer-events:auto}
+.glass{position:relative;background:rgba(255,220,240,.10);border:1px solid rgba(255,179,217,.42);backdrop-filter:blur(16px);border-radius:20px;padding:26px;margin:22px 0;box-shadow:0 18px 50px rgba(20,4,30,.35)}
+body[data-light=sun] .glass{background:rgba(255,255,255,.68)}
+h1{font-size:clamp(42px,10vw,84px);line-height:.96;margin:.12em 0}h2{font-size:clamp(24px,5vw,36px)}
+.era{letter-spacing:.3em;text-transform:uppercase;font-size:12px;opacity:.85}
+p{font-size:19px;line-height:1.65}.line{font-style:italic;font-size:23px}
+#clock{font-variant-numeric:tabular-nums;font-size:clamp(30px,7vw,52px);letter-spacing:.08em}
+.pot{display:flex;gap:8px;flex-wrap:wrap}.pot input{flex:1 1 220px;min-height:52px;border-radius:999px;border:1px solid rgba(255,179,217,.55);background:rgba(10,4,20,.35);color:inherit;padding:0 20px;font:inherit;font-size:18px}
+body[data-light=sun] .pot input{background:rgba(255,255,255,.8)}
+.pot button,.card{min-height:52px;border:1px solid rgba(255,179,217,.5);border-radius:999px;padding:12px 22px;background:rgba(40,14,54,.35);color:inherit;font:inherit;cursor:pointer}
+body[data-light=sun] .pot button,body[data-light=sun] .card{background:rgba(255,255,255,.6)}
+.card{border-radius:16px;text-align:left;width:100%}
+#answer{font-size:22px;font-style:italic;min-height:1.6em}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px}
+.chip{border:1px solid rgba(255,179,217,.45);border-radius:16px;padding:16px;background:rgba(30,10,44,.28);color:inherit;font:inherit;cursor:pointer;min-height:64px;text-align:left}
+body[data-light=sun] .chip{background:rgba(255,255,255,.55)}
+.chip b{font-size:21px;display:block}.chip span{opacity:.88}
+#sax{font-size:64px;line-height:1;filter:grayscale(.7) brightness(.8);transition:filter .3s,transform .3s;display:inline-block}
+#sax.lit{filter:none;drop-shadow:0 0 22px rgba(255,190,90,.95);transform:scale(1.08) rotate(-4deg)}
+.dyn{display:flex;gap:6px;flex-wrap:wrap}.dyn button{min-width:52px;min-height:48px;border-radius:12px;border:1px solid rgba(255,179,217,.5);background:transparent;color:inherit;font:inherit;font-style:italic;cursor:pointer}
+.dyn button[aria-pressed=true]{background:rgba(255,179,217,.4)}
+.rail{display:flex;flex-wrap:wrap;gap:8px}.rail a{color:inherit;text-decoration:none;border:1px solid rgba(255,179,217,.5);border-radius:999px;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;background:rgba(30,10,44,.28)}
+#gen{font-variant-numeric:tabular-nums;opacity:.85}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body data-light="dusk">
+<div class="layer" id="layerDay"><div class="sb-washes"><div class="sb-wash"></div><div class="sb-sun"></div></div></div>
+<div class="layer" id="layerDusk"><div class="hmp-horizon"></div><div class="hmp-gridfloor"></div></div>
+<div class="layer" id="layerNight"><canvas class="df-world" id="dfc"></canvas></div>
+<canvas id="sky" aria-label="Sky. Tap to seed a Conway glider lantern firefly."></canvas>
+<nav class="bar" aria-label="Lights">
+<button data-set="sun" aria-pressed="false" title="Daylight 1">☀</button>
+<button data-set="dusk" aria-pressed="true" title="Dusk 2">◐</button>
+<button data-set="night" aria-pressed="false" title="Night 3">☾</button>
+<button id="fs" title="Fullscreen f">⛶</button>
+<button id="hush" title="Hush Esc">⏹</button>
+</nav>
+<main>
+<section class="glass" data-skin>
+<p class="era">◎ AM:MM · ask marcy mishmallow</p>
+<h1>Ask Marcy.<br>The pot answers.</h1>
+<p id="clock" aria-label="The time, AM MM style">--:--</p>
+<p class="line">No 404s on this road. 101, LOL, LOLO, OLO — and the door stays open.</p>
+<p>This is the weather pot, Steven: ask it anything and Marcy stirs. What comes up is play, never a forecast — cloud-seeding talk, Southwest flyovers, graupel over Phoenix a year from now, all of it stirred in with loving kindness. Tap the sky and a lantern glider is born.</p>
+<p id="gen">generation 0 · lanterns aloft</p>
+</section>
+
+<section class="glass" data-skin>
+<p class="era">Ⅰ the weather pot</p><h2>Stir it, Marcy</h2>
+<form class="pot" id="potForm">
+<input id="ask" type="text" placeholder="Ask Marcy anything…" aria-label="Ask Marcy anything" autocomplete="off">
+<button type="submit">◎ ask</button>
+</form>
+<p id="answer" aria-live="polite">The pot is warm. Ask, and see what the weather remembers.</p>
+<button class="card" data-say="Ask Marcy. The weather pot answers kindly, and nothing here is ever lost, only held in pledge." data-lang="en-IE">✿ Saelion at the pot — tap to hear</button>
+</section>
+
+<section class="glass" data-skin>
+<p class="era">Ⅱ lit saxophone · muzak</p><h2><span id="sax" aria-hidden="true">🎷</span> Guide it in with the MF</h2>
+<p>All these AM MMs, they're all MFers. Pick a dynamic — loudness is the controller — then light the saxophone. The Muzak is synthesized right here, no files, LyNDA's house band warming up the room.</p>
+<div class="dyn" role="group" aria-label="Mesoforte dynamic">
+<button data-dyn="pp" aria-pressed="false">pp</button>
+<button data-dyn="p" aria-pressed="false">p</button>
+<button data-dyn="mp" aria-pressed="true">mp</button>
+<button data-dyn="mf" aria-pressed="false">mf</button>
+<button data-dyn="f" aria-pressed="false">f</button>
+<button data-dyn="ff" aria-pressed="false">ff</button>
+<button data-dyn="sfz" aria-pressed="false">sfz</button>
+</div>
+<p><button class="card" id="saxBtn">🎷 light the saxophone</button></p>
+<p id="saxState" aria-live="polite">Saxophone dark, waiting at mp.</p>
+</section>
+
+<section class="glass" data-skin>
+<p class="era">Ⅲ bird king tonight</p><h2>Everyone can play</h2>
+<p>Paige and Ainsley carry the picture between them, Tinsley in the third light. Annika and Daria welcomed by name. Wendy at the open window, in our own telling. Gina rings everyone in. Marcy's Wall behind them — lost-and-found pictures on the chain-link, dawn and dusk both correct.</p>
+<div class="chips">
+<button class="chip" data-name="Paige"><b>Paige</b><span>Brinkston triplet · carries the picture</span></button>
+<button class="chip" data-name="Ainsley"><b>Ainsley</b><span>Brinkston triplet · carries the picture</span></button>
+<button class="chip" data-name="Tinsley"><b>Tinsley</b><span>Brinkston triplet · third light</span></button>
+<button class="chip" data-name="Annika"><b>Annika</b><span>welcomed by name</span></button>
+<button class="chip" data-name="Daria"><b>Daria</b><span>welcomed by name</span></button>
+<button class="chip" data-name="Wendy"><b>Wendy</b><span>open window · our own telling</span></button>
+<button class="chip" data-name="Gina"><b>Gina</b><span>rings everyone in</span></button>
+<button class="chip" data-name="Marcy"><b>Marcy</b><span>the wall · the pot · ask her</span></button>
+</div>
+<p id="chipLine" aria-live="polite"></p>
+<button class="card" data-say="Breathe, meet, exchange, and obliterate. That is the aesthetic bar, and the golden table holds it kindly." data-lang="en-IE">♡ breathe · meet · exchange · obliterate — tap to hear</button>
+</section>
+
+<section class="glass" data-skin>
+<p class="era">◎ one flow</p>
+<div class="rail">
+<a href="https://saelion.co/">⌂ saelion.co</a>
+<a href="../hub/">◎ hub</a>
+<a href="https://saelion-mishmallow.pages.dev/">◎ mishmallow</a>
+<a href="https://saelion-mishmallow.pages.dev/spells/">✧ spells</a>
+<a href="https://saelion-mishmallow.pages.dev/gabe/">♡ for Gabe</a>
+<a href="../grotto/">🕳 grotto</a>
+<a href="../everfallen/">❄ everfallen</a>
+<a href="../redeemer/">✦ redeemer</a>
+<a href="../after-image/">🎺 after image</a>
+<a href="../hypnogogia/">☾ hypnogogia</a>
+<a href="../cast/">✦ cast</a>
+<a href="https://saelion.co/slipwake">≋ slipwake</a>
+</div>
+</section>
+</main>
+<script>
+const body=document.body,lights=['sun','dusk','night'];
+function setLight(l){body.dataset.light=l;try{localStorage.setItem('am-light',l)}catch(e){}
+document.querySelectorAll('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===l));
+document.querySelectorAll('[data-skin]').forEach(s=>{s.classList.remove('sb-sheet','hmp-card','hmp-card--glass','df-caption');
+if(l==='sun')s.classList.add('sb-sheet');if(l==='dusk')s.classList.add('hmp-card','hmp-card--glass');if(l==='night')s.classList.add('df-caption');});}
+document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>setLight(b.dataset.set));
+try{const s=localStorage.getItem('am-light');setLight(lights.includes(s)?s:'dusk')}catch(e){setLight('dusk')}
+addEventListener('keydown',e=>{if(e.key>='1'&&e.key<='3')setLight(lights[+e.key-1]);
+if(e.key==='f'||e.key==='F')toggleFs();if(e.key==='Escape')hush();});
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;tx=null;
+if(Math.abs(d)>70){let i=lights.indexOf(body.dataset.light);i=(i+(d<0?1:2))%3;setLight(lights[i]);}},{passive:true});
+function toggleFs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
+document.getElementById('fs').onclick=toggleFs;
+function hush(){try{speechSynthesis.cancel()}catch(e){}stopSax();}
+document.getElementById('hush').onclick=hush;
+document.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>{try{
+const u=new SpeechSynthesisUtterance(b.dataset.say);u.lang=b.dataset.lang;u.rate=.88;u.pitch=.92;
+const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith(b.dataset.lang.slice(0,2)));if(v)u.voice=v;
+speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}});
+function tick(){const d=new Date(),p=n=>String(n).padStart(2,'0');
+document.getElementById('clock').textContent=p(d.getHours())+':'+p(d.getMinutes())+' · AM:MM';}
+tick();setInterval(tick,15000);
+/* weather pot — play, never a forecast */
+const answers=[
+'OLO. The pot says: that one is held in pledge, not lost. Ask again when the saxophone is lit.',
+'101 — Marcy stirs, and the steam spells: breathe first. The weather will meet you halfway.',
+'LOL from the pot: graupel over Phoenix, a year from tonight, if Steve Oblevo works through Saelion and all that fungi.',
+'LOLO. A Southwest flight just crossed the steam. Cloud-seeding is tough work, and it pays off when they fly over.',
+'The pot remembers tomorrow: knock backwards, and the door without a handle answers kindly.',
+'101 — dawn and dusk both correct on Marcy\u2019s Wall tonight. Lost-and-found pictures, none of them lost for good.',
+'OLO, with loving kindness: nothing pawned in sorrow is lost for good. A ticket never expires in these worlds.',
+'The pot hums at mf: flan reveal weather — it will feel like Christmas all year round.'];
+let ai=0;
+document.getElementById('potForm').addEventListener('submit',e=>{e.preventDefault();
+const q=document.getElementById('ask').value.trim();
+document.getElementById('answer').textContent=(q?'“'+q+'” — ':'')+answers[ai++%answers.length];
+glider(Math.floor(cols/2),3);tone(659);draw();});
+/* synthesized sax Muzak — sawtooth, lowpass, vibrato; dynamic = gain */
+let AC=null,saxTimer=null,dyn='mp';
+const gains={pp:.03,p:.06,mp:.1,mf:.16,f:.24,ff:.34,sfz:.4};
+const riff=[392,440,523.25,587.33,523.25,440,392,329.63,349.23,392,440,392];
+function ac(){AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC;}
+function saxNote(f,when,dur){const c=ac(),o=c.createOscillator(),g=c.createGain(),fl=c.createBiquadFilter(),vib=c.createOscillator(),vg=c.createGain();
+o.type='sawtooth';o.frequency.value=f;fl.type='lowpass';fl.frequency.value=1400;fl.Q.value=2;
+vib.frequency.value=5.2;vg.gain.value=f*.006;vib.connect(vg).connect(o.frequency);
+g.gain.setValueAtTime(0,when);g.gain.linearRampToValueAtTime(gains[dyn],when+.06);
+g.gain.setValueAtTime(gains[dyn],when+dur-.08);g.gain.linearRampToValueAtTime(0,when+dur);
+o.connect(fl).connect(g).connect(c.destination);o.start(when);vib.start(when);o.stop(when+dur+.05);vib.stop(when+dur+.05);}
+function tone(f){try{const c=ac(),o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.type='sine';
+g.gain.setValueAtTime(.12,c.currentTime);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+1.1);
+o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+1.15);}catch(e){}}
+const saxEl=document.getElementById('sax'),saxBtn=document.getElementById('saxBtn'),saxState=document.getElementById('saxState');
+function stopSax(){if(saxTimer){clearInterval(saxTimer);saxTimer=null;}
+saxEl.classList.remove('lit');saxBtn.textContent='🎷 light the saxophone';
+saxState.textContent='Saxophone dark, waiting at '+dyn+'.';}
+saxBtn.onclick=()=>{if(saxTimer){stopSax();return;}
+let i=0;const play=()=>{saxNote(riff[i%riff.length],ac().currentTime,.42);i++;};
+play();saxTimer=setInterval(play,460);
+saxEl.classList.add('lit');saxBtn.textContent='🎷 hush the saxophone';
+saxState.textContent='Saxophone lit at '+dyn+' — Muzak in the room, MFers all.';};
+document.querySelectorAll('[data-dyn]').forEach(b=>b.onclick=()=>{dyn=b.dataset.dyn;
+document.querySelectorAll('[data-dyn]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+if(!saxTimer)saxState.textContent='Saxophone dark, waiting at '+dyn+'.';
+else saxState.textContent='Saxophone lit at '+dyn+' — loudness is the controller.';});
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
+document.getElementById('chipLine').textContent=c.dataset.name+' is in. Everyone can play — Bird King tonight.';
+tone(784);glider(Math.floor(Math.random()*cols*.8),2);draw();});
+/* Conway glider lantern fireflies */
+const cv=document.getElementById('sky'),ctx=cv.getContext('2d');
+let W,H,cell=18,cols,rows,grid=new Set(),gen=0,trail=[];
+const key=(x,y)=>x+','+y;
+function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;cols=Math.ceil(W/cell);rows=Math.ceil(H/cell);}
+resize();addEventListener('resize',resize);
+function glider(x,y){[[1,0],[2,1],[0,2],[1,2],[2,2]].forEach(([a,b])=>grid.add(key((x+a+cols)%cols,(y+b+rows)%rows)));}
+for(let i=0;i<7;i++)glider(Math.floor(Math.random()*cols*.8),Math.floor(Math.random()*rows*.6));
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function step(){const n=new Map();grid.forEach(k=>{const[x,y]=k.split(',').map(Number);
+for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){if(!a&&!b)continue;const kk=key((x+a+cols)%cols,(y+b+rows)%rows);n.set(kk,(n.get(kk)||0)+1);}});
+const next=new Set();n.forEach((c,k)=>{if(c===3||(c===2&&grid.has(k)))next.add(k);});
+grid=next;gen++;if(grid.size<8)glider(Math.floor(Math.random()*cols*.8),2);
+document.getElementById('gen').textContent='generation '+gen+' · '+grid.size+' lantern cells aloft';}
+function draw(){ctx.clearRect(0,0,W,H);
+trail.push(new Set(grid));if(trail.length>14)trail.shift();
+trail.forEach((g,i)=>{ctx.globalAlpha=.05+.5*(i/trail.length);ctx.fillStyle='#ffc7e3';
+g.forEach(k=>{const[x,y]=k.split(',').map(Number);const px=x*cell,py=y*cell;
+ctx.beginPath();ctx.moveTo(px+cell/2,py+2);ctx.lineTo(px+cell-2,py+cell-2);ctx.lineTo(px+2,py+cell-2);ctx.closePath();ctx.fill();});});
+ctx.globalAlpha=1;}
+draw();
+if(!reduced)setInterval(()=>{step();draw();},240);
+cv.addEventListener('pointerdown',e=>{glider(Math.floor(e.clientX/cell)-1,Math.floor(e.clientY/cell)-1);tone(740);draw();});
+</script></body></html>
