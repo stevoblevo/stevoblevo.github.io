@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>AIDEN 8·9 — GOLD</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;color:#fff8e6;background:radial-gradient(120% 90% at 50% 0%,#3a2a08 0%,#171006 55%,#090604 100%);min-height:100svh;overflow-x:hidden}
+.wrap{max-width:720px;margin:auto;padding:28px 18px 48px}h1{font-size:clamp(44px,13vw,92px);line-height:.92;margin:8px 0;letter-spacing:.02em;background:linear-gradient(100deg,#ffe9a8,#d4a017 45%,#fff3c4 70%,#b8860b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{opacity:.85;font-style:italic}.glyphs{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}button{font:inherit;color:#ffe9a8;background:rgba(255,220,130,.08);border:1px solid rgba(255,220,130,.45);border-radius:999px;padding:10px 16px;backdrop-filter:blur(8px);cursor:pointer}button[aria-pressed=true]{background:rgba(212,160,23,.35);color:#fff}
+.card{border:1px solid rgba(255,220,130,.35);border-radius:20px;padding:18px;margin:12px 0;background:linear-gradient(160deg,rgba(255,225,150,.14),rgba(255,255,255,.03));backdrop-filter:blur(10px)}
+.card b{color:#ffd95e;font-size:28px}.tag{text-align:center;font-style:italic;opacity:.9;margin-top:28px}.held{font-size:14px;opacity:.75;border-top:1px solid rgba(255,220,130,.3);padding-top:14px;margin-top:24px}
+[hidden]{display:none!important}</style></head><body><main class="wrap">
+<div>✦ 8 · 9 ✦</div><h1>AIDEN<br>8·9 GOLD</h1>
+<p class="sub">Pepper eight, still sweet. Advertises seven, fits nine — some twelve still goes. One woman only, many men, gold woven through every door.</p>
+<div class="glyphs" role="group" aria-label="views">
+<button data-view="doors" aria-pressed="true">🚪 doors</button>
+<button data-view="table" aria-pressed="false">♟ table</button>
+<button data-view="gold" aria-pressed="false">✦ gold</button>
+<button id="fs">⛶</button><button id="tap">♪ eight-nine</button></div>
+
+<section id="doors"></section>
+<section id="table" hidden>
+<div class="card"><b>♟</b><p>She's the host, she's the boss. He's — boyfriend? Can't tell. Aiden keeps the table, holds the door, gold light past his shoulder. Ashton / Aiden, same kind of vibe.</p></div>
+<div class="card"><b>OwO</b><p>Two golden woven sidecars, two men in each, room for one more. Mint / copper leathers, flat cap, Brixton glide, Persian sulfur morning.</p></div>
+<div class="card"><b>▦</b><p>Concrete slab, sample of the floor: channel poured with zinc, bronze, brass. Cool dots everywhere. Cards as measuring sticks.</p></div></section>
+<section id="gold" hidden>
+<div class="card"><b>✦</b><p>Gold is woven, poured, lived-in — golden doors, golden table, wet golden street. Mint / copper against gold, sulfur-yellow, cyan-chartreuse aurora.</p></div>
+<div class="card"><b>9</b><p>Santorini culmination. Abandoned prisons, last door. Nine seats — everybody fits. Who walks out holding whose hand?</p></div></section>
+
+<p class="tag">“I think we're alone now.”</p>
+<p class="held">Staged / private — nothing published, nobody contacted. Donna card link for Aiden not sent: no email route on record. Publish only on Steven's go, while watching.</p>
+</main><script>
+const doors=[["8","Six Flags — dying theme park, funnel cake still warm, Caribbean jerk score."],["8","France — aliens in the abandoned prison yard, monsters polite."],["8","Slovenia — gold channel in concrete, zinc · bronze · brass."],["8","Croatia — beach, host's table, Aiden keeps the seats."],["8","Georgia → Sofia — bad times said kindly."],["8","Persian morning — 1960s–70s sulfur, flat cap full-on Brixton."],["8","Two sidecars — OwO, mint/copper, cyan-chartreuse aurora."],["8","The slab — sample of the floor, cards as measuring sticks."],["9","Santorini — abandoned prisons, last door, nine seats."]];
+document.getElementById('doors').innerHTML=doors.map(d=>`<div class="card"><b>${d[0]}</b><p>${d[1]}</p></div>`).join('');
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-pressed',x===b));['doors','table','gold'].forEach(id=>document.getElementById(id).hidden=id!==b.dataset.view)});
+document.getElementById('fs').onclick=()=>document.documentElement.requestFullscreen?.();
+document.getElementById('tap').onclick=()=>{const c=new(window.AudioContext||window.webkitAudioContext)();[523.25,587.33,783.99].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.12,c.currentTime+i*.16);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+i*.16+.5);o.connect(g).connect(c.destination);o.start(c.currentTime+i*.16);o.stop(c.currentTime+i*.16+.55)})};
+</script></body></html>

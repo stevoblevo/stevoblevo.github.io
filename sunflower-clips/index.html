@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sunflower Clips — Blue Raspberry Watermelon</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:linear-gradient(180deg,#fff3a6,#ffe28a 35%,#b8f1d4);color:#17351f;min-height:100vh}main{max-width:980px;margin:auto;padding:28px 18px 60px}.glass{background:rgba(255,255,255,.55);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.8);border-radius:28px;padding:26px;box-shadow:0 20px 60px rgba(90,60,0,.18)}h1{font-size:clamp(42px,11vw,92px);line-height:.9;margin:.1em 0}.tag{font-style:italic;font-size:20px}.sun{font-size:76px;line-height:1}nav{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}button{font:inherit;border:0;border-radius:999px;padding:12px 18px;background:#17351f;color:#fff8d6;cursor:pointer}button.alt{background:#ff5d8f;color:white}button.blue{background:#2563eb}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}.card{background:rgba(255,255,255,.72);border-radius:22px;padding:18px;min-height:150px}.card b{font-size:34px;display:block}.panel{display:none}.panel.on{display:block}.clip{aspect-ratio:16/10;border-radius:22px;display:grid;place-items:center;font-size:64px;color:white;text-shadow:0 3px 18px #0008;margin-bottom:12px}.c1{background:radial-gradient(circle at 50% 40%,#fff59d,#ffb300 45%,#2e7d32)}.c2{background:linear-gradient(135deg,#1d4ed8,#38bdf8,#a5f3fc)}.c3{background:linear-gradient(135deg,#ff5d8f,#ff8fab,#2e7d32)}.c4{background:linear-gradient(135deg,#ffb300,#ff5d8f,#2563eb)}footer{margin-top:26px;opacity:.75}</style></head>
+<body><main><section class="glass"><div class="sun">🌻</div><h1>Sunflower<br>Clips</h1><p class="tag">Blue raspberry · watermelon · golden light. Seasoned with love.</p>
+<nav><button data-view="clips">▶ Clips</button><button class="blue" data-view="flavor">◆ Flavor</button><button class="alt" data-view="sound">♪ Tap</button><button id="fs">⛶</button></nav>
+
+<div id="clips" class="panel on"><div class="grid" id="doors">
+<article class="card"><div class="clip c1">🌻</div><b>01</b>Sunflower turn — faces follow the golden light.</article>
+<article class="card"><div class="clip c2">🫐</div><b>02</b>Blue raspberry splash — cool, electric, sweet.</article>
+<article class="card"><div class="clip c3">🍉</div><b>03</b>Watermelon slice — pink heart, green rind, summer.</article>
+<article class="card"><div class="clip c4"><span style="background:#e86a17;border-radius:999px 999px 18px 18px;padding:10px 28px;font-size:26px;letter-spacing:2px">KNO—</span></div><b>04</b>No Cap, orange rusty — KNO—, loud and clear.</article>
+<article class="card"><div class="clip c1">8·9</div><b>05</b>Pepper 8 still sweet, fits 9, some twelve still goes.</article>
+<article class="card"><div class="clip c2">🌍</div><b>06</b>Around the world tonight — Santorini last door.</article>
+</div></div>
+
+<div id="flavor" class="panel"><div class="grid">
+<article class="card"><b>🫐</b>Blue raspberry on top — bright blue snap.</article>
+<article class="card"><b>🍉</b>Watermelon underneath — juicy pink glide.</article>
+<article class="card"><b>🌻</b>Sunflower gold over everything — sunshine version.</article>
+</div><p>One woman only, many men. Three ones, four-eleven on it: 111 · 411.</p></div>
+
+<div id="sound" class="panel"><p>Tap a sunflower. Synthesized, never files — Mesoforte × Oneira.</p><button id="tap" style="font-size:28px;padding:22px 34px">🌻 ♪</button><p id="note"></p></div>
+<footer>“I think we're alone now.” · Staged/private — publish only on Steven's go while watching.</footer>
+</section></main>
+<script>
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));document.getElementById(b.dataset.view).classList.add('on')});
+document.getElementById('fs').onclick=()=>document.documentElement.requestFullscreen?.();
+let n=0;const notes=[523.25,587.33,659.25,783.99,880];
+document.getElementById('tap').onclick=()=>{const ctx=new(window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=notes[n++%notes.length];o.type='sine';g.gain.setValueAtTime(.18,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.9);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+1);document.getElementById('note').textContent='♪ sunflower '+n};
+</script></body></html>

@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Mesoforte — Origami ×5</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;color:#fff8ec;background:radial-gradient(900px 600px at 80% -10%,#ffd98a88,transparent),linear-gradient(160deg,#123b36,#0b1e2a 55%,#3a1e12);min-height:100svh;overflow-x:hidden}
+.wrap{max-width:980px;margin:auto;padding:20px 16px 48px}h1{font-size:clamp(42px,11vw,96px);line-height:.9;margin:8px 0}h1 em{color:#ffb347}.sub{opacity:.9;max-width:42ch}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}button{border:1px solid #ffffff55;background:#ffffff18;color:inherit;border-radius:999px;padding:10px 14px;font:inherit;backdrop-filter:blur(8px)}button.on{background:#ffb347;color:#241207;border-color:#ffb347}
+.stage{position:relative;border:1px solid #ffffff33;border-radius:28px;padding:22px;background:#ffffff12;backdrop-filter:blur(14px);overflow:hidden;min-height:420px}
+.fold{width:min(62vw,340px);aspect-ratio:1;margin:18px auto;position:relative;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.fold i{position:absolute;inset:0;clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(135deg,#fff3d6,#ffb347 55%,#c96a2b);opacity:.95}
+.fold i:nth-child(2){clip-path:polygon(50% 0,100% 100%,50% 100%);background:linear-gradient(135deg,#b8f1dd,#2f9e83 60%,#14594b)}
+.fold i:nth-child(3){clip-path:polygon(50% 18%,78% 72%,22% 72%);background:linear-gradient(180deg,#ffffffcc,#ffd98a88)}
+body[data-v=crane] .fold{transform:rotate(-8deg) scale(1.05)}body[data-v=boat] .fold{transform:rotate(4deg) scaleX(1.25) scaleY(.72)}
+body[data-v=fox] .fold{transform:rotate(12deg)}body[data-v=lotus] .fold{transform:scale(1.12) rotate(45deg)}body[data-v=forte] .fold{transform:scale(calc(.7 + var(--loud,.4)*.8))}
+h2{font-size:clamp(28px,7vw,52px);margin:6px 0}.card p{max-width:55ch;line-height:1.55}.hide{display:none}
+input[type=range]{width:100%;accent-color:#ffb347}.meter{height:14px;background:#ffffff22;border-radius:99px;overflow:hidden}.meter b{display:block;height:100%;width:40%;background:linear-gradient(90deg,#7ee8c7,#ffd98a,#ff7a2f);transition:width .15s}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}.grid div{border:1px solid #ffffff2a;border-radius:18px;padding:14px;background:#00000022}
+footer{opacity:.75;margin-top:18px}
+</style></head><body data-v="fold"><main class="wrap">
+<div>◆ MESOFORTE · ORIGAMI · PLAY ON</div><h1>Fold it<br><em>louder.</em></h1>
+<p class="sub">Five more views. Loudness is the controller — every crease opens a door, every door sings back. Pepper 8, still sweet.</p>
+<nav id="nav"></nav>
+<section class="stage"><div class="fold" aria-hidden="true"><i></i><i></i><i></i></div><div id="panels"></div>
+<label>♪ loudness <input id="loud" type="range" min="0" max="100" value="40"></label><div class="meter"><b id="bar"></b></div>
+<p><button id="tap">♪ tap the fold</button> <button id="fs">⛶ fullscreen</button></p></section>
+<div class="grid"><div>8 · pepper</div><div>9 · fits</div><div>7 · advertised</div><div>12 · still goes</div></div>
+<footer>“I think we're alone now.” · staged / private</footer></main>
+<script>
+const V=[
+["fold","◇ Fold","The first crease","One sheet, one woman, many hands around the table. The crease is the downbeat — press it and the room leans in."],
+["crane","🕊 Crane","Crane over Santorini","Wings up over abandoned stone. She hosts, he holds the door, nobody can tell if he's the boyfriend — the crane knows, and won't say."],
+["boat","⛵ Boat","Boat to Croatia","A paper boat on a golden woven sea, France to Slovenia to a Georgia beach, Sofia humming in the hull."],
+["fox","🦊 Fox","Fox, orange rusty","No Cap. Orange rusty cap, flat and Brixton, sulfur morning in old Persia — the fox grins at eight and stays sweet."],
+["lotus","🪷 Lotus","Lotus / Oneira","Synesthete into the Oneira: color becomes pitch, pitch becomes petal. Around the world, around the world, tonight."],
+["forte","𝄞 Forte","Forte is the controller","Drag the loudness. The fold grows with it — piano to fortissimo and back, exactly as played. This is the game."]];
+const nav=document.getElementById('nav'),panels=document.getElementById('panels');
+V.forEach(([id,label,title,body],i)=>{
+ const b=document.createElement('button');b.textContent=label;b.dataset.view=id;if(!i)b.className='on';
+ b.onclick=()=>{document.body.dataset.v=id;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.card').forEach((c,j)=>c.classList.toggle('hide',j!==i));tone(220+i*90)};
+ nav.append(b);
+ const d=document.createElement('div');d.className='card'+(i?' hide':'');d.innerHTML=`<h2>${title}</h2><p>${body}</p>`;panels.append(d);
+});
+let ctx;function tone(f){ctx??=new (AudioContext)();const o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.12,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.6);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.65)}
+const loud=document.getElementById('loud'),bar=document.getElementById('bar');
+loud.oninput=()=>{bar.style.width=loud.value+'%';document.body.style.setProperty('--loud',loud.value/100)};
+document.getElementById('tap').onclick=()=>tone(180+loud.value*6);
+document.getElementById('fs').onclick=()=>document.documentElement.requestFullscreen?.();
+</script></body></html>

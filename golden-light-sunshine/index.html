@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Golden Light — Sunshine · No Cap · 8·9</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;color:#3a1c00;background:linear-gradient(180deg,#fff3b0,#ffd166 38%,#f4a261 72%,#bc6c25);min-height:100vh;overflow-x:hidden}
+.sun{position:fixed;inset:-20% -10% auto;height:70vh;background:radial-gradient(circle at 50% 35%,rgba(255,255,240,.98),rgba(255,214,64,.75) 28%,rgba(255,140,0,.25) 55%,transparent 72%);pointer-events:none}
+.wrap{position:relative;max-width:980px;margin:auto;padding:28px 18px 60px;text-align:center}
+.glyph{font-size:64px;line-height:1}h1{font-size:clamp(44px,11vw,96px);margin:8px 0;letter-spacing:-.03em;color:#5c2e00;text-shadow:0 2px 0 #fff8}
+.sub{font-size:clamp(18px,4.5vw,28px);font-style:italic}
+.cap{margin:26px auto;width:min(340px,82vw);aspect-ratio:1.5;position:relative}
+.cap:before{content:"";position:absolute;inset:18% 8% 28%;background:linear-gradient(145deg,#e76f51,#bc4b1f 55%,#7f3410);border-radius:999px 999px 28px 28px;box-shadow:inset 0 18px 30px #ffb70388,0 18px 35px #7f341055}
+.cap:after{content:"NO CAP";position:absolute;left:2%;right:2%;bottom:8%;height:22%;background:linear-gradient(90deg,#9c3d12,#e76f51,#ffb703);border-radius:999px;display:grid;place-items:center;font:700 clamp(22px,6vw,38px) system-ui;letter-spacing:.18em;color:#fff7d6;box-shadow:0 12px 24px #7f341066}
+nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px 0}button{border:2px solid #7f3410;background:#fff8dcdd;color:#5c2e00;border-radius:999px;padding:12px 20px;font-size:20px;cursor:pointer}button.on{background:#5c2e00;color:#ffe8a3}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;text-align:left}
+.card{background:#fffbeccc;border:1px solid #fff;border-radius:24px;padding:18px;box-shadow:0 14px 30px #7f341033;backdrop-filter:blur(8px)}
+.card b{font-size:42px;display:block}.card h2{margin:6px 0;font-size:24px}.card p{margin:0;line-height:1.45}
+section{display:none}section.on{display:block}.big{font-size:clamp(26px,6vw,46px);line-height:1.25}
+.tag{margin-top:34px;font-size:clamp(22px,5vw,36px);font-style:italic}
+@media(max-width:500px){.grid{grid-template-columns:1fr 1fr}.card{padding:14px}}
+</style></head><body><div class="sun"></div><main class="wrap">
+<div class="glyph">☀ ♪ ◉</div><h1>Golden Light</h1><div class="sub">the sunshine version · around the world, around the world</div>
+<div class="cap" aria-label="orange rusty cap, No Cap"></div>
+<div class="sub">orange · rusty · <b>No Cap</b> — KNO— no cap, loud and clear</div>
+<nav><button data-view="sun" class="on">☀ sun</button><button data-view="sound">♪ sound</button><button data-view="world">◉ world</button><button id="fs">⛶</button></nav>
+
+<section id="sun" class="on"><p class="big">Pepper <b>8</b>, still sweet.<br>Fits <b>9</b>. Advertises seven.<br>Some twelve still goes.</p>
+<div class="grid">
+<article class="card"><b>8·9</b><h2>Aiden</h2><p>Gold woven through every door. He keeps the table, holds the last door open.</p></article>
+<article class="card"><b>☀</b><h2>Sunshine</h2><p>Golden light poured, not painted — sulfur morning turned noon, wet street turned honey.</p></article>
+<article class="card"><b style="color:#bc4b1f">◠</b><h2>No Cap</h2><p>Orange rusty cap. No cap. Both true, same hat, loud and clear.</p></article>
+</div></section>
+
+<section id="sound"><p class="big">Mesoforte × Oneira<br><i>synesthete the jam</i></p>
+<div class="grid">
+<article class="card"><b>♪</b><h2>Mesoforte</h2><p>Loudness is the controller. Tap a card — synthesized sunshine, never a file.</p></article>
+<article class="card"><b>◐</b><h2>Oneira</h2><p>Dream-light bends the note. Color you can hear, sound you can see.</p></article>
+<article class="card"><b>♫</b><h2>Parking Jam</h2><p>Caribbean jerk heat, golden bus idling, everybody dancing in the lot.</p></article>
+</div></section>
+
+<section id="world"><p class="big">Around the world tonight</p>
+<div class="grid" id="doors"></div></section>
+
+<p class="tag">“I think we're alone now.”</p>
+<p>one woman only · many men · breathe · meet · exchange · obliterate</p>
+</main>
+<script>
+const places=[["🎡","Six Flags","dying park, funnel cake, golden hour"],["🇫🇷","France","aliens in the lavender light"],["🇸🇮","Slovenia","concrete slab, gold channel, dots"],["🇭🇷","Croatia","beach light, monster weather"],["🇬🇪","Georgia","shore to Sofia, bad-times tour"],["🇧🇬","Sofia","last city before the sea"],["🕌","Persia / Brixton","sulfur morning, flat cap, two sidecars"],["🏝","Santorini","abandoned prisons, last door, sunrise"],["☀","Home","golden light, No Cap, 8·9"]];
+document.querySelector('#doors').innerHTML=places.map(p=>`<article class="card"><b>${p[0]}</b><h2>${p[1]}</h2><p>${p[2]}</p></article>`).join('');
+let ctx;function tone(f){ctx??=new (AudioContext)();const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.18,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.7);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.72)}
+document.querySelectorAll('[data-view]').forEach((b,i)=>b.onclick=()=>{document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.view));tone([523,659,784][i])});
+document.querySelectorAll('.card').forEach((c,i)=>c.onclick=()=>tone(392*Math.pow(2,(i%9)/12)));
+fs.onclick=()=>document.documentElement.requestFullscreen?.();
+</script></body></html>

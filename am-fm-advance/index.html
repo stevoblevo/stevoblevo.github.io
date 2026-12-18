@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AM FM — Advance · Bun Bun Triplets</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;color:#fff7e6;min-height:100vh;background:linear-gradient(160deg,#1e1b4b,#7e22ce 30%,#db2777 55%,#f59e0b 80%,#312e81)}main{max-width:980px;margin:auto;padding:28px 18px 60px}.glass{background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(219,39,119,.18),rgba(49,46,129,.35));backdrop-filter:blur(16px);border:1px solid #fde68aaa;border-radius:28px;padding:26px;box-shadow:0 24px 70px #0007}h1{font-size:clamp(44px,11vw,96px);line-height:.9;margin:.1em 0;background:linear-gradient(92deg,#fef08a,#f0abfc,#67e8f9,#fde68a);-webkit-background-clip:text;background-clip:text;color:transparent}.tag{font-style:italic;font-size:20px}nav{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}button{font:inherit;border:1px solid #fff8;border-radius:999px;padding:12px 18px;background:linear-gradient(135deg,#7e22ce,#db2777);color:white;cursor:pointer}button.alt{background:linear-gradient(135deg,#0369a1,#7c3aed)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}.card{background:linear-gradient(150deg,#ffffff40,#9333ea40);border:1px solid #fde68a88;border-radius:22px;padding:18px;min-height:160px}.card b{font-size:32px;display:block}.panel{display:none}.panel.on{display:block}.clip{aspect-ratio:16/10;border-radius:22px;display:grid;place-items:center;font-size:56px;margin-bottom:12px;border:1px solid #fff9}.c1{background:radial-gradient(circle,#fef9c3,#f59e0b 40%,#a21caf)}.c2{background:linear-gradient(135deg,#1d4ed8,#7c3aed,#e879f9)}.c3{background:linear-gradient(135deg,#ff5d8f,#c026d3,#581c87)}.c4{background:conic-gradient(#7e22ce,#fde68a,#db2777,#312e81,#7e22ce)}.c5{background:linear-gradient(135deg,#065f46,#a3e635,#fde68a)}.c6{background:radial-gradient(circle at 70% 20%,#fde68a,#db2777 40%,#1e1b4b)}footer{margin-top:26px;opacity:.9}</style></head>
+<body><main><section class="glass"><div style="font-size:64px">📻🐰🐰🐰</div><h1>AM FM<br>Advance</h1><p class="tag">The Marcy Show, tuned forward — Bun Bun Twins, and now triplets. I don't know what happened either.</p>
+<nav><button data-view="dial">▶ Dial</button><button class="alt" data-view="bun">◆ Bun Bun</button><button data-view="sound">♪ Tap</button><button id="fs">⛶</button></nav>
+<div id="dial" class="panel on"><div class="grid" id="doors">
+<article class="card"><div class="clip c1">🌻</div><b>AM</b>Sunflower morning — golden light, purple metallics.</article>
+<article class="card"><div class="clip c2">🫐</div><b>FM</b>Blue raspberry static — cobalt misty fairway, right down the middle.</article>
+<article class="card"><div class="clip c3">🍉</div><b>8·9</b>Pepper 8 still sweet, fits 9, some twelve still goes.</article>
+<article class="card"><div class="clip c4"><span style="background:#e86a17;border-radius:999px;padding:8px 16px;font-size:20px;white-space:nowrap">KNO—</span></div><b>No Cap</b>Orange rusty, loud and clear.</article>
+<article class="card"><div class="clip c5">🧹</div><b>Mop</b>Mop and Peace — floor clean, fairway clear.</article>
+<article class="card"><div class="clip c6">🌍</div><b>411</b>Around the world tonight — Santorini last door. 111 · 411.</article>
+</div></div>
+<div id="bun" class="panel"><div class="grid">
+<article class="card"><b>🐰🐰</b>Bun Bun Twins arrive on AM FM — same signal, double bounce.</article>
+<article class="card"><b>🐰🐰🐰</b>Triplets. Three little frequencies where two used to be.</article>
+<article class="card"><b>🎙️</b>Marcy keeps the mic warm; Misty keeps the cobalt mist.</article>
+<article class="card"><b>🌺</b>Hibiscus rose, lion lilies, poppy seeds in the studio vase.</article>
+<article class="card"><b>☀️</b>Sunny Colorado Springs through the booth glass.</article>
+<article class="card"><b>💜</b>Seasoned with love, until the end of January.</article>
+</div><p>One woman only, many men. Bun Bun Twins + triplets, all on one dial.</p></div>
+<div id="sound" class="panel"><p>Tap the dial. Synthesized, never files — Mesoforte × Oneira.</p><button id="tap" style="font-size:28px;padding:22px 34px">📻 ♪</button><p id="note"></p></div>
+<footer>“I think we're alone now.” · Staged/private — publish only on Steven's go while watching. saelion.co/am-fm live is separate; this advance is not live.</footer>
+</section></main>
+<script>
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));document.getElementById(b.dataset.view).classList.add('on')});
+document.getElementById('fs').onclick=()=>document.documentElement.requestFullscreen?.();
+let n=0;const notes=[440,523.25,659.25,783.99,880,1046.5];
+document.getElementById('tap').onclick=()=>{const ctx=new(window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=notes[n++%notes.length];o.type='triangle';g.gain.setValueAtTime(.18,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.9);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+1);document.getElementById('note').textContent='♪ AM FM '+n};
+</script></body></html>
