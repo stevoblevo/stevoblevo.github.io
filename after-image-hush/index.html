@@ -1,0 +1,108 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI IM · Hush — Grand Opening</title>
+<meta name="description" content="After Image grand opening. The Hush featured event. Page Rot Wasserman, daylight LyNDA, Hypnogogia Oneiric faction.">
+<link rel="canonical" href="https://stevoblevo.github.io/after-image-hush/">
+<meta name="theme-color" content="#140f1e">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>◐</text></svg>">
+<!--
+ AI IM HUSH GRAND OPENING 2026-12-17 — Steven: "what's the Hush side... Did you
+ already figure that out on the After Image?" / "This needs to have its own
+ special occasion like featured event for the grand opening in After Image,
+ okay? That's AI IM." Daylight LyNDA = Page Hat / Page Thatcher / Page Rot
+ Wasserman, Hypnogogia Oneiric faction (names as Steven gave them).
+ Real kits: Storeybrook 1.5.1 · Hypermetapunk 0.5.2 · Depthfield 2.5.1.
+ STAGED ONLY — publish on Steven's go while watching.
+-->
+<link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/bundle.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/bundle.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/bundle.css">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;overflow-x:hidden;transition:background .8s,color .8s}
+body[data-light=sun]{background:#f6ecd9;color:#2a2118}body[data-light=dusk]{background:#241631;color:#f3e6ff}body[data-light=night]{background:#0a0f1e;color:#dbe7ff}
+#sky{position:fixed;inset:0;z-index:0}main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:20px 18px 90px}
+.glass{background:rgba(255,255,255,.08);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:22px;margin:18px 0}
+body[data-light=sun] .glass{background:rgba(255,255,255,.55);border-color:rgba(90,60,20,.25)}
+h1{font-size:clamp(2rem,8vw,3.4rem);margin:.2em 0}h2{margin:.2em 0 .5em}
+button{font:inherit;cursor:pointer;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;padding:10px 16px;margin:4px}
+button[aria-pressed=true]{outline:3px solid currentColor}
+.step{display:block;width:100%;text-align:left;margin:8px 0;border-radius:14px}
+.step.done{opacity:.75}.step.done::after{content:" ✓ hushed-in"}
+.rail{position:fixed;left:0;right:0;bottom:0;z-index:2;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:10px;background:rgba(0,0,0,.25);backdrop-filter:blur(12px)}
+.rail a{color:inherit;text-decoration:none;padding:8px 10px;border:1px solid rgba(255,255,255,.35);border-radius:999px}
+@media(forced-colors:active){.glass,button,.rail a{border:1px solid CanvasText}button[aria-pressed=true]{background:Highlight;color:HighlightText}}
+</style></head>
+<body data-light="dusk"><canvas id="sky" aria-hidden="true"></canvas>
+<main>
+<p>◐ AI IM · AFTER IMAGE</p>
+<h1>The Hush — Grand Opening</h1>
+<p>A featured event. One special occasion, under glass, bell quiet.</p>
+<div role="group" aria-label="Lights">
+<button data-l="sun" aria-pressed="false">☀ daylight</button>
+<button data-l="dusk" aria-pressed="true">◐ dusk</button>
+<button data-l="night" aria-pressed="false">☾ night</button>
+<button id="fs">⛶ fullscreen</button>
+</div>
+<section class="glass sb-sheet"><h2>Ⅰ · The Hush side</h2>
+<p>Sound off, world still holds. The room keeps the afterimage of every choice — voice, chair, phrase — played back a little differently, a little softer. Esc hushes. Tap the sky, a lantern is born.</p>
+<button id="hushBtn" aria-pressed="false">🤫 hush / unhush</button>
+<p id="hushLine" aria-live="polite">The pad is breathing under the room.</p></section>
+<section class="glass hmp-card--glass"><h2>Ⅱ · Featured program</h2>
+<p>Tap each movement as it lands. Five movements, one opening.</p>
+<div id="steps"></div><p id="prog" aria-live="polite">0 / 5 movements</p></section>
+<section class="glass df-caption"><h2>Ⅲ · Page Rot Wasserman</h2>
+<p>Daylight LyNDA, Page Hat in the sun — Hypnogogia Oneiric faction. She asks <em>where?</em> and the door answers by opening. HW under the glass, seen clearest in daylight; in dark mode, just <em>under</em>.</p>
+<button id="whereBtn">where?</button><p id="whereLine" aria-live="polite"></p></section>
+<section class="glass"><h2>Ⅳ · Doors</h2>
+<p>Everyone can play. No 404s — 101 · LOL · LOLO · OLO if a door is still dreaming.</p>
+<p><a href="https://stevoblevo.github.io/after-image/">◐ After Image</a> ·
+<a href="https://stevoblevo.github.io/hypnogogia/">☾ Hypnogogia</a> ·
+<a href="https://stevoblevo.github.io/am/">◎ Ask Marcy</a> ·
+<a href="https://stevoblevo.github.io/hub/">≋ all doors</a></p></section>
+</main>
+<nav class="rail" aria-label="Glue rail">
+<a href="https://stevoblevo.github.io/hub/">≋ hub</a><a href="https://stevoblevo.github.io/after-image/">◐ after image</a>
+<a href="https://stevoblevo.github.io/am/">◎ am</a><a href="https://saelion.co/">⌂ saelion.co</a></nav>
+<script>
+const stepsData=[["Ⅰ","Doors under glass","Bell quiet, lanterns lit, everyone in."],
+["Ⅱ","Daylight LyNDA","Page Rot Wasserman asks where — daylight answers."],
+["Ⅲ","The Hush","One full minute of held quiet. The room remembers."],
+["Ⅳ","Afterimage playback","Voice, chair, phrase — returned a little differently."],
+["Ⅴ","Grand opening","Lights knock backwards ☾◐☀, door opens, play begins."]];
+let done=new Set(),ac=null,pad=null,hushed=false;
+function tone(f,d=.6,g=.05){if(hushed)return;ac=ac||new (AudioContext)();const o=ac.createOscillator(),v=ac.createGain();o.type='sine';o.frequency.value=f;v.gain.setValueAtTime(g,ac.currentTime);v.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(v).connect(ac.destination);o.start();o.stop(ac.currentTime+d);}
+const box=document.getElementById('steps');
+stepsData.forEach((s,i)=>{const b=document.createElement('button');b.className='step';b.textContent=s[0]+' '+s[1]+' — '+s[2];
+b.onclick=()=>{done.has(i)?done.delete(i):done.add(i);b.classList.toggle('done',done.has(i));
+document.getElementById('prog').textContent=done.size+' / 5 movements'+(done.size===5?' · grand opening complete ♡':'');
+tone(261.63*Math.pow(2,[0,4,7,11,14][i]/12),1.2,.06);glider(3+i*4,2);draw();};box.appendChild(b);});
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{document.body.dataset.light=b.dataset.l;
+document.querySelectorAll('[data-l]').forEach(x=>x.setAttribute('aria-pressed',x===b));tone(440);});
+document.getElementById('fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+const hb=document.getElementById('hushBtn');
+function setHush(v){hushed=v;hb.setAttribute('aria-pressed',v);
+document.getElementById('hushLine').textContent=v?'Hushed. Sound off, world still holds.':'The pad is breathing under the room.';if(!v)tone(196,1.4,.05);}
+hb.onclick=()=>setHush(!hushed);
+addEventListener('keydown',e=>{if(e.key==='Escape')setHush(true);
+if(e.key==='1')document.querySelector('[data-l=sun]').click();
+if(e.key==='2')document.querySelector('[data-l=dusk]').click();
+if(e.key==='3')document.querySelector('[data-l=night]').click();
+if(e.key.toLowerCase()==='f')document.getElementById('fs').click();});
+document.getElementById('whereBtn').onclick=()=>{document.getElementById('whereLine').textContent='Under the glass, in daylight. HW — Page Rot Wasserman, Hypnogogia Oneiric faction.';tone(523.25);};
+/* Conway glider lanterns */
+const cv=document.getElementById('sky'),ctx=cv.getContext('2d');let W,H,cell=18,cols,rows,grid=new Set();
+const key=(x,y)=>x+','+y;
+function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;cols=Math.ceil(W/cell);rows=Math.ceil(H/cell);}
+resize();addEventListener('resize',resize);
+function glider(x,y){[[1,0],[2,1],[0,2],[1,2],[2,2]].forEach(([a,b])=>grid.add(key((x+a+cols)%cols,(y+b+rows)%rows)));}
+for(let i=0;i<6;i++)glider(Math.floor(Math.random()*cols*.8),Math.floor(Math.random()*rows*.5));
+function step(){const n=new Map();grid.forEach(k=>{const[x,y]=k.split(',').map(Number);
+for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){if(!a&&!b)continue;const kk=key((x+a+cols)%cols,(y+b+rows)%rows);n.set(kk,(n.get(kk)||0)+1);}});
+const nx=new Set();n.forEach((c,k)=>{if(c===3||(c===2&&grid.has(k)))nx.add(k);});grid=nx;
+if(grid.size<8)glider(Math.floor(Math.random()*cols*.8),2);}
+function draw(){ctx.clearRect(0,0,W,H);ctx.globalAlpha=.55;ctx.fillStyle='#ffc7e3';
+grid.forEach(k=>{const[x,y]=k.split(',').map(Number),px=x*cell,py=y*cell;
+ctx.beginPath();ctx.moveTo(px+cell/2,py+2);ctx.lineTo(px+cell-2,py+cell-2);ctx.lineTo(px+2,py+cell-2);ctx.closePath();ctx.fill();});ctx.globalAlpha=1;}
+draw();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{step();draw();},260);
+cv.addEventListener('pointerdown',e=>{glider(Math.floor(e.clientX/cell)-1,Math.floor(e.clientY/cell)-1);tone(740);draw();});
+</script></body></html>

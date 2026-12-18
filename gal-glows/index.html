@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" data-light="dusk"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GAL · Gal Glows — Music Video Trailer</title>
+<meta name="description" content="GAL. Gal Glows, a quiet light for the whole table. Music video trailer, synthesized score, ember golden thread.">
+<!--
+ GAL GLOWS — staged 2026-12-17, NOT published. Publish needs Steven watching + approval.
+ Headline his: GAL. Picture plate rate-limited 2026-12-17, canvas carries Gal, retry plate, do not fake.
+ Real kits Storeybrook 1.5.1 / Hypermetapunk 0.5.2 / Depthfield 2.5.1, three lights,
+ fullscreen, fold/mobile, synthesized sound only (no recordings), glue rail,
+ forced-colors state by Highlight+label, reduced-motion respected.
+ Sub T LL: ticket stub -> lantern -> glider -> door. 4W Wonder Weather Welcome Wayhome.
+-->
+<link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/bundle.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/bundle.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/bundle.css">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;overflow-x:hidden;transition:background .8s,color .8s}
+html[data-light=day] body{background:linear-gradient(160deg,#fdf6df,#dff3e4 55%,#cfeef2);color:#2b2118}
+html[data-light=dusk] body{background:radial-gradient(90% 70% at 50% 0%,#2a1a3e,#171021 60%);color:#f3e9d2}
+html[data-light=night] body{background:radial-gradient(90% 70% at 50% 0%,#06303a,#04161d 65%);color:#dff6ef}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 110px}
+h1{font-size:clamp(3rem,14vw,6.5rem);line-height:.9;margin:.1em 0;letter-spacing:.04em}
+h1 .gold{background:linear-gradient(100deg,#ff9a3c,#ffd166 35%,#fff3b0 50%,#d4af37 65%,#ff9a3c);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 5s linear infinite}
+@keyframes sh{to{background-position:220% 0}}
+.era{letter-spacing:.24em;text-transform:uppercase;font-size:.72rem;opacity:.85}
+.cursive{font-family:"Snell Roundhand","Brush Script MT",cursive;font-size:clamp(1.6rem,6vw,2.6rem);color:#b8f34a;text-shadow:0 0 18px rgba(0,229,255,.5)}
+html[data-light=day] .cursive{color:#2e7d6b;text-shadow:none}
+.glass{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(14px);border-radius:22px;padding:18px;margin:14px 0}
+html[data-light=day] .glass{background:rgba(255,255,255,.55)}
+canvas{width:100%;height:auto;display:block;border-radius:18px;background:radial-gradient(45% 60% at 22% 30%,rgba(0,229,255,.28),transparent 70%),radial-gradient(50% 65% at 78% 22%,rgba(184,243,74,.3),transparent 70%),radial-gradient(40% 55% at 55% 85%,rgba(255,154,60,.35),transparent 70%),linear-gradient(165deg,#0b2a3a,#123a2e 55%,#2a1a3e)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+button{font:inherit;color:inherit;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:10px 16px;cursor:pointer}
+button[aria-pressed=true]{outline:3px solid #ffd166;outline-offset:2px}
+#caption{font-size:clamp(1.15rem,4.5vw,1.6rem);font-style:italic;min-height:2.4em}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff9a3c,#ffd166,#b8f34a)}
+.rail{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:5;display:flex;gap:6px;background:rgba(10,10,20,.55);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 12px}
+.rail a{color:#f3e9d2;text-decoration:none;padding:6px 6px;white-space:nowrap;font-size:.92rem}
+@media (forced-colors:active){button[aria-pressed=true]{outline:3px solid Highlight;background:Highlight;color:HighlightText}.bar i{background:Highlight}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main class="wrap">
+<p class="era">Music video · trailer · synthesized</p>
+<h1><span class="gold">GAL</span></h1>
+<p class="cursive">Gal Glows — a quiet light for the whole table.</p>
+<div class="controls" role="group" aria-label="lights">
+<button data-light-btn="day" aria-pressed="false">☀ daylight</button>
+<button data-light-btn="dusk" aria-pressed="true">◐ dusk</button>
+<button data-light-btn="night" aria-pressed="false">☾ night</button>
+<button id="fs">⛶ fullscreen</button><button id="hush" aria-pressed="false">🤫 hush</button>
+</div>
+<section class="glass" aria-label="trailer">
+<canvas id="stage" width="960" height="540" aria-label="Gal Glows trailer stage. Tap to seed lanterns."></canvas>
+<p id="caption">Press play. Gal is already glowing.</p>
+<div class="bar" aria-hidden="true"><i id="prog"></i></div>
+<div class="controls">
+<button id="play" aria-pressed="false">▶ play trailer</button>
+<button id="replay">↺ replay</button>
+<span id="sceneLabel" aria-live="polite">scene 0 / 7</span>
+</div>
+</section>
+<section class="glass"><h2>The picture</h2>
+<p>Amber lantern at her heart, mint and copper, ember golden thread in cursive loops through cyan-chartreuse watercolor, origami lanterns over the misty table, Everfallen icy love sky trail arcing overhead, white tiger resting, rose-gold light. Painted plate retry pending — canvas carries Gal until it lands, nothing faked.</p>
+<p class="cursive">name a song, tie a knot, follow the thread home.</p></section>
+</main>
+<nav class="rail" aria-label="glue rail">
+<a href="https://stevoblevo.github.io/hub/">◎ hub</a><a href="https://stevoblevo.github.io/am/">AM:MM</a><a href="https://stevoblevo.github.io/misty-table/">misty</a><a href="https://stevoblevo.github.io/golden-table/">golden</a><a href="https://saelion.co/">saelion.co</a>
+</nav>
+<script>
+const cv=document.getElementById('stage'),ctx=cv.getContext('2d');
+const cap=document.getElementById('caption'),prog=document.getElementById('prog'),lab=document.getElementById('sceneLabel');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const scenes=[
+ {t:"GAL. Three letters, one warm shoulder of light.",hue:38,chord:[261.63,329.63,392,493.88,587.33]},
+ {t:"Cyan, chartreuse, watercolor — then the ember thread.",hue:170,chord:[293.66,369.99,440,554.37]},
+ {t:"Gal glows. The whole table leans in.",hue:45,chord:[329.63,415.3,493.88,622.25]},
+ {t:"Origami lanterns. Ticket stubs that learned to fly.",hue:95,chord:[349.23,440,523.25,659.25]},
+ {t:"Cursive in the sky. Play it with five fingers.",hue:190,chord:[392,493.88,587.33,739.99,880]},
+ {t:"Everfallen. Icy love, a full sky trail of lanterns.",hue:195,chord:[440,523.25,659.25,783.99,987.77],everfallen:true},
+ {t:"Gal Glows. Coming soon, under glass, here we play.",hue:38,chord:[261.63,329.63,392,493.88,587.33,783.99]}];
+let playing=false,scene=-1,t0=0,raf=0,ac=null,master=null,hushed=false,lanterns=[];
+function audio(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.5;master.connect(ac.destination)}if(ac.state==='suspended')ac.resume()}
+function tone(f,when,dur,g=.12,type='triangle'){if(hushed||!ac)return;const o=ac.createOscillator(),gn=ac.createGain(),fl=ac.createBiquadFilter();o.type=type;o.frequency.value=f;fl.type='lowpass';fl.frequency.value=1800;gn.gain.setValueAtTime(0,when);gn.gain.linearRampToValueAtTime(g,when+.08);gn.gain.exponentialRampToValueAtTime(.0001,when+dur);o.connect(fl).connect(gn).connect(master);o.start(when);o.stop(when+dur+.1)}
+function playScene(i){scene=i;const s=scenes[i];cap.textContent=s.t;lab.textContent='scene '+(i+1)+' / 7';audio();const now=ac.currentTime+.05;s.chord.forEach((f,k)=>{tone(f,now+k*.14,3.4,.10);tone(f*2,now+k*.14,2.2,.03,'sine')});tone(s.chord[0]/2,now,3.6,.14,'sine');for(let k=0;k<7;k++)seed(120+Math.random()*720,420-Math.random()*120)}
+function seed(x,y){lanterns.push({x,y,vx:(Math.random()-.5)*.6,vy:-.5-Math.random()*.8,r:5+Math.random()*9,a:1})}
+function draw(ts){const W=960,H=540;ctx.clearRect(0,0,W,H);
+ // watercolor washes
+ [[200,160,'rgba(0,229,255,.25)',260],[760,130,'rgba(184,243,74,.25)',240],[520,450,'rgba(255,154,60,.28)',280]].forEach(([x,y,c,r])=>{const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,c);g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)});
+ // ember golden cursive thread
+ ctx.lineWidth=5;ctx.lineCap='round';for(let layer=0;layer<3;layer++){ctx.strokeStyle=['rgba(255,154,60,.85)','rgba(255,209,102,.9)','rgba(255,243,176,.95)'][layer];ctx.beginPath();for(let x=0;x<=W;x+=8){const y=300+Math.sin(x/95+ts/900+layer)*70+Math.sin(x/37-ts/600)*22;x===0?ctx.moveTo(x,y):ctx.lineTo(x,y)}ctx.stroke()}
+ // Gal: amber lantern heart + silhouette glow
+ const pulse=reduced?1:1+Math.sin(ts/420)*.07,cx=480,cy=255;
+ const g=ctx.createRadialGradient(cx,cy,0,cx,cy,190*pulse);g.addColorStop(0,'rgba(255,230,160,.95)');g.addColorStop(.35,'rgba(255,170,70,.55)');g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,190*pulse,0,7);ctx.fill();
+ ctx.fillStyle='rgba(43,26,18,.88)';ctx.beginPath();ctx.arc(cx,cy-78,34,0,7);ctx.fill(); // head
+ ctx.beginPath();ctx.moveTo(cx-52,cy+150);ctx.quadraticCurveTo(cx-38,cy-30,cx,cy-38);ctx.quadraticCurveTo(cx+38,cy-30,cx+52,cy+150);ctx.closePath();ctx.fill(); // gown
+ ctx.fillStyle='#ffd166';ctx.beginPath();ctx.arc(cx,cy+18,20*pulse,0,7);ctx.fill(); // lantern heart
+ ctx.strokeStyle='rgba(255,209,102,.9)';ctx.lineWidth=3;ctx.strokeRect(cx-24,cy-8,48,54);
+ // Everfallen icy love sky trail — diagonal blade of ice + lantern trail
+ const icy=(scene===5)?1:.35;
+ ctx.save();ctx.globalAlpha=icy;
+ const ig=ctx.createLinearGradient(120,80,840,420);ig.addColorStop(0,'rgba(190,242,255,.95)');ig.addColorStop(.5,'rgba(0,229,255,.55)');ig.addColorStop(1,'rgba(184,243,74,.25)');
+ ctx.strokeStyle=ig;ctx.lineWidth=scene===5?10:4;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(120,90);ctx.quadraticCurveTo(480,210,845,415);ctx.stroke();
+ ctx.lineWidth=2;ctx.strokeStyle='rgba(255,255,255,.85)';ctx.beginPath();ctx.moveTo(120,90);ctx.quadraticCurveTo(480,200,845,405);ctx.stroke();
+ for(let k=0;k<16;k++){const u=k/15,x=120+725*u,y=90+325*u*u+Math.sin(u*9+ts/700)*14;ctx.fillStyle=k%2?'#dff6ff':'#ffe6a0';ctx.save();ctx.translate(x,y);ctx.rotate(.6);const r=5+7*Math.sin(u*Math.PI);ctx.fillRect(-r/2,-r/2,r,r);ctx.restore()}
+ ctx.restore();
+ // misty table
+ ctx.fillStyle='rgba(90,60,35,.85)';ctx.fillRect(180,405,600,18);ctx.fillRect(220,423,18,70);ctx.fillRect(722,423,18,70);
+ ctx.fillStyle='rgba(255,255,255,.75)';[300,480,660].forEach(x=>{ctx.beginPath();ctx.arc(x,392,13,0,7);ctx.fill()}); // white balls
+ // lanterns
+ lanterns=lanterns.filter(l=>l.a>0);lanterns.forEach(l=>{l.x+=l.vx;l.y+=l.vy;l.a-=.004;ctx.save();ctx.globalAlpha=Math.max(l.a,0);ctx.fillStyle='#ffe6a0';ctx.translate(l.x,l.y);ctx.rotate(.6);ctx.fillRect(-l.r/2,-l.r/2,l.r,l.r);ctx.restore()});
+ if(playing){const el=(ts-t0)/1000,total=scenes.length*3.6;prog.style.width=Math.min(el/total*100,100)+'%';const idx=Math.min(Math.floor(el/3.6),scenes.length-1);if(idx!==scene)playScene(idx);if(el>=total){stop();cap.textContent='GAL. Gal Glows — trailer complete. Replay anytime.'}}
+ raf=requestAnimationFrame(draw)}
+function stop(){playing=false;document.getElementById('play').textContent='▶ play trailer';document.getElementById('play').setAttribute('aria-pressed','false')}
+document.getElementById('play').onclick=e=>{if(playing){stop();return}audio();playing=true;scene=-1;t0=performance.now();e.target.textContent='⏸ pause';e.target.setAttribute('aria-pressed','true')};
+document.getElementById('replay').onclick=()=>{audio();playing=true;scene=-1;t0=performance.now();prog.style.width='0';const b=document.getElementById('play');b.textContent='⏸ pause';b.setAttribute('aria-pressed','true')};
+cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();seed((e.clientX-r.left)/r.width*960,(e.clientY-r.top)/r.height*540);audio();tone(523.25+Math.random()*523,ac.currentTime,1.2,.08,'sine')});
+document.querySelectorAll('[data-light-btn]').forEach(b=>b.onclick=()=>{document.documentElement.dataset.light=b.dataset.lightBtn;document.querySelectorAll('[data-light-btn]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'))});
+document.getElementById('fs').onclick=()=>document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();
+const hushBtn=document.getElementById('hush');function hush(){hushed=!hushed;hushBtn.setAttribute('aria-pressed',hushed?'true':'false');hushBtn.textContent=hushed?'🔊 unhush':'🤫 hush';if(master)master.gain.value=hushed?0:.5}
+hushBtn.onclick=hush;addEventListener('keydown',e=>{if(e.key==='Escape'&&!hushed)hush();if(e.key.toLowerCase()==='f')document.getElementById('fs').click()});
+for(let i=0;i<14;i++)seed(Math.random()*960,200+Math.random()*300);
+requestAnimationFrame(draw);
+</script></body></html>

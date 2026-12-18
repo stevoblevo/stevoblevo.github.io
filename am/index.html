@@ -23,8 +23,11 @@
  hmp-horizon/hmp-gridfloor/hmp-card--glass · ☾ Depthfield 2.5.1 df-world/df-caption
  Keys 1·2·3 lights · f fullscreen · Esc hush · swipe lights · tap sky seeds glider.
  Sound synthesized (sax = sawtooth + lowpass + vibrato). Voices tap-to-hear.
- STAGED 2026-12-16, not yet live: publish = push am/ to stevoblevo.github.io
- master (approval while Steven watches), then route saelion.co/am if he says.
+ STAGED 2026-12-16; live on stevoblevo.github.io/am since 2026-12-17.
+ 2026-12-17 upgrade (Steven): "we need full multi-touch. We need chords.
+ When we're playing songs... at least five fingers going. On the 101 LOL LOLO."
+ Chord pads 101/LOL/LOLO/OLO/◎, Pointer Events, sustained synthesized voices,
+ A S D J K keys mirror fingers. STAGED, publish only on approval while watching.
 -->
 <link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/bundle.css">
 <link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/bundle.css">
@@ -65,6 +68,15 @@ body[data-light=sun] .chip{background:rgba(255,255,255,.55)}
 .dyn button[aria-pressed=true]{background:rgba(255,179,217,.4)}
 .rail{display:flex;flex-wrap:wrap;gap:8px}.rail a{color:inherit;text-decoration:none;border:1px solid rgba(255,179,217,.5);border-radius:999px;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;background:rgba(30,10,44,.28)}
 #gen{font-variant-numeric:tabular-nums;opacity:.85}
+.pads{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;touch-action:none;user-select:none;-webkit-user-select:none}
+.pad{position:relative;min-height:128px;border-radius:18px;border:1px solid rgba(255,179,217,.55);background:rgba(40,14,54,.35);color:inherit;font:inherit;cursor:pointer;touch-action:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 4px;transition:transform .12s,background .12s,box-shadow .12s}
+body[data-light=sun] .pad{background:rgba(255,255,255,.6)}
+.pad b{font-size:clamp(18px,4.5vw,30px);letter-spacing:.04em}.pad span{font-size:13px;opacity:.85}
+.pad.on{background:rgba(255,179,217,.55);transform:translateY(-4px) scale(1.03);box-shadow:0 0 28px rgba(255,190,90,.85)}
+.pad .dot{position:absolute;width:34px;height:34px;border-radius:50%;border:2px solid #fff0f8;background:rgba(255,190,90,.55);pointer-events:none;transform:translate(-50%,-50%)}
+#fingers{font-variant-numeric:tabular-nums;font-size:22px}
+@media (max-width:560px){.pads{gap:6px}.pad{min-height:112px;border-radius:14px}}
+@media (forced-colors:active){.pad.on{background:Highlight;color:HighlightText;outline:3px solid Highlight}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head>
 <body data-light="dusk">
@@ -116,6 +128,20 @@ body[data-light=sun] .chip{background:rgba(255,255,255,.55)}
 </section>
 
 <section class="glass" data-skin>
+<p class="era">Ⅱ½ five fingers · chords</p><h2>101 · LOL · LOLO — hold the chord</h2>
+<p>Full multi-touch, Steven: lay down one finger, then two, then all five. Each pad holds its note while you hold it — together they make the chord under the saxophone song. Slide a finger and the note bends with you. Keys A S D J K work too.</p>
+<div class="pads" id="pads" role="group" aria-label="Five chord pads. Hold several at once.">
+<button class="pad" data-pad="0" data-freq="261.63" data-name="101" aria-pressed="false"><b>101</b><span>C · root · A</span></button>
+<button class="pad" data-pad="1" data-freq="329.63" data-name="LOL" aria-pressed="false"><b>LOL</b><span>E · third · S</span></button>
+<button class="pad" data-pad="2" data-freq="392.00" data-name="LOLO" aria-pressed="false"><b>LOLO</b><span>G · fifth · D</span></button>
+<button class="pad" data-pad="3" data-freq="493.88" data-name="OLO" aria-pressed="false"><b>OLO</b><span>B · seventh · J</span></button>
+<button class="pad" data-pad="4" data-freq="587.33" data-name="◎" aria-pressed="false"><b>◎</b><span>D · ninth · K</span></button>
+</div>
+<p id="fingers" aria-live="polite">0 fingers · the pot is listening</p>
+<p id="chordLine" aria-live="polite">Hold 101 + LOL + LOLO and Marcy stirs a chord.</p>
+</section>
+
+<section class="glass" data-skin>
 <p class="era">Ⅲ bird king tonight</p><h2>Everyone can play</h2>
 <p>Paige and Ainsley carry the picture between them, Tinsley in the third light. Annika and Daria welcomed by name. Wendy at the open window, in our own telling. Gina rings everyone in. Marcy's Wall behind them — lost-and-found pictures on the chain-link, dawn and dusk both correct.</p>
 <div class="chips">
@@ -160,12 +186,12 @@ document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>setLight(b.data
 try{const s=localStorage.getItem('am-light');setLight(lights.includes(s)?s:'dusk')}catch(e){setLight('dusk')}
 addEventListener('keydown',e=>{if(e.key>='1'&&e.key<='3')setLight(lights[+e.key-1]);
 if(e.key==='f'||e.key==='F')toggleFs();if(e.key==='Escape')hush();});
-let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+let tx=null;addEventListener('touchstart',e=>{tx=e.target.closest&&e.target.closest('#pads')?null:e.touches[0].clientX},{passive:true});
 addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;tx=null;
 if(Math.abs(d)>70){let i=lights.indexOf(body.dataset.light);i=(i+(d<0?1:2))%3;setLight(lights[i]);}},{passive:true});
 function toggleFs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
 document.getElementById('fs').onclick=toggleFs;
-function hush(){try{speechSynthesis.cancel()}catch(e){}stopSax();}
+function hush(){try{speechSynthesis.cancel()}catch(e){}stopSax();if(window.__releaseChord)window.__releaseChord();}
 document.getElementById('hush').onclick=hush;
 document.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>{try{
 const u=new SpeechSynthesisUtterance(b.dataset.say);u.lang=b.dataset.lang;u.rate=.88;u.pitch=.92;
@@ -241,5 +267,64 @@ ctx.beginPath();ctx.moveTo(px+cell/2,py+2);ctx.lineTo(px+cell-2,py+cell-2);ctx.l
 ctx.globalAlpha=1;}
 draw();
 if(!reduced)setInterval(()=>{step();draw();},240);
-cv.addEventListener('pointerdown',e=>{glider(Math.floor(e.clientX/cell)-1,Math.floor(e.clientY/cell)-1);tone(740);draw();});
+cv.style.touchAction='none';
+const skyPointers=new Set();
+cv.addEventListener('pointerdown',e=>{skyPointers.add(e.pointerId);
+glider(Math.floor(e.clientX/cell)-1,Math.floor(e.clientY/cell)-1);tone(520+skyPointers.size*110);draw();});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,e=>skyPointers.delete(e.pointerId)));
+cv.addEventListener('pointermove',e=>{if(skyPointers.has(e.pointerId)&&e.buttons){
+glider(Math.floor(e.clientX/cell)-1,Math.floor(e.clientY/cell)-1);draw();}});
+
+/* five-finger chord pads — full multi-touch, sustained synthesized voices */
+(function(){
+const pads=[...document.querySelectorAll('.pad')];
+const fingersEl=document.getElementById('fingers'),chordEl=document.getElementById('chordLine');
+const held=new Map(); /* pointerId/key -> {pad,osc,gain,dot} */
+const chordNames={0:'the pot is listening',1:'one note — a question',2:'two notes — an interval, meeting',3:'three notes — a triad, Marcy stirs',4:'four notes — seventh chord, steam rising',5:'five fingers — Cmaj9, full chord, the pot sings'};
+function voice(pad){const c=ac(),o=c.createOscillator(),o2=c.createOscillator(),g=c.createGain(),fl=c.createBiquadFilter(),vib=c.createOscillator(),vg=c.createGain();
+const f=+pad.dataset.freq;o.type='sawtooth';o.frequency.value=f;o2.type='triangle';o2.frequency.value=f*2;
+fl.type='lowpass';fl.frequency.value=1200;fl.Q.value=1.5;
+vib.frequency.value=5.2;vg.gain.value=f*.005;vib.connect(vg).connect(o.frequency);
+const peak=Math.max(.02,gains[dyn]*.55);
+g.gain.setValueAtTime(0,c.currentTime);g.gain.linearRampToValueAtTime(peak,c.currentTime+.09);
+o.connect(fl);o2.connect(fl);fl.connect(g).connect(c.destination);
+o.start();o2.start();vib.start();return{osc:o,osc2:o2,gain:g,vib,base:f};}
+function refresh(){const active=new Set([...held.values()].map(h=>h.pad));
+pads.forEach(p=>{const on=active.has(p);p.classList.toggle('on',on);p.setAttribute('aria-pressed',on);});
+const n=held.size;fingersEl.textContent=n+(n===1?' finger':' fingers')+' · '+(chordNames[Math.min(n,5)]);
+const names=[...active].map(p=>p.dataset.name);
+chordEl.textContent=n===0?'Hold 101 + LOL + LOLO and Marcy stirs a chord.'
+:n>=5?'◎ '+names.join(' + ')+' — five fingers down. Ask Marcy now; the answer comes with the chord under it.'
+:'Holding '+names.join(' + ')+' — add '+(5-n)+' more finger'+(5-n===1?'':'s')+' for the full chord.';
+if(n>=5){glider(Math.floor(cols/2),3);draw();}}
+function press(id,pad,x,y){if(held.has(id))return;const v=voice(pad);
+let dot=null;if(x!=null){dot=document.createElement('i');dot.className='dot';
+const r=pad.getBoundingClientRect();dot.style.left=(x-r.left)+'px';dot.style.top=(y-r.top)+'px';pad.appendChild(dot);}
+held.set(id,{pad,...v,dot});refresh();}
+function bend(id,x,y){const h=held.get(id);if(!h||x==null)return;
+const r=h.pad.getBoundingClientRect(),rel=Math.min(1,Math.max(0,(y-r.top)/r.height));
+const semis=(0.5-rel)*2; /* slide up/down bends ±1 semitone */
+h.osc.frequency.setTargetAtTime(h.base*Math.pow(2,semis/12),ac().currentTime,.03);
+h.osc2.frequency.setTargetAtTime(h.base*2*Math.pow(2,semis/12),ac().currentTime,.03);
+if(h.dot){h.dot.style.left=(x-r.left)+'px';h.dot.style.top=(y-r.top)+'px';}}
+function release(id){const h=held.get(id);if(!h)return;held.delete(id);
+const c=ac();h.gain.gain.cancelScheduledValues(c.currentTime);
+h.gain.gain.setTargetAtTime(0,c.currentTime,.08);
+[h.osc,h.osc2,h.vib].forEach(o=>{try{o.stop(c.currentTime+.5)}catch(e){}});
+if(h.dot)h.dot.remove();refresh();}
+pads.forEach(pad=>{
+pad.addEventListener('pointerdown',e=>{e.preventDefault();try{pad.setPointerCapture(e.pointerId)}catch(err){}
+press(e.pointerId,pad,e.clientX,e.clientY);});
+pad.addEventListener('pointermove',e=>bend(e.pointerId,e.clientX,e.clientY));
+['pointerup','pointercancel','lostpointercapture'].forEach(t=>pad.addEventListener(t,e=>release(e.pointerId)));
+pad.addEventListener('contextmenu',e=>e.preventDefault());});
+const keyMap={a:0,s:1,d:2,j:3,k:4};
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();
+if(k in keyMap&&!e.repeat&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))press('key-'+k,pads[keyMap[k]]);});
+addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(k in keyMap)release('key-'+k);});
+addEventListener('blur',()=>[...held.keys()].forEach(release));
+window.__releaseChord=()=>[...held.keys()].forEach(release);
+window.__chordHeld=()=>held.size;
+refresh();
+})();
 </script></body></html>

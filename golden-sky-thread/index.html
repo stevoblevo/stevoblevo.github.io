@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en" data-light="dusk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Golden Sky Thread · Ember</title>
+<meta name="description" content="Name any song. The golden thread ties a knot and opens licensed doors only — Spotify, Apple Music, YouTube Music, Bandcamp, Tidal, Qobuz. No unlicensed playback here.">
+<!--
+  GOLDEN SKY THREAD — staged 2026-12-17, NOT published. Publish needs Steven watching + approval.
+  Checklist: real kits Storeybrook 1.5.1 / Hypermetapunk 0.5.2 / Depthfield 2.5.1,
+  three lights ☀◐☾, fullscreen, fold/mobile, synthesized sound only, glue rail,
+  forced-colors state by shape+label+Highlight, reduced-motion respected.
+  LICENSING RULE: this page plays NO recordings and embeds NO unlicensed audio.
+  It only builds search links to licensed services + public-domain/CC archives.
+  The only sound synthesized here is the ember hum / knot chime, made in code.
+  Ember golden thread: shimmer cursive, cyan-chartreuse watercolor (canvas + CSS washes;
+  plate image rate-limited 2026-12-17, retry later, do not fake it).
+  Sub T LL: ticket stub → lantern → glider → door. 4W: Wonder·Weather·Welcome·Wayhome.
+-->
+<link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/bundle.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/bundle.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/bundle.css">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;overflow-x:hidden;transition:background .8s,color .8s;-webkit-tap-highlight-color:transparent}
+html[data-light=day] body{background:linear-gradient(160deg,#fdf6df,#dff3e4 55%,#cfeef2);color:#2b2118}
+html[data-light=dusk] body{background:radial-gradient(90% 70% at 50% 0%,#2a1a3e,#171021 60%);color:#f3e9d2}
+html[data-light=night] body{background:radial-gradient(90% 70% at 50% 0%,#06303a,#04161d 65%);color:#dff6ef}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 110px;position:relative;z-index:2}
+h1{font-size:clamp(2.4rem,10vw,5rem);line-height:.95;margin:.15em 0;font-style:italic}
+h1 .gold{background:linear-gradient(100deg,#ff9a3c,#ffd166 35%,#fff3b0 50%,#d4af37 65%,#ff9a3c);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 5s linear infinite}
+@keyframes shimmer{to{background-position:220% 0}}
+h2{font-size:clamp(1.3rem,5vw,1.9rem)} .era{letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;opacity:.8}
+.cursive{font-family:"Snell Roundhand","Brush Script MT",cursive;font-size:clamp(1.5rem,6vw,2.4rem);color:#b8f34a;text-shadow:0 0 18px rgba(0,229,255,.55)}
+html[data-light=day] .cursive{color:#2e7d6b;text-shadow:none}
+.glass{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(14px);border-radius:22px;padding:18px;margin:14px 0}
+html[data-light=day] .glass{background:rgba(255,255,255,.55);border-color:rgba(90,60,20,.25)}
+canvas#sky{width:100%;height:auto;border-radius:18px;display:block;background:
+ radial-gradient(45% 60% at 22% 30%,rgba(0,229,255,.28),transparent 70%),
+ radial-gradient(50% 65% at 78% 22%,rgba(184,243,74,.30),transparent 70%),
+ radial-gradient(40% 55% at 55% 85%,rgba(255,154,60,.32),transparent 70%),
+ linear-gradient(165deg,#0b2a3a,#123a2e 55%,#2a1a3e)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.controls button{font:inherit;color:inherit;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:9px 14px;cursor:pointer}
+.controls button[aria-pressed=true]{outline:3px solid #ffd166;outline-offset:2px}
+form{display:flex;gap:8px;flex-wrap:wrap}input{flex:1 1 220px;font:inherit;padding:12px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.18);color:inherit}
+html[data-light=day] input{background:rgba(255,255,255,.7)}
+.doors{display:grid;gap:10px;margin-top:12px}@media(min-width:640px){.doors{grid-template-columns:1fr 1fr}}
+a.door{display:block;text-decoration:none;color:inherit;border:1px solid rgba(255,209,102,.5);border-radius:16px;padding:14px;background:rgba(255,209,102,.07)}
+a.door b{color:#ffd166}html[data-light=day] a.door b{color:#8a5a00}
+.knots{display:flex;flex-wrap:wrap;gap:8px}.knot{border:1px dashed rgba(255,209,102,.7);border-radius:999px;padding:6px 12px}
+.rail{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:5;display:flex;gap:6px;background:rgba(10,10,20,.55);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 12px;max-width:96vw;overflow-x:auto}
+.rail a{color:#fff;text-decoration:none;padding:4px 8px;white-space:nowrap}
+#say{min-height:1.4em;font-style:italic}
+@media (forced-colors:active){.controls button[aria-pressed=true]{background:Highlight;color:HighlightText;outline:3px solid Highlight}.glass,a.door,.controls button,input{border:1px solid ButtonText}h1 .gold{color:CanvasText;-webkit-text-fill-color:CanvasText}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="sb-washes" aria-hidden="true"></div><div class="hmp-horizon" aria-hidden="true"></div><div class="df-world" aria-hidden="true"></div>
+<main class="wrap sb-sheet hmp-card--glass">
+<p class="era">✦ golden sky thread · ember · licensed doors only</p>
+<h1>The <span class="gold">Golden</span><br>Sky Thread</h1>
+<p class="cursive">name a song, tie a knot, follow the thread home</p>
+<p>Any song anyone knows. This page <b>plays no recordings</b> — the ember only hums a synthesized chime when you tie a knot. Playback happens through the licensed doors below, on services that pay the artists. That is the whole trick, and it keeps the thread clean.</p>
+<div class="controls" role="group" aria-label="Lights and view">
+<button data-light-btn="day" aria-pressed="false">☀ day</button>
+<button data-light-btn="dusk" aria-pressed="true">◐ dusk</button>
+<button data-light-btn="night" aria-pressed="false">☾ night</button>
+<button id="fs">⛶ fullscreen</button>
+<button id="hush">◌ hush</button>
+</div>
+<canvas id="sky" width="800" height="400" aria-label="Ember with a shimmering golden cursive thread looping through cyan and chartreuse watercolor sky; each song you name ties a glowing knot"></canvas>
+<p id="say" aria-live="polite">The ember is lit. Name the first song.</p>
+
+<section class="glass"><h2>Ⅰ Tie a knot</h2>
+<form id="tie"><input id="q" type="search" placeholder="Song — artist, e.g. Blue in Green — Miles Davis" aria-label="Song and artist">
+<button class="controls" style="margin:0"><span style="border:1px solid rgba(255,209,102,.6);border-radius:999px;padding:11px 18px;display:inline-block">✦ tie it</span></button></form>
+<div class="knots" id="knots" aria-label="Songs tied on your thread"></div>
+</section>
+
+<section class="glass"><h2>Ⅱ Licensed doors</h2>
+<p id="doorhead">Tie a knot first — doors open for that song.</p>
+<div class="doors" id="doors"></div>
+<p><small>Links are searches on each licensed service, built in your browser. Nothing is embedded, copied, or played here. Public-domain and Creative Commons doors are marked ◆.</small></p>
+</section>
+
+<section class="glass"><h2>Ⅲ House rules</h2>
+<p>♡ a kindness · ⇄ a memory swap · ♪ a story told aloud. A ticket never expires. If a song is licensed, we go through its door; if it is public domain, the ◆ door is free for everyone. Black-and-white holds: state by shape and label, never tint alone.</p>
+<p class="df-caption">4W underneath: Wonder · Weather · Welcome · Wayhome.</p></section>
+</main>
+<nav class="rail" aria-label="Glue rail">
+<a href="https://stevoblevo.github.io/hub/">◎ hub</a><a href="https://stevoblevo.github.io/am/">◎ ask marcy</a><a href="https://stevoblevo.github.io/misty-table/">≋ misty table</a><a href="https://stevoblevo.github.io/golden-table/">✦ golden table</a><a href="https://saelion.co/">✦ saelion.co</a>
+</nav>
+<script>
+const SERVICES=[
+["Spotify","licensed stream","https://open.spotify.com/search/"],
+["Apple Music","licensed stream","https://music.apple.com/us/search?term="],
+["YouTube Music","licensed stream","https://music.youtube.com/search?q="],
+["Tidal","licensed stream, hi-fi","https://tidal.com/search?q="],
+["Qobuz","licensed stream + buy","https://www.qobuz.com/us-en/search?q="],
+["Bandcamp","buy direct from artist","https://bandcamp.com/search?q="],
+["Amazon Music","licensed stream","https://music.amazon.com/search/"],
+["◆ Internet Archive","public domain / CC","https://archive.org/search?query="],
+["◆ Wikimedia Commons","public domain / CC","https://commons.wikimedia.org/w/index.php?search="]];
+let knots=[],AC=null,hushed=false;
+try{knots=JSON.parse(localStorage.getItem('golden-thread')||'[]')}catch(e){}
+function ac(){AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}
+function chime(i){if(hushed)return;try{const c=ac(),f=392*Math.pow(2,(i%12)/12);
+[1,2].forEach((m,j)=>{const o=c.createOscillator(),g=c.createGain();o.type=j?'sine':'triangle';o.frequency.value=f*m;
+g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(j?.05:.14,c.currentTime+.04);
+g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+1.4);o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+1.45)})}catch(e){}}
+const say=document.getElementById('say'),kbox=document.getElementById('knots'),doors=document.getElementById('doors'),head=document.getElementById('doorhead');
+function renderKnots(){kbox.innerHTML=knots.map((k,i)=>`<span class="knot">✦ ${i+1}. ${k.replace(/[<>&"]/g,'')}</span>`).join('')||'<span class="knot">no knots yet</span>'}
+function openDoors(q){head.textContent='Licensed doors for “'+q+'” — pick your service:';
+doors.innerHTML=SERVICES.map(s=>`<a class="door" target="_blank" rel="noopener" href="${s[2]}${encodeURIComponent(q)}"><b>${s[0]}</b><br><small>${s[1]} · search “${q.replace(/[<>&"]/g,'')}” ↗</small></a>`).join('')}
+document.getElementById('tie').addEventListener('submit',e=>{e.preventDefault();
+const q=document.getElementById('q').value.trim();if(!q){say.textContent='Name a song first, Steven.';return}
+knots.push(q);try{localStorage.setItem('golden-thread',JSON.stringify(knots))}catch(err){}
+renderKnots();openDoors(q);chime(knots.length);
+say.textContent='✦ Knot '+knots.length+' tied: '+q+'. Doors are open below — licensed only.'});
+document.querySelectorAll('[data-light-btn]').forEach(b=>b.onclick=()=>{document.documentElement.dataset.light=b.dataset.lightBtn;
+document.querySelectorAll('[data-light-btn]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
+document.getElementById('fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
+document.getElementById('hush').onclick=e=>{hushed=!hushed;e.target.textContent=hushed?'◌ hushed ✓':'◌ hush';say.textContent=hushed?'Hushed. The ember still glows.':'Sound on. Ember hums again.'};
+renderKnots();if(knots.length)openDoors(knots[knots.length-1]);
+// Ember + golden cursive thread, cyan-chartreuse watercolor sky
+const cv=document.getElementById('sky'),x=cv.getContext('2d');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sparks=Array.from({length:70},()=>({x:Math.random()*800,y:Math.random()*400,r:Math.random()*2+.6,p:Math.random()*7}));
+function draw(t){
+x.clearRect(0,0,800,400);
+// watercolor washes
+[['rgba(0,229,255,.20)',180,120,220],['rgba(184,243,74,.20)',620,90,240],['rgba(255,154,60,.18)',420,340,200]].forEach(w=>{
+const g=x.createRadialGradient(w[1],w[2],10,w[1],w[2],w[3]);g.addColorStop(0,w[0]);g.addColorStop(1,'rgba(0,0,0,0)');
+x.fillStyle=g;x.fillRect(0,0,800,400)});
+// golden cursive thread: layered sine loops, shimmering
+for(let layer=0;layer<3;layer++){x.beginPath();
+for(let px=0;px<=800;px+=4){const u=px/800;
+const py=200+Math.sin(u*9.4+t/900+layer)*62*Math.sin(u*Math.PI)+Math.sin(u*22-t/600)*14;
+px===0?x.moveTo(px,py):x.lineTo(px,py)}
+x.strokeStyle=['rgba(255,154,60,.35)','rgba(255,209,102,.75)','rgba(255,243,176,.95)'][layer];
+x.lineWidth=[7,3.5,1.6][layer];x.shadowColor='rgba(255,190,60,.9)';x.shadowBlur=layer===2?14:6;x.stroke()}
+x.shadowBlur=0;
+// knots on the thread
+knots.forEach((k,i)=>{const u=(i+1)/(knots.length+1),px=u*800;
+const py=200+Math.sin(u*9.4+t/900+2)*62*Math.sin(u*Math.PI)+Math.sin(u*22-t/600)*14;
+x.fillStyle='#fff3b0';x.beginPath();x.arc(px,py,6+Math.sin(t/300+i)*1.5,0,7);x.fill();
+x.strokeStyle='#d4af37';x.lineWidth=2;x.beginPath();x.arc(px,py,11,0,7);x.stroke()});
+// ember heart
+const pulse=1+Math.sin(t/420)*.12,eg=x.createRadialGradient(400,200,2,400,200,90*pulse);
+eg.addColorStop(0,'rgba(255,240,200,.95)');eg.addColorStop(.25,'rgba(255,154,60,.75)');
+eg.addColorStop(.6,'rgba(255,90,40,.28)');eg.addColorStop(1,'rgba(0,0,0,0)');
+x.fillStyle=eg;x.beginPath();x.arc(400,200,90*pulse,0,7);x.fill();
+x.fillStyle='#fff7dd';x.beginPath();x.arc(400,200,9*pulse,0,7);x.fill();
+// sparks / lantern fireflies
+sparks.forEach(s=>{const tw=.35+.65*Math.abs(Math.sin(t/700+s.p));
+x.fillStyle=`rgba(210,255,170,${tw})`;x.beginPath();
+const sx=s.x+Math.sin(t/1600+s.p)*14,sy=s.y+Math.cos(t/1900+s.p)*10;
+x.moveTo(sx,sy-s.r*2.2);x.lineTo(sx+s.r*1.6,sy+s.r*1.6);x.lineTo(sx-s.r*1.6,sy+s.r*1.6);x.fill()});
+if(!reduced)requestAnimationFrame(draw)}
+draw(0);if(reduced)setInterval(()=>draw(Date.now()),900);
+</script>
+</body></html>

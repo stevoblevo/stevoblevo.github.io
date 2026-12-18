@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-light="dusk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Magic Bar Tutorial · Misty Table</title>
+<meta name="description" content="Run the magic bar: seat the pot, water the holder, grow the moss, fly the dragon fruit, crown banana cherry, whip meringue, make macarons, light the lasers, serve.">
+<!--
+  MAGIC BAR TUTORIAL — staged 2026-12-17, NOT published. Publish needs Steven watching + approval.
+  Checklist: real kits Storeybrook 1.5.1 / Hypermetapunk 0.5.2 / Depthfield 2.5.1,
+  three lights ☀◐☾, fullscreen, fold/mobile, synthesized sound only, glue rail,
+  forced-colors: state by shape+label+Highlight, never tint alone.
+  Sub T LL chalk: ticket stub → lantern → glider → door. 4M surface, 4W underneath:
+  Wonder · Weather · Welcome · Wayhome. Rinse the sink; spider goes slinky.
+-->
+<link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/bundle.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/bundle.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/bundle.css">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;overflow-x:hidden;transition:background .8s,color .8s;-webkit-tap-highlight-color:transparent}
+html[data-light=day] body{background:#f6efe0;color:#2b2118}html[data-light=dusk] body{background:#171021;color:#f3e9d2}html[data-light=night] body{background:#04161d;color:#dff6ef}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 110px;position:relative;z-index:2}
+h1{font-size:clamp(2.2rem,9vw,4.6rem);line-height:.95;margin:.2em 0}h2{font-size:clamp(1.4rem,5vw,2rem)}
+.era{letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;opacity:.75}
+.glass{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(14px);border-radius:22px;padding:18px;margin:14px 0}
+html[data-light=day] .glass{background:rgba(255,255,255,.55);border-color:rgba(90,60,20,.25)}
+canvas#bar{width:100%;height:auto;border-radius:18px;display:block;background:radial-gradient(80% 100% at 50% 115%,rgba(255,229,138,.35),transparent 65%),#0a2e33}
+.steps{display:grid;gap:10px}@media(min-width:640px){.steps{grid-template-columns:1fr 1fr}}
+button.step{text-align:left;font:inherit;color:inherit;cursor:pointer;border-radius:16px;padding:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22)}
+button.step[aria-pressed=true]{outline:3px solid #b8f34a;outline-offset:2px}
+button.step .mark{font-weight:bold}button.step.done .mark::after{content:" ✓ done"}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.controls button,.controls a{font:inherit;color:inherit;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:9px 14px;cursor:pointer;text-decoration:none}
+progress{width:100%;height:14px}
+.rail{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:5;display:flex;gap:6px;background:rgba(10,10,20,.55);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 12px;max-width:96vw;overflow-x:auto}
+.rail a{color:#fff;text-decoration:none;padding:4px 8px;white-space:nowrap}
+#say{min-height:1.4em;font-style:italic}
+@media (forced-colors:active){button.step[aria-pressed=true]{background:Highlight;color:HighlightText;outline:3px solid Highlight} .glass,button.step,.controls button{border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="sb-washes" aria-hidden="true"></div><div class="hmp-horizon" aria-hidden="true"></div><div class="df-world" aria-hidden="true"></div>
+<main class="wrap sb-sheet hmp-card--glass">
+<p class="era">✦ misty table · season two · tutorial</p>
+<h1>Run the<br>Magic Bar</h1>
+<p>Nine moves. Tap each step in order — or out of order, everyone can play. Each pour rings its note, seeds a lantern, and grows the table.</p>
+<div class="controls" role="group" aria-label="Lights and view">
+<button data-light-btn="day" aria-pressed="false">☀ day</button>
+<button data-light-btn="dusk" aria-pressed="true">◐ dusk</button>
+<button data-light-btn="night" aria-pressed="false">☾ night</button>
+<button id="fs">⛶ fullscreen</button>
+<button id="reset">↺ rinse the sink</button>
+</div>
+<canvas id="bar" width="800" height="380" aria-label="Magic bar canvas: dragon fruit fly, banana cherry, meringue, macarons and lasers appear as steps complete"></canvas>
+<p id="say" aria-live="polite">The bar is open. Seat the first pot.</p>
+<label>Progress <progress id="prog" max="9" value="0"></progress></label>
+<section class="glass"><h2>Ⅰ The nine moves</h2><div class="steps" id="steps"></div></section>
+<section class="glass"><h2>Ⅱ House rules</h2>
+<p>♡ a kindness · ⇄ a memory swap · ♪ a story told aloud. A ticket never expires. Fold is emphasis, never access. State reads by shape and label, not tint alone — black-and-white holds.</p>
+<p class="df-caption">4W underneath: Wonder · Weather · Welcome · Wayhome.</p></section>
+</main>
+<nav class="rail" aria-label="Glue rail">
+<a href="https://stevoblevo.github.io/hub/">◎ hub</a><a href="https://stevoblevo.github.io/misty-table/">≋ misty table</a><a href="https://stevoblevo.github.io/river-fun/">≋ river</a><a href="https://stevoblevo.github.io/rain-fun/">☂ rain</a><a href="https://saelion.co/">✦ saelion.co</a>
+</nav>
+<script>
+const STEPS=[
+["🪴","Seat the pot","Terracotta into the cup holder — cup holders are pot holders.",262],
+["💧","Water the holder","Water sits in the holder like the pot just landed.",294],
+["🌿","Grow the moss","Moss placemats grow moss, visibly, if you want.",330],
+["🐉","Dragon fruit fly","It flies. It incorporates. It shows off.",392],
+["🍌","Banana cherry","Banana, cherry, together at last.",440],
+["☁️","Wispy meringue","Whipped cream, wispy, full-on.",494],
+["🍪","Macarons by hand","Cookie making, spectacular, patient.",523],
+["✨","Laser light show","Beams up. Table tennis balls bounce through.",587],
+["♡","Serve","Everyone can play. Door has no handle, everyone fits.",784]];
+let done=new Set(),AC=null,lanterns=[];
+function ac(){AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}
+function tone(f){try{const c=ac(),o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.03);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.7);o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+.75)}catch(e){}}
+const box=document.getElementById('steps'),say=document.getElementById('say'),prog=document.getElementById('prog');
+STEPS.forEach((s,i)=>{const b=document.createElement('button');b.className='step';b.setAttribute('aria-pressed','false');
+b.innerHTML=`<span class="mark">${i+1}. ${s[0]} ${s[1]}</span><br><small>${s[2]}</small>`;
+b.onclick=()=>{const on=!done.has(i);on?done.add(i):done.delete(i);b.classList.toggle('done',on);b.setAttribute('aria-pressed',String(on));
+prog.value=done.size;tone(s[3]);if(on)lanterns.push({x:80+Math.random()*640,y:330,vx:(Math.random()-.5)*.6,vy:-.5-Math.random()});
+say.textContent=done.size===9?'✦ Full magic bar. Serve it, Steven — yeehaw.':`${s[1]} ${on?'done':'undone'}. ${done.size} of 9.`};
+box.appendChild(b)});
+document.getElementById('reset').onclick=()=>{done.clear();lanterns=[];prog.value=0;document.querySelectorAll('.step').forEach(b=>{b.classList.remove('done');b.setAttribute('aria-pressed','false')});say.textContent='Sink rinsed. Spider goes slinky. Start again.';tone(196)};
+document.querySelectorAll('[data-light-btn]').forEach(b=>b.onclick=()=>{document.documentElement.dataset.light=b.dataset.lightBtn;
+document.querySelectorAll('[data-light-btn]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));tone(330)});
+document.getElementById('fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
+const cv=document.getElementById('bar'),x=cv.getContext('2d');const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function draw(t){x.clearRect(0,0,800,380);
+x.fillStyle='#5b3a24';x.fillRect(40,300,720,26); // wooden table
+if(done.has(0)){x.fillStyle='#c96f4a';x.beginPath();x.moveTo(120,300);x.lineTo(190,300);x.lineTo(175,245);x.lineTo(135,245);x.fill()}
+if(done.has(1)){x.fillStyle='rgba(90,200,230,.75)';x.fillRect(105,292,100,10)}
+if(done.has(2)){x.fillStyle='#4e9b47';for(let i=0;i<40;i++){x.beginPath();x.arc(230+i*9,298,7,0,7);x.fill()}}
+if(done.has(3)){const fx=400+Math.sin(t/500)*180,fy=120+Math.cos(t/380)*45;x.font='52px serif';x.fillText('🐉',fx,fy);x.font='30px serif';x.fillText('✿',fx+55,fy-25)}
+if(done.has(4)){x.font='54px serif';x.fillText('🍌🍒',330,290)}
+if(done.has(5)){x.fillStyle='rgba(255,255,255,.92)';[470,520,570].forEach((cx,i)=>{x.beginPath();x.arc(cx,268-i*8,34,0,7);x.fill()})}
+if(done.has(6)){['#f7a8c4','#b8f34a','#8fd8ff','#ffd166'].forEach((c,i)=>{x.fillStyle=c;x.beginPath();x.ellipse(620+i*38,292,17,11,0,0,7);x.fill()})}
+if(done.has(7)){x.lineWidth=3;['#ff4d6d','#00e5ff','#b8f34a','#ffd166'].forEach((c,i)=>{x.strokeStyle=c;x.beginPath();x.moveTo(400,300);x.lineTo(90+i*210,30+Math.sin(t/300+i)*18);x.stroke()})}
+if(done.has(8)){x.font='44px serif';x.fillText('♡',378,180)}
+lanterns=lanterns.filter(l=>l.y>-30);lanterns.forEach(l=>{l.x+=l.vx;l.y+=l.vy;x.fillStyle='rgba(255,214,120,.95)';x.beginPath();x.moveTo(l.x,l.y-12);x.lineTo(l.x+10,l.y+8);x.lineTo(l.x-10,l.y+8);x.fill()});
+if(!reduced)requestAnimationFrame(draw)}
+draw(0);if(reduced)setInterval(()=>draw(Date.now()),900);
+</script>
+</body></html>
