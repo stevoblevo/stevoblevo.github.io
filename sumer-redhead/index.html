@@ -1,0 +1,199 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sumer · Red Hair, Freckle Constellation</title><meta name="description" content="Sumer, redhead with freckles: freckle constellation, Indy Garcia as heard name-only, Ghost IRC play chat, Goonies PCB as heard trace game. Staged.">
+<link rel="canonical" href="https://stevoblevo.github.io/sumer-redhead/">
+<!-- Steven 2026-12-18: Sumer redhead freckles (adult register). Indy Garcia + Goonies PCB as heard, name-only/unpinned, no biographies, no likenesses, no copyrighted characters/logos/text/imagery. Ghost IRC original play lines. Real kits Storeybrook 1.5.1/Hypermetapunk 0.5.2/Depthfield 2.5.1. Staged, NOT published. saelion.co path needs separate Cloudflare route. -->
+<link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/bundle.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/bundle.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/bundle.css">
+<style>*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;overflow-x:hidden;transition:.6s}
+body[data-light=sun]{background:#fdf1e7;color:#332016}body[data-light=dusk]{background:#241233;color:#ffe9dd}body[data-light=night]{background:#071018;color:#dff4ff}
+.layer{position:fixed;inset:0;pointer-events:none;opacity:0;transition:.8s}body[data-light=sun] #d,body[data-light=dusk] #u,body[data-light=night] #n{opacity:1}
+#d .sb-washes{position:absolute;inset:0}#u .hmp-gridfloor{position:absolute;left:0;right:0;bottom:0;height:38%}#n canvas.df-world{position:absolute;inset:0;width:100%;height:100%}
+#sky{position:fixed;inset:0;cursor:pointer;z-index:1}
+nav{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:9;display:flex;gap:2px;background:rgba(40,16,10,.68);backdrop-filter:blur(14px);border-radius:999px;padding:5px}
+nav button{min-width:44px;min-height:44px;border:0;background:transparent;color:#fff;font-size:18px;border-radius:999px;cursor:pointer}nav button[aria-pressed=true]{background:rgba(255,140,90,.55)}
+main{position:relative;z-index:2;max-width:880px;margin:auto;padding:84px 18px 72px;pointer-events:none}main a,main button,main input,main canvas,main svg{pointer-events:auto}
+.glass{background:rgba(255,252,248,.62);border:1px solid rgba(200,90,40,.45);backdrop-filter:blur(16px);border-radius:20px;padding:26px;margin:20px 0}
+body:not([data-light=sun]) .glass{background:rgba(255,200,170,.1)}
+h1{font-size:clamp(46px,12vw,92px);line-height:.92;margin:.08em 0}h1 .red{color:#c33d12}body:not([data-light=sun]) h1 .red{color:#ff9a66}
+h2{font-size:clamp(24px,6vw,36px);margin:.1em 0 .4em}.era{letter-spacing:.3em;text-transform:uppercase;font-size:12px}
+p,li{font-size:18px;line-height:1.6}.small{font-size:15px;opacity:.88}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip,.btn{min-height:44px;border-radius:999px;border:1px solid currentColor;background:rgba(255,255,255,.5);color:inherit;font:inherit;font-size:15px;padding:8px 14px;cursor:pointer}
+body:not([data-light=sun]) .chip,body:not([data-light=sun]) .btn{background:rgba(255,255,255,.08)}
+.chip[aria-pressed=true]{outline:3px solid currentColor;background:rgba(200,80,30,.3)}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px;align-items:center}
+#face{width:100%;height:auto;display:block;cursor:pointer;border-radius:18px}
+.door{border:2px solid rgba(160,100,40,.7);border-radius:16px;padding:20px;background:linear-gradient(160deg,rgba(190,130,60,.28),rgba(255,220,170,.18))}
+.door .satchel{font-size:52px;line-height:1}
+.irc{font-family:ui-monospace,Menlo,Consolas,monospace;background:rgba(10,24,30,.72);color:#bff3e2;border:1px solid rgba(120,240,210,.5);border-radius:16px;padding:16px;backdrop-filter:blur(10px)}
+.irc .head{opacity:.8;font-size:13px;border-bottom:1px dashed rgba(120,240,210,.5);padding-bottom:8px;margin-bottom:10px}
+#ircLog{min-height:150px;max-height:260px;overflow-y:auto;font-size:15px;line-height:1.55}
+#ircLog div{margin:4px 0;overflow-wrap:anywhere}#ircLog .me{color:#ffd9a8}#ircLog .sys{opacity:.7}
+.irc .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.irc input{flex:1 1 160px;min-height:44px;border-radius:999px;border:1px solid rgba(120,240,210,.6);background:rgba(255,255,255,.08);color:#eafff6;font:inherit;padding:8px 14px;min-width:0}
+.irc .chip{background:rgba(255,255,255,.08);color:#bff3e2}
+.board{position:relative;background:linear-gradient(160deg,#0d4d33,#083826);border:2px solid rgba(120,220,170,.6);border-radius:16px;padding:14px;overflow:hidden}
+.board svg{width:100%;height:auto;display:block}
+.trace{stroke:rgba(160,255,200,.28);stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.trace.lit{stroke:#ffd166;filter:drop-shadow(0 0 6px rgba(255,209,102,.9))}
+.node{fill:#0a3524;stroke:#9fe8c0;stroke-width:3;cursor:pointer}
+.node.lit{fill:#ffd166;stroke:#fff3d6}
+.node.next{stroke:#ffd166;stroke-width:5}
+.node-label{fill:#eafff2;font-family:ui-monospace,monospace;font-size:17px;text-anchor:middle;pointer-events:none}
+.node-label.lit{fill:#3a2400;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.rail{display:flex;flex-wrap:wrap;gap:8px}.rail a{color:inherit;border:1px solid currentColor;border-radius:999px;padding:10px 16px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:480px){.glass{padding:20px 16px}}
+@media(forced-colors:active){.chip[aria-pressed=true],nav button[aria-pressed=true]{background:Highlight;color:HighlightText;outline:3px solid Highlight}.node.lit{fill:Highlight;stroke:Highlight}.trace.lit{stroke:Highlight}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body data-light="sun">
+<div class="layer" id="d"><div class="sb-washes"></div></div><div class="layer" id="u"><div class="hmp-gridfloor"></div></div><div class="layer" id="n"><canvas class="df-world"></canvas></div>
+<canvas id="sky" aria-label="Tap sky to seed origami lantern fireflies"></canvas>
+<nav><button data-l="sun" aria-pressed="true" aria-label="Daylight">☀</button><button data-l="dusk" aria-pressed="false" aria-label="Dusk">◐</button><button data-l="night" aria-pressed="false" aria-label="Night">☾</button><button id="fs" title="Fullscreen" aria-label="Fullscreen">⛶</button><button id="hush" title="Hush" aria-label="Hush">♡</button></nav>
+<main>
+<section class="glass"><div class="era">sumer · staged · freckle constellation</div>
+<div class="hero"><div>
+<h1><span class="red">Sumer</span><br>red hair,<br>freckle stars</h1>
+<p>Redhead, freckles, grown and glowing. Every freckle a small star with somewhere to be — tap the sky, tap her constellation, and origami lantern fireflies lift off.</p>
+<p id="say" aria-live="polite">☀ daylight on copper hair. Tap a freckle.</p>
+<p class="small" id="seedCount">lanterns seeded: 0</p>
+</div>
+<svg id="face" viewBox="0 0 320 380" role="img" aria-label="Stylised Sumer: red hair, freckle constellation. Tap to seed lanterns.">
+<defs><linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e05a1e"/><stop offset=".55" stop-color="#b93a10"/><stop offset="1" stop-color="#7c2408"/></linearGradient></defs>
+<path d="M160 18 C70 18 38 96 46 190 C52 268 30 322 58 362 L262 362 C290 322 268 268 274 190 C282 96 250 18 160 18Z" fill="url(#hair)"/>
+<ellipse cx="160" cy="178" rx="82" ry="104" fill="#f6cfae"/>
+<path d="M76 172 C70 68 250 68 244 172 C216 114 190 140 160 110 C130 140 104 114 76 172Z" fill="url(#hair)"/>
+<path d="M104 176 q14 -10 28 0 M188 176 q14 -10 28 0" stroke="#5a2c14" stroke-width="4" fill="none" stroke-linecap="round"/>
+<circle cx="118" cy="190" r="5" fill="#332016"/><circle cx="202" cy="190" r="5" fill="#332016"/>
+<path d="M160 196 q6 22 -4 30 q8 6 16 0" stroke="#c98a5e" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M132 248 q28 18 56 0" stroke="#b04a2a" stroke-width="5" fill="none" stroke-linecap="round"/>
+<g id="freckles" fill="#a85a28"></g>
+<g id="constellation" stroke="rgba(255,170,80,.85)" stroke-width="1.6"></g>
+</svg></div></section>
+
+<section class="glass" id="indy"><h2>▭ Indy Garcia</h2>
+<p class="small">“Indy Garcia” — as heard, unpinned, name-only. A door and a satchel, nothing claimed beyond the name.</p>
+<div class="door"><div class="satchel" aria-hidden="true">▭ ∿ ◎</div>
+<p><b>Indy Garcia</b> <span class="small">(as heard)</span><br><span class="small">explorer satchel motif — strap, flap, one round clasp. No biography, no likeness.</span></p>
+<button class="btn" id="indyBtn" aria-pressed="false">▭ satchel shut — tap the door</button>
+<p id="indySay" aria-live="polite">door shut, name on the plate</p></div></section>
+
+<section class="glass" id="ghost"><h2>◌ Ghost IRC</h2>
+<p class="small">A translucent little channel, clearly play. Tap a line to send it — the ghosts answer in blips. Original lines, nobody real on the wire.</p>
+<div class="irc"><div class="head">#ghost-irc · translucent · play only · <span id="ircCount">0 sent</span></div>
+<div id="ircLog" aria-live="polite"></div>
+<div class="chips" id="ircChips"></div>
+<div class="row"><input id="ircInput" maxlength="90" placeholder="type to the ghosts…" aria-label="Message to the ghosts">
+<button class="chip" id="ircSend">↗ send ghost ping</button></div></div></section>
+
+<section class="glass" id="pcb"><h2>⌁ Goonies PCB</h2>
+<p class="small">“Goonies PCB” — as heard, name kept as Steven said it. An original circuit-board treasure path: tap the pads in order, light the trace to the diamond at the end. No characters, logos, or borrowed imagery — just copper, solder, and nerve.</p>
+<div class="board"><svg id="boardSvg" viewBox="0 0 640 360" role="group" aria-label="PCB trace game board"></svg></div>
+<div class="row"><p id="pcbCount" aria-live="polite">Trace: 0 / 8 pads lit</p>
+<button class="btn" id="pcbReset">↺ reflow board</button></div>
+<p class="small" id="pcbSay" aria-live="polite">Start at pad 1 — follow the faint trace.</p></section>
+
+<section class="glass"><h2>◎ Glue rail</h2>
+<div class="rail">
+<a href="https://stevoblevo.github.io/hub/">◎ hub</a>
+<a href="https://stevoblevo.github.io/rain-fun/">☂ rain fun</a>
+<a href="https://stevoblevo.github.io/misty-table/">misty table</a>
+<a href="https://stevoblevo.github.io/just-ask-marcy-jam/">♪ Marcy jam</a>
+<a href="https://saelion.co/">saelion.co</a>
+</div></section></main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];let ac;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tone(f,d=.7,type='sine'){try{ac=ac||new(window.AudioContext||webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+let o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;
+g.gain.setValueAtTime(.14,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);
+o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d+.1)}catch(e){}}
+function blip(f){tone(f,.28,'square')}
+/* freckle constellation on the face */
+const FRECK=[[96,202],[106,216],[118,228],[132,220],[144,232],[160,224],[176,232],[188,220],[202,228],[214,216],[224,202],[150,244],[172,244]];
+const fg=$('#freckles'),cg=$('#constellation'),NS='http://www.w3.org/2000/svg';
+FRECK.forEach(([x,y],i)=>{let c=document.createElementNS(NS,'circle');
+c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',i%3?2.6:3.6);fg.append(c);
+if(i){let l=document.createElementNS(NS,'line');let[px,py]=FRECK[i-1];
+l.setAttribute('x1',px);l.setAttribute('y1',py);l.setAttribute('x2',x);l.setAttribute('y2',y);cg.append(l)}});
+let seeds=0;
+function seeded(n){seeds+=n;$('#seedCount').textContent='lanterns seeded: '+seeds}
+$('#face').addEventListener('click',e=>{seedSky(e.clientX,e.clientY);seeded(1);
+$('#say').textContent='✦ a freckle lifts off — lantern away.';tone(880,.6)});
+/* Indy Garcia door — name-only */
+let indyOpen=false;
+$('#indyBtn').onclick=()=>{indyOpen=!indyOpen;let b=$('#indyBtn');
+b.setAttribute('aria-pressed',indyOpen);
+b.textContent=indyOpen?'▭ satchel open — tap to shut':'▭ satchel shut — tap the door';
+$('#indySay').textContent=indyOpen?'door open — name-only, as heard, nothing claimed inside':'door shut, name on the plate';
+tone(indyOpen?659.25:440,.6);if(indyOpen){seedSky();seeded(1)}};
+/* Ghost IRC — original play lines */
+const SENDS=["boo, but make it friendly","any ghosts awake?","Sumer here — freckles transmitting","ping from the warm side","who left the lantern on?"];
+const GHOSTS=[["ghost_fern","awake. translucent, but awake."],["sumer","count my freckles, I dare the dark"],["ghost_fern","that blip had copper in it"],["moth_mod","channel rule: be kind, be brief, glow"],["ghost_fern","heard. echoing softly back"],["sumer","red hair, read receipts, no fear"]];
+let sent=0,gi=0;const log=$('#ircLog');
+function ircLine(cls,text){let d=document.createElement('div');d.className=cls;d.textContent=text;log.append(d);log.scrollTop=log.scrollHeight}
+ircLine('sys','*** joined #ghost-irc (play channel, original ghosts)');
+ircLine('','<ghost_fern> oh good, a warm one. tap a line.');
+function ghostSend(text){sent++;$('#ircCount').textContent=sent+' sent';
+ircLine('me','<you> '+text);blip(1174.66);
+setTimeout(()=>{let[n,m]=GHOSTS[gi++%GHOSTS.length];ircLine('','<'+n+'> '+m);blip(783.99)},reduced?60:650)}
+SENDS.forEach(t=>{let b=document.createElement('button');b.className='chip';b.textContent='◌ '+t;
+b.onclick=()=>ghostSend(t);$('#ircChips').append(b)});
+$('#ircSend').onclick=()=>{let v=$('#ircInput').value.trim();ghostSend(v||'ghost ping');$('#ircInput').value=''};
+$('#ircInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('#ircSend').click()});
+/* Goonies PCB — original trace game, name as heard only */
+const PADS=[[70,290],[150,180],[230,290],[300,140],[380,260],[450,120],[520,240],[575,110]];
+const board=$('#boardSvg');let litPads=0;
+function el(n,attrs){let e=document.createElementNS(NS,n);for(let k in attrs)e.setAttribute(k,attrs[k]);return e}
+/* faint full trace + lit overlay segments */
+board.append(el('polyline',{points:PADS.map(p=>p.join(',')).join(' '),'class':'trace',id:'traceBase'}));
+const segs=[];
+for(let i=0;i<PADS.length-1;i++){let s=el('line',{x1:PADS[i][0],y1:PADS[i][1],x2:PADS[i+1][0],y2:PADS[i+1][1],'class':'trace seg'});
+board.append(s);segs.push(s)}
+/* decorative vias */
+for(let i=0;i<26;i++){board.append(el('circle',{cx:30+(i*97)%590,cy:26+(i*61)%310,r:4,fill:'rgba(160,255,200,.25)'}))}
+/* end diamond */
+board.append(el('path',{d:'M575 62 L601 88 L575 114 L549 88 Z',fill:'none',stroke:'#ffd166','stroke-width':4,id:'diamond'}));
+const padEls=[];
+PADS.forEach(([x,y],i)=>{let c=el('circle',{cx:x,cy:y,r:26,'class':'node'+(i===0?' next':''),tabindex:'0',role:'button',
+'aria-label':'PCB pad '+(i+1)+' of 8'});
+let t=el('text',{x:x,y:y+6,'class':'node-label'});t.textContent=i+1;
+function tap(){if(i===litPads){litPads++;c.classList.add('lit');c.classList.remove('next');t.classList.add('lit');
+if(i>0)segs[i-1].classList.add('lit');
+if(litPads<PADS.length)padEls[litPads].classList.add('next');
+blip(523.25+litPads*65);
+$('#pcbCount').textContent='Trace: '+litPads+' / 8 pads lit'+(litPads===8?' — trace complete, diamond reached ◆':'');
+$('#pcbSay').textContent=litPads===8?'◆ End of the trace. The board hums, the diamond glows.':('Pad '+(i+1)+' soldered. Next: pad '+(litPads+1)+'.');
+if(litPads===8){tone(1046.5,1.2);seedSky();seeded(1)}}
+else{$('#pcbSay').textContent='Cold joint — pad '+(litPads+1)+' is next on the trace.';blip(220)}}
+c.addEventListener('click',tap);
+c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tap()}});
+board.append(c);board.append(t);padEls.push(c)});
+$('#pcbReset').onclick=()=>{litPads=0;padEls.forEach((c,i)=>{c.classList.remove('lit','next');if(i===0)c.classList.add('next')});
+$$('#boardSvg .node-label').forEach(t=>t.classList.remove('lit'));
+segs.forEach(s=>s.classList.remove('lit'));
+$('#pcbCount').textContent='Trace: 0 / 8 pads lit';$('#pcbSay').textContent='Board reflowed. Start at pad 1.';tone(392,.5)};
+/* lights, fullscreen, hush */
+$$('nav [data-l]').forEach(b=>b.onclick=()=>{document.body.dataset.light=b.dataset.l;
+$$('nav [data-l]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+$('#say').textContent=b.textContent+' '+(b.dataset.l==='sun'?'daylight':b.dataset.l)+' on copper hair.';tone(440,.4)});
+$('#fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+$('#hush').onclick=()=>{if(ac){ac.close();ac=null}$('#say').textContent='hush — freckles still glow ♡'};
+addEventListener('keydown',e=>{if(e.key==='Escape')$('#hush').click();
+if(e.key.toLowerCase()==='f'&&!/INPUT|TEXTAREA/.test(e.target.tagName))$('#fs').click()});
+/* Conway origami lantern fireflies */
+const cv=$('#sky'),cx=cv.getContext('2d');let W,H,cells=new Set();const S=18;
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight}size();addEventListener('resize',size);
+function seedSky(x,y){let gx=Math.floor((x||W/2)/S),gy=Math.floor((y||H/3)/S);
+[[0,1],[1,2],[2,0],[2,1],[2,2]].forEach(([a,b])=>cells.add((gx+a)+','+(gy+b)))}
+seedSky();seedSky(W*.7,H*.25);
+cv.onclick=e=>{seedSky(e.clientX,e.clientY);seeded(1);tone(659.25,.6)};
+setInterval(()=>{if(reduced)return;
+let n=new Map();cells.forEach(k=>{let[x,y]=k.split(',').map(Number);
+for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){if(!a&&!b)continue;let q=(x+a)+','+(y+b);n.set(q,(n.get(q)||0)+1)}});
+let next=new Set();n.forEach((c,k)=>{if(c===3||(c===2&&cells.has(k)))next.add(k)});cells=next;if(!cells.size)seedSky();
+cx.clearRect(0,0,W,H);cx.fillStyle='rgba(255,170,90,.85)';
+cells.forEach(k=>{let[x,y]=k.split(',').map(Number);cx.beginPath();
+cx.moveTo(x*S,y*S+S);cx.lineTo(x*S+S/2,y*S);cx.lineTo(x*S+S,y*S+S);cx.fill()})},220);
+</script></body></html>

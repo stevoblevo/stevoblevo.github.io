@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#2a1a12">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✦</text></svg>">
 <!--
- GOLDEN TABLE 2026-12-16 — Steven: rose-gold table, palms, aloe, raspberry;
+ GOLDEN TABLE 2026-12-16, staged advance 2026-12-18 (fold-first, sit-at-the-table: sheen slider, seat guests, flan reveal, Marcy's Wall chain-link; NOT published by builder) — Steven: rose-gold table, palms, aloe, raspberry;
  Marcy / Gina / the twins, everyone can play; Topi/Toby Berry three ways,
  UNPINNED and said so on the page (name and what it is are not settled —
  do not harden). Plates: your_files/golden-table (golden edit + teal take),
@@ -53,6 +53,91 @@ body[data-light=sun] .card{background:rgba(255,255,255,.55)}
 .rail{display:flex;flex-wrap:wrap;gap:8px}.rail a{color:inherit;text-decoration:none;border:1px solid rgba(232,168,124,.5);border-radius:999px;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;background:rgba(40,16,4,.2)}
 #gen{font-variant-numeric:tabular-nums;opacity:.85}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ---- 2026-12-18 staged advance: fold-first + sit at the table ---- */
+:root{--sheen:62;--sheen-o:.5}
+main a,main button,main input,main label{pointer-events:auto}
+figure{position:relative;overflow:hidden;border-radius:16px}
+figure::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:16px;
+ background:linear-gradient(105deg,transparent calc(var(--sheen)*1% - 26%),rgba(255,244,220,var(--sheen-o)),transparent calc(var(--sheen)*1% + 26%));
+ mix-blend-mode:screen}
+.sheenrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0 4px}
+.sheenrow label{font-size:15px;letter-spacing:.18em;text-transform:uppercase}
+.sheenrow output{font-style:italic}
+input[type=range]{flex:1 1 120px;min-width:0;min-height:48px;accent-color:#e8a87c;cursor:pointer}
+#tableScene{position:relative;max-width:560px;margin:10px auto 4px;aspect-ratio:1/.86;--r:clamp(112px,36vw,208px)}
+#tableTop{position:absolute;inset:17% 13%;border-radius:50%;
+ background:radial-gradient(ellipse at 38% 30%,#ffe9d2,#e8a87c 34%,#b76e79 68%,#7c3f4d);
+ border:2px solid rgba(255,226,196,.75);box-shadow:0 26px 60px rgba(40,10,0,.45),inset 0 0 44px rgba(255,255,255,.35);overflow:hidden}
+#tableTop::after{content:"";position:absolute;inset:0;
+ background:linear-gradient(105deg,transparent calc(var(--sheen)*1% - 24%),rgba(255,250,235,var(--sheen-o)),transparent calc(var(--sheen)*1% + 24%))}
+.seat{z-index:2;position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;
+ border:2px solid rgba(140,190,255,.85);background:rgba(38,84,160,.55);color:#eaf4ff;
+ font-size:19px;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(6px);
+ transform:rotate(var(--a)) translateY(calc(var(--r)*-1)) rotate(calc(var(--a)*-1));transition:background .4s,box-shadow .4s}
+.seat.full{background:var(--c,rgba(232,168,124,.8));color:#2a1a12;box-shadow:0 0 22px rgba(232,168,124,.65)}
+.seat small{position:absolute;top:calc(100% + 2px);left:50%;transform:translateX(-50%);font-size:11px;white-space:nowrap;color:#fff;background:rgba(30,16,10,.55);padding:1px 7px;border-radius:999px}
+#flan{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;width:118px;height:118px;
+ border-radius:50%;border:0;background:transparent;cursor:pointer;color:inherit;font:inherit}
+#flan .plate{position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle,#fff8ec,#e9d8bd 70%,#c9a877);box-shadow:0 10px 24px rgba(40,10,0,.4)}
+#flan .custard{position:absolute;left:50%;top:54%;width:58px;height:38px;transform:translate(-50%,-50%) scale(.6);opacity:0;transition:.6s;
+ border-radius:12px 12px 20px 20px;background:linear-gradient(#c97b3f 0 22%,#f6cf8b 23% 100%)}
+#flan .berrydot{position:absolute;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9db4,#a4133c);opacity:0;transition:.6s .15s}
+#flan .dome{position:absolute;inset:2px 6px 26px;border-radius:999px 999px 18px 18px;transition:.65s cubic-bezier(.3,1.4,.4,1);
+ background:linear-gradient(120deg,rgba(255,255,255,.75),rgba(232,168,124,.45) 45%,rgba(183,110,121,.6));border:1px solid rgba(255,240,220,.8);backdrop-filter:blur(3px)}
+#flan .dome::before{content:"✦";position:absolute;top:-4px;left:50%;transform:translateX(-50%);font-size:20px;color:#ffe9d2}
+#flan[aria-expanded=true] .dome{transform:translate(-52px,-58px) rotate(-24deg);opacity:.28}
+#flan[aria-expanded=true] .custard{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#flan[aria-expanded=true] .berrydot{opacity:1}
+#flanSay,#seatSay,#wallSay{text-align:center;font-style:italic;min-height:1.6em}
+.guests{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.guest{min-height:48px;border-radius:999px;border:1px solid rgba(232,168,124,.6);background:rgba(40,16,4,.22);
+ color:inherit;font:inherit;font-size:15px;padding:9px 14px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+body[data-light=sun] .guest{background:rgba(255,255,255,.55)}
+.guest .dot{width:14px;height:14px;border-radius:50%;background:var(--c,#e8a87c);border:1px solid rgba(255,255,255,.7);flex:none}
+.guest[aria-pressed=true]{background:rgba(232,168,124,.45);box-shadow:0 0 16px rgba(232,168,124,.5)}
+.wall{border-radius:16px;padding:20px 14px 12px;border:1px solid rgba(232,168,124,.45);
+ background:
+  repeating-linear-gradient(45deg,transparent 0 13px,rgba(220,230,240,.28) 13px 14px,transparent 14px 27px),
+  repeating-linear-gradient(-45deg,transparent 0 13px,rgba(220,230,240,.28) 13px 14px,transparent 14px 27px),
+  linear-gradient(rgba(20,26,34,.35),rgba(20,26,34,.55))}
+body[data-light=sun] .wall{background:
+  repeating-linear-gradient(45deg,transparent 0 13px,rgba(90,110,130,.35) 13px 14px,transparent 14px 27px),
+  repeating-linear-gradient(-45deg,transparent 0 13px,rgba(90,110,130,.35) 13px 14px,transparent 14px 27px),
+  linear-gradient(rgba(255,252,244,.5),rgba(240,230,210,.7))}
+.wallgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(128px,100%),1fr));gap:12px}
+.lost{border-radius:6px;border:1px solid rgba(232,168,124,.55);background:rgba(255,248,236,.92);color:#33241a;
+ font:inherit;padding:14px 8px 10px;min-height:96px;cursor:pointer;transform:rotate(var(--tilt,-2deg));transition:.45s;position:relative}
+.lost::before{content:"";position:absolute;top:-9px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;
+ border:2px solid #cfd8e2;background:transparent}
+.lost .g{display:block;font-size:26px}.lost small{display:block;margin-top:4px}
+.lost.found{background:rgba(214,244,222,.95);transform:rotate(0) translateY(-4px);box-shadow:0 10px 22px rgba(20,60,30,.3)}
+/* fold-first: cover screen / tall narrow — thumb rail at the bottom */
+@media (max-width:560px){
+ nav.bar{top:auto;bottom:calc(10px + env(safe-area-inset-bottom));padding:4px 6px}
+ nav.bar button{min-width:48px;min-height:48px}
+ main{padding:30px 14px calc(112px + env(safe-area-inset-bottom))}
+ .glass{padding:20px 16px;margin:16px 0}
+ h1{font-size:clamp(36px,11.5vw,52px)}p{font-size:17px}
+ .seat{width:50px;height:50px;margin:-25px;font-size:17px}
+ #flan{width:100px;height:100px}
+}
+@media (max-width:380px){.cast{grid-template-columns:1fr}.guest{font-size:14px;padding:8px 11px}.wallgrid{grid-template-columns:1fr 1fr}}
+/* half-fold / unfolded portrait */
+@media (min-width:600px) and (max-width:920px){
+ main{max-width:860px;padding-top:104px}
+ .cast{grid-template-columns:1fr 1fr}.pair{grid-template-columns:1fr 1fr}
+ #tableScene{max-width:600px}
+}
+@media (horizontal-viewport-segments:2){main{max-width:1500px}.glass{margin-left:28px;margin-right:28px}}
+@media (vertical-viewport-segments:2){main{padding-bottom:calc(56vh + 40px)}}
+/* wide */
+@media (min-width:1024px){
+ main{max-width:1120px}.glass{padding:34px 40px}
+ .cast{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+ #tableScene{max-width:620px;--r:224px}
+}
+@media (prefers-reduced-motion:reduce){#flan .dome,#flan .custard,.lost{transition:none}}
+
 </style></head>
 <body data-light="dusk">
 <div class="layer" id="layerDay"><div class="sb-washes"><div class="sb-wash"></div><div class="sb-sun"></div></div></div>
@@ -87,6 +172,31 @@ No head of the table. Pull up a chair; the game is whoever is sitting down.</p>
 <button class="card" data-say="The twins. Two chairs, one rhythm. They deal, they pour, they keep the lanterns honest." data-lang="en-IE">✦✦ <b>The twins</b><br><small>two chairs, one rhythm — dealing and pouring in stereo</small></button>
 <button class="card" data-say="And you. Everyone can play means everyone. Sit anywhere; the table is round on purpose." data-lang="en-IE">♡ <b>You</b><br><small>everyone means everyone — the table is round on purpose</small></button>
 </div>
+</section>
+
+
+<section class="glass" data-skin>
+<p class="era">✦ sit at the table</p><h2>Eight blue chairs. More guests than chairs.</h2>
+<div class="sheenrow"><label for="sheen">✦ sheen</label>
+<input type="range" id="sheen" min="0" max="100" value="62" aria-label="Sheen across the rose-gold table and plates">
+<output id="sheenSay" for="sheen">golden hour</output></div>
+<div id="tableScene" aria-label="The golden table from above: eight blue chairs, a covered flan at the centre">
+<div id="tableTop"></div>
+<button id="flan" aria-expanded="false" aria-label="Lift the cover — the flan reveal">
+<span class="plate"></span><span class="custard"></span>
+<span class="berrydot" style="left:34px;top:66px"></span><span class="berrydot" style="left:66px;top:72px"></span><span class="berrydot" style="left:52px;top:80px"></span>
+<span class="dome"></span></button>
+</div>
+<p id="flanSay" aria-live="polite">the flan is under the cover — tap ✦</p>
+<div class="guests" id="guests" role="group" aria-label="Seat a guest — tap to seat, tap again to stand"></div>
+<p id="seatSay" aria-live="polite">tap a name — a blue chair is waiting</p>
+</section>
+
+<section class="glass" data-skin>
+<p class="era">✦ Marcy's Wall</p><h2>Lost, found, chain-link by chain-link</h2>
+<p><small>Pictures on the fence, held until their person comes. Tap one when its person finds it.</small></p>
+<div class="wall"><div class="wallgrid" id="wallGrid"></div></div>
+<p id="wallSay" aria-live="polite">0 of 6 home</p>
 </section>
 
 <section class="glass" data-skin>
@@ -124,6 +234,13 @@ not what a Berry even is yet. So the table holds all three, lightly, until Steve
 <a href="../after-image/era/">◐ after image</a>
 <a href="../hypnogogia/">☾ hypnogogia</a>
 <a href="../cast/">✦ cast</a>
+<a href="../am/">✦ ask marcy</a>
+<a href="../mm/">◎ mm</a>
+<a href="../misty-table/">≋ misty table</a>
+<a href="../peach-fall/">✿ peach fall</a>
+<a href="../mmmm/">✦ mmmm · 4M</a>
+<a href="../golden-sky-thread/">✦ golden sky thread</a>
+<a href="https://saelion.co/am-fm">◐ am-fm · the marcy show</a>
 </div>
 <p><small>♡ loving kindness, served warm. Kits: ☀ Storeybrook 1.5.1 · ◐ Hypermetapunk 0.5.2 · ☾ Depthfield 2.5.1.</small></p>
 </section>
@@ -180,4 +297,75 @@ ctx.globalAlpha=1;}
 draw();
 if(!reduced)setInterval(()=>{step();draw();},260);
 cv.addEventListener('pointerdown',e=>{glider(Math.floor(e.clientX/cell)-1,Math.floor(e.clientY/cell)-1);tone(880,.07);draw();});
+
+/* ---- sit at the table: sheen, seats, flan, Marcy's Wall (synthesized, tap-only) ---- */
+const sheen=document.getElementById('sheen'),sheenSay=document.getElementById('sheenSay');
+function setSheen(v){document.documentElement.style.setProperty('--sheen',v);
+ document.documentElement.style.setProperty('--sheen-o',(.12+v/130).toFixed(3));
+ sheenSay.textContent=v<25?'first light':v<50?'morning sheen':v<78?'golden hour':'full shine';}
+sheen.addEventListener('input',()=>setSheen(+sheen.value));setSheen(62);
+function say(text,lang){try{const u=new SpeechSynthesisUtterance(text);u.lang=lang||'en-IE';u.rate=.88;u.pitch=.92;
+ const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith(u.lang.slice(0,2)));if(v)u.voice=v;
+ speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+const GUESTS=[
+ ['Marcy','#c2185b','✦',"Marcy, of Marcy's Wall. She keeps what was lost until its person comes."],
+ ['Gina','#e8a87c','✦','Gina.'],
+ ['Gemini twins','#8ecae6','✦✦','The Gemini twins — as heard, still unpinned. Two chairs, one rhythm.'],
+ ['Ascar','#b8b8d9','?','Ascar — as heard, unpinned. The table holds the name lightly.'],
+ ['Ainsley','#f4a261','✿','Ainsley Brinkston, one of the triplets.'],
+ ['Tinsley','#e76f51','✿','Tinsley Brinkston, one of the triplets.'],
+ ['Paige','#e9c46a','✿','Paige Brinkston, one of the triplets.'],
+ ['Ella','#90e0a8','♡','Ella — her own chair, her own light.'],
+ ['Ava','#64dfdf','♡','Ava — separate from Ella, seated in her own right.'],
+ ['Saelion','#7fd8b2','✿','Saelion — mint and brown, Guardian Flow. Everyone can play.'],
+ ['LyNDA','#1d4ed8','☾','LyNDA — lapis, noir. She takes the chair with the long shadow.'],
+ ['Jens','#c0c6ce','≋','Jens — silver and leather, translator between states.'],
+ ['Suda Rimba','#4c956c','✦','Suda Rimba takes her seat.'],
+ ['white tiger','#ffffff','○','And the white tiger — a real animal, white as snowlight, never yellow, never orange.']];
+const scene=document.getElementById('tableScene'),guestsEl=document.getElementById('guests'),seatSay=document.getElementById('seatSay');
+const seats=[];
+for(let i=0;i<8;i++){const b=document.createElement('button');b.className='seat';
+ b.style.setProperty('--a',(i*45)+'deg');b.innerHTML='♡';b.setAttribute('aria-label','Empty blue chair '+(i+1));
+ b.onclick=()=>{if(seats[i])toggleGuest(seats[i]);else{seatSay.textContent='an empty blue chair — tap a name below';tone(392,.08);}};
+ scene.appendChild(b);seats.push(null);}
+const chips={};
+GUESTS.forEach(([name,color,glyph,line],gi)=>{
+ const c=document.createElement('button');c.className='guest';c.setAttribute('aria-pressed','false');
+ c.style.setProperty('--c',color);c.innerHTML='<span class="dot"></span>'+glyph+' '+name;
+ c.onclick=()=>toggleGuest(name);guestsEl.appendChild(c);chips[name]={c,color,glyph,line,gi};});
+const seatedOrder=[];
+function renderSeats(){seats.forEach((name,i)=>{const b=scene.children[2+i];
+ if(name){b.classList.add('full');b.style.setProperty('--c',chips[name].color);
+  b.innerHTML=chips[name].glyph+'<small>'+name+'</small>';b.setAttribute('aria-label',name+', seated. Tap to stand.');}
+ else{b.classList.remove('full');b.innerHTML='♡';b.setAttribute('aria-label','Empty blue chair '+(i+1));}});}
+function toggleGuest(name){const at=seats.indexOf(name);
+ if(at>-1){seats[at]=null;seatedOrder.splice(seatedOrder.indexOf(name),1);
+  chips[name].c.setAttribute('aria-pressed','false');
+  seatSay.textContent=name+' stands — the chair stays warm';tone(330,.08);}
+ else{let i=seats.indexOf(null);
+  if(i===-1){const oldest=seatedOrder.shift();i=seats.indexOf(oldest);seats[i]=null;
+   chips[oldest].c.setAttribute('aria-pressed','false');
+   seatSay.textContent='the table grows: '+oldest+' stands so '+name+' can sit — everyone can play';}
+  else seatSay.textContent=name+' takes a blue chair';
+  seats[i]=name;seatedOrder.push(name);chips[name].c.setAttribute('aria-pressed','true');
+  tone(440*Math.pow(2,(chips[name].gi%8)/12),.1);say(chips[name].line);seed(1);}
+ renderSeats();}
+const flan=document.getElementById('flan'),flanSay=document.getElementById('flanSay');
+flan.onclick=()=>{const open=flan.getAttribute('aria-expanded')!=='true';
+ flan.setAttribute('aria-expanded',open);
+ flanSay.textContent=open?'the flan reveal — caramel, raspberry, already cut for everyone':'covered again — the reveal keeps';
+ if(open){[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.1),i*130));seed(3);}else tone(392,.08);};
+const LOST=[['✦','a key','the key found its door'],['▣','a picture','the picture found its wall'],
+ ['♡','a glove','the glove found its hand'],['✧','a lantern','the lantern found its night'],
+ ['≋','a scarf','the scarf found its shoulders'],['○','a ring','the ring found its finger']];
+const wallGrid=document.getElementById('wallGrid'),wallSay=document.getElementById('wallSay');let found=0;
+LOST.forEach(([g,what,line],i)=>{const b=document.createElement('button');b.className='lost';
+ b.style.setProperty('--tilt',((i%3)-1)*2.4+'deg');b.setAttribute('aria-pressed','false');
+ b.innerHTML='<span class="g">'+g+'</span>'+what+'<small>lost — held by Marcy</small>';
+ b.onclick=()=>{const on=!b.classList.contains('found');b.classList.toggle('found',on);
+  b.setAttribute('aria-pressed',on);found+=on?1:-1;
+  b.querySelector('small').textContent=on?'found ♡ home':'lost — held by Marcy';
+  wallSay.textContent=found===6?"wall clear — everything home. Marcy pours.":found+' of 6 home — '+line;
+  tone(on?784:392,.09);if(found===6){[659,784,1047].forEach((f,j)=>setTimeout(()=>tone(f,.1),j*140));seed(4);}};
+ wallGrid.appendChild(b);});
 </script></body></html>

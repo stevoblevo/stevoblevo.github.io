@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Field Picks · Saelion</title><meta name="description" content="Three championship picks with reasons, on the Saelion field.">
+<link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/bundle.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/bundle.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/bundle.css">
+<style>*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;min-height:100svh;padding:20px;background:radial-gradient(ellipse at 20% 0,#183544,transparent 60%),linear-gradient(160deg,#0e0b22,#071018 60%,#1a1208);color:#f8eedc}
+body[data-light=sun]{background:#f3ead9;color:#33241a}body[data-light=dusk]{background:linear-gradient(160deg,#241428,#3a1a2a);color:#f5e9dc}
+header,nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}button{font:inherit;cursor:pointer;border:1px solid #ecc18c66;background:#ffffff14;color:inherit;border-radius:999px;padding:10px 16px;backdrop-filter:blur(8px)}
+button[aria-pressed=true]{background:#ecc18c;color:#241428}h1{font-size:clamp(2.2rem,7vw,4.5rem);font-weight:normal;margin:.3em 0}.sub{opacity:.85;max-width:42rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:24px 0}.card{border:1px solid #ffffff2a;border-radius:22px;padding:22px;background:#ffffff10;backdrop-filter:blur(14px);box-shadow:0 20px 50px #0006}
+.card .rank{font-size:2.6rem;color:#ecc18c}.card h2{margin:.2em 0;font-size:1.8rem}.rec{opacity:.8;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem}
+.meter{height:8px;background:#ffffff22;border-radius:99px;overflow:hidden;margin:14px 0}.meter i{display:block;height:100%;background:linear-gradient(90deg,#7ee8d8,#d8f26e,#ecc18c)}
+#verdict{font-size:1.25rem;border-left:3px solid #ecc18c;padding-left:14px;min-height:2em}a{color:inherit}nav a{padding:8px 4px}
+@media(max-width:560px){body{padding:14px}.grid{grid-template-columns:1fr}header{position:sticky;bottom:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}@media(forced-colors:active){.card,button{border:1px solid CanvasText}}
+</style></head><body data-light="night">
+<header><span>✦ FIELD · PICKS</span><span>
+<button data-l="sun" aria-label="Daylight">☀</button><button data-l="dusk" aria-label="Dusk">◐</button><button data-l="night" aria-label="Night" aria-pressed="true">☾</button>
+<button id="fs" aria-label="Fullscreen">⛶</button><button id="hush" aria-label="Hush">Esc</button></span></header>
+<main><h1>Three picks.<br>Backed up.</h1><p class="sub">Championship field, Dec 18 2026. Tap a pick to hear its note and pin your champion — saved on this device. Alabama: 9–3, favored over Cincinnati today → 10–3 call. Oregon not in the field.</p>
+<section class="grid" id="picks"></section>
+<p id="verdict" aria-live="polite">Georgia over Notre Dame is the call. Tap to make it yours.</p>
+<nav><a href="https://saelion.co/field/v7">Field 7</a><a href="https://saelion.co/443">443 Icy Love</a><a href="https://stevoblevo.github.io/hub/">Hub</a><a href="https://stevoblevo.github.io/golden-table/">Golden Table</a><a href="https://saelion.co">saelion.co</a></nav>
+</main><script>
+const PICKS=[
+{n:"Georgia",r:"No. 1 · 12–1",c:51,note:261.6,why:"Runaway favorite — picked on 51% of brackets, easiest path: BYU/Indiana, then Wake Forest/Texas side. Top-five scoring and defense."},
+{n:"Notre Dame",r:"No. 3 · 11–1",c:13,note:329.6,why:"Balanced and rested with the bye; beat-up Tennessee/Iowa first, draw to Las Vegas is clean. The value pick at +335."},
+{n:"Texas",r:"No. 5 · 10–3",c:5,note:392,why:"Hot at home, Arch Manning dealing, favored over Boise State and Wake Forest. Third choice on the board — live longshot."}];
+let ctx,hushed=false;const saved=localStorage.getItem("field-pick");
+function tone(f){if(hushed)return;ctx=ctx||new(window.AudioContext||webkitAudioContext)();const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;o.type="sine";g.gain.setValueAtTime(.18,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+1.2);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+1.2)}
+const box=document.getElementById("picks");
+PICKS.forEach((p,i)=>{const d=document.createElement("article");d.className="card";
+d.innerHTML=`<div class="rank">${i+1}</div><h2>${p.n}</h2><div class="rec">${p.r}</div><div class="meter"><i style="width:${p.c*1.8}%"></i></div><p>${p.why}</p><button aria-pressed="${saved===p.n}">${saved===p.n?"✦ Your champion":"Pin champion"}</button>`;
+d.querySelector("button").onclick=e=>{localStorage.setItem("field-pick",p.n);box.querySelectorAll("button").forEach(b=>{b.setAttribute("aria-pressed","false");b.textContent="Pin champion"});e.target.setAttribute("aria-pressed","true");e.target.textContent="✦ Your champion";document.getElementById("verdict").textContent=p.n+" pinned. "+p.why;tone(p.note)};box.appendChild(d)});
+document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{document.body.dataset.light=b.dataset.l;document.querySelectorAll("[data-l]").forEach(x=>x.setAttribute("aria-pressed",x===b));localStorage.setItem("field-light",b.dataset.l);tone(440)});
+const L=localStorage.getItem("field-light");if(L)document.body.dataset.light=L;
+document.getElementById("fs").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+document.getElementById("hush").onclick=()=>{hushed=!hushed;document.getElementById("verdict").textContent=hushed?"Hushed.":"Sound on."};
+addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("hush").click();if(e.key==="f")document.getElementById("fs").click();if("123".includes(e.key))box.querySelectorAll(".card button")[+e.key-1].click()});
+</script></body></html>

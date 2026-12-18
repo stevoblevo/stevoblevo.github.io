@@ -1,0 +1,273 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Speckle &amp; the Blueberry Bonnie Twins · Saelion</title><meta name="description" content="Speckle on saxophone, the blueberry Bonnie twins as heard on violin and trumpet, tie guy as heard on piano. Four-frame photo booth, six knobs, origami lantern fireflies. Staged.">
+<link rel="canonical" href="https://stevoblevo.github.io/speckle-bonnie-twins/">
+<!-- Steven 2026-12-18: Speckle and the blueberry Bonnie twins as heard, plus tie guy, 5-7 knobs (six built), photo booth, each with an instrument, adult sexy AF tasteful register (elegant, confident, no explicit content). Bonnie twins + tie guy name-only as heard, no biography invented. Real kits Storeybrook 1.5.1/Hypermetapunk 0.5.2/Depthfield 2.5.1. STAGED, NOT published. Proposed path stevoblevo.github.io/speckle-bonnie-twins/ -->
+<link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/bundle.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/bundle.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/bundle.css">
+<style>*{box-sizing:border-box}:root{--glow:.55;--berry:.65;--mint:#7ef0d4;--copper:#c97b4a;--lapis:#2640be;--blueberry:#3b2f8f;--cyan:#22d3ee;--chart:#a3e635}
+body{margin:0;font-family:Georgia,serif;overflow-x:hidden;transition:.6s}
+body[data-light=sun]{background:#eef7f1;color:#1c2430}body[data-light=dusk]{background:#1d1430;color:#f4ecff}body[data-light=night]{background:#060d18;color:#e2f4ff}
+.layer{position:fixed;inset:0;pointer-events:none;opacity:0;transition:.8s}body[data-light=sun] #d,body[data-light=dusk] #u,body[data-light=night] #n{opacity:1}
+#d .sb-washes{position:absolute;inset:0}#u .hmp-gridfloor{position:absolute;left:0;right:0;bottom:0;height:38%}#n canvas.df-world{position:absolute;inset:0;width:100%;height:100%}
+#sky{position:fixed;inset:0;cursor:pointer;z-index:1}
+nav{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:9;display:flex;gap:2px;background:rgba(10,24,40,.72);backdrop-filter:blur(14px);border-radius:999px;padding:5px}
+nav button{min-width:44px;min-height:44px;border:0;background:transparent;color:#fff;font-size:18px;border-radius:999px;cursor:pointer}
+nav button[aria-pressed=true]{background:rgba(126,240,212,.5);outline:2px solid #fff;outline-offset:-2px}
+main{position:relative;z-index:2;max-width:920px;margin:auto;padding:84px 18px 72px;pointer-events:none}
+main a,main button,main .knob{pointer-events:auto}
+.glass{background:rgba(255,255,255,.62);border:1px solid rgba(38,64,190,.4);backdrop-filter:blur(16px);border-radius:22px;padding:26px;margin:20px 0;box-shadow:0 0 calc(10px + 42px*var(--glow)) rgba(59,47,143,calc(.12 + .3*var(--glow))),inset 0 1px 0 rgba(255,255,255,.55)}
+body:not([data-light=sun]) .glass{background:rgba(160,220,255,.1)}
+h1{font-size:clamp(40px,10.5vw,80px);line-height:.96;margin:.12em 0}h1 .berry{color:var(--blueberry);filter:saturate(calc(.4 + 1.6*var(--berry)))}
+body:not([data-light=sun]) h1 .berry{color:#b7a6ff}
+h2{font-size:clamp(24px,6vw,36px);margin:.1em 0 .4em}.era{letter-spacing:.3em;text-transform:uppercase;font-size:12px}
+p,li{font-size:18px;line-height:1.6}.small{font-size:15px;opacity:.88}
+.lede{font-size:clamp(19px,4.6vw,24px);font-style:italic}
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:12px;margin:16px 0}
+.card{min-height:150px;border-radius:18px;border:1px solid rgba(201,123,74,.65);color:inherit;font:inherit;text-align:left;cursor:pointer;padding:16px;position:relative;overflow:hidden;
+background:linear-gradient(155deg,rgba(126,240,212,.28),rgba(59,47,143,calc(.14 + .4*var(--berry))) 62%,rgba(201,123,74,.3));backdrop-filter:blur(10px);transition:transform .25s,box-shadow .25s}
+.card .glyph{font-size:38px;display:block;line-height:1.1}.card b{font-size:20px;display:block;margin:6px 0 2px}
+.card .inst{letter-spacing:.18em;text-transform:uppercase;font-size:12px}.card .note{font-size:14px;opacity:.88;display:block;margin-top:8px;line-height:1.45}
+.card[aria-pressed=true]{outline:3px solid currentColor;outline-offset:-3px}
+.card.lit{box-shadow:0 0 calc(14px + 46px*var(--glow)) rgba(34,211,238,.85);transform:translateY(-3px)}
+.card.lit::after{content:"♪ playing";position:absolute;top:10px;right:12px;font-size:13px;letter-spacing:.12em}
+.strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+@media(min-width:640px){.strip{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.frame{position:relative;min-height:168px;border-radius:14px;border:2px dashed rgba(59,47,143,.7);color:inherit;font:inherit;cursor:pointer;padding:12px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;overflow:hidden;text-align:center;
+background:linear-gradient(160deg,rgba(126,240,212,.3),rgba(59,47,143,calc(.12 + .45*var(--berry)))),rgba(255,255,255,.35)}
+body:not([data-light=sun]) .frame{background:linear-gradient(160deg,rgba(34,211,238,.18),rgba(59,47,143,calc(.2 + .45*var(--berry))))}
+.frame .glyph{font-size:40px;line-height:1}.frame .who{font-size:14px;line-height:1.3;overflow-wrap:anywhere}
+.frame .expr{font-size:24px;line-height:1}.frame .pose{font-size:13px;font-style:italic;opacity:.9}
+.frame.filled{border-style:solid;box-shadow:0 0 calc(8px + 30px*var(--glow)) rgba(163,230,53,.55)}
+.frame .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.frame.flash .flash{animation:flash .45s ease-out}@keyframes flash{0%{opacity:.95}100%{opacity:0}}
+.btn{min-height:44px;border-radius:999px;border:1px solid currentColor;background:rgba(255,255,255,.45);color:inherit;font:inherit;padding:9px 18px;cursor:pointer}
+body:not([data-light=sun]) .btn{background:rgba(255,255,255,.08)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.knobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px;margin:18px 0 6px}
+@media(min-width:760px){.knobs{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.knobwrap{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.knob{width:72px;height:72px;max-width:22vw;aspect-ratio:1;border-radius:50%;cursor:ns-resize;touch-action:none;position:relative;flex:none;
+background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.85),rgba(126,240,212,.35) 42%,rgba(59,47,143,calc(.35 + .5*var(--berry))) 78%,rgba(20,16,50,.9));
+border:2px solid rgba(201,123,74,.9);box-shadow:0 6px 18px rgba(0,0,0,.3),0 0 calc(6px + 26px*var(--glow)) rgba(34,211,238,.6)}
+.knob:focus-visible{outline:3px solid var(--chart);outline-offset:3px}
+.knob .ptr{position:absolute;inset:0;transform:rotate(var(--rot,0deg))}
+.knob .ptr::before{content:"";position:absolute;left:calc(50% - 3px);top:5px;width:6px;height:22px;border-radius:3px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.45)}
+.knobwrap label{font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.knobwrap output{font-size:15px;font-variant-numeric:tabular-nums;border:1px solid currentColor;border-radius:999px;padding:2px 10px;min-width:64px}
+.ticks{font-size:11px;letter-spacing:.2em;opacity:.75}
+.script{list-style:none;padding:0}.script li{margin:10px 0}.script b{letter-spacing:.06em}
+.rail{display:flex;flex-wrap:wrap;gap:8px}.rail a{color:inherit;border:1px solid currentColor;border-radius:999px;padding:10px 16px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:480px){.glass{padding:20px 16px}.card{min-height:132px}.frame{min-height:150px}}
+@media(forced-colors:active){
+ .glass,.card,.frame,.btn,.rail a,.knobwrap output{border:1px solid CanvasText;background:Canvas;color:CanvasText;forced-color-adjust:none}
+ .card[aria-pressed=true],.frame.filled,nav button[aria-pressed=true]{background:Highlight;color:HighlightText;outline:3px solid Highlight}
+ .card.lit{outline:4px double Highlight}
+ .knob{background:Canvas;border:3px solid CanvasText}.knob .ptr::before{background:Highlight;box-shadow:none}
+ .knob:focus-visible{outline:3px solid Highlight}h1 .berry{color:CanvasText;filter:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.card.lit{transform:none}}
+</style></head><body data-light="sun">
+<div class="layer" id="d"><div class="sb-washes"></div></div><div class="layer" id="u"><div class="hmp-gridfloor"></div></div><div class="layer" id="n"><canvas class="df-world"></canvas></div>
+<canvas id="sky" aria-label="Tap sky to seed an origami lantern glider"></canvas>
+<nav><button data-l="sun" aria-pressed="true" aria-label="Daylight, Storeybrook">☀</button><button data-l="dusk" aria-pressed="false" aria-label="Dusk, Hypermetapunk">◐</button><button data-l="night" aria-pressed="false" aria-label="Night, Depthfield">☾</button><button id="fs" title="Fullscreen (F)" aria-label="Fullscreen">⛶</button><button id="hush" title="Hush (Esc)" aria-label="Hush">♡</button></nav>
+<main>
+<section class="glass"><div class="era">saelion · blue hour · staged</div>
+<h1>Speckle &amp; the<br><span class="berry">Blueberry Bonnie</span> Twins</h1>
+<p class="lede">Blue hour. Low light, four chairs, nobody in a hurry. Speckle lifts the saxophone, the twins take their places either side of the frame, and the tie guy settles at the keys like he owns the last chord.</p>
+<p>Adult, elegant, entirely sure of itself — silk and copper, mint on lapis, a look held half a beat longer than polite. Tap a card to hear them. Then step into the booth.</p>
+<p class="small">Bonnie twins and tie guy — as heard, name-only. No biography invented, none needed; the instruments do the talking.</p>
+<p id="say" aria-live="polite">☀ daylight. Choose who plays first.</p></section>
+
+<section class="glass" id="castSection"><h2>♪ The four</h2>
+<p class="small">Tap a card — a short phrase, synthesized live, and that face is next in the booth.</p>
+<div class="cast" id="cast" role="group" aria-label="Cast, each with an instrument"></div></section>
+
+<section class="glass" id="booth"><h2>▦ Photo booth</h2>
+<p class="small">Four frames. Tap to shoot — flash, shutter, no retakes promised. Tap a filled frame again to cycle expression and pose.</p>
+<div class="strip" id="strip"></div>
+<div class="row"><p id="boothCount" aria-live="polite">Strip: 0 / 4</p><button class="btn" id="retake">↺ retake strip</button></div></section>
+
+<section class="glass" id="knobSection"><h2>◎ Six knobs</h2>
+<p class="small">Drag up or down, or focus a knob and use arrow keys. Every knob moves something you can see or hear — then tap a card or shoot a frame and feel it.</p>
+<div class="knobs" id="knobs"></div>
+<p id="knobSay" aria-live="polite" class="small">tempo 96 · glow 55 · swing 20 · decay 45 · lanterns 40 · blueberry 65</p></section>
+
+<section class="glass" id="script"><h2>✎ Blue-hour script</h2>
+<ul class="script">
+<li><b>SPECKLE 🎷</b> — Blonde, unbothered, first note low. “Again, slower.”</li>
+<li><b>BONNIE TWIN ONE 🎻</b> — [name as heard] Bow up. A smile that knows.</li>
+<li><b>BONNIE TWIN TWO 🎺</b> — [name as heard] Trumpet answers, bright as chartreuse.</li>
+<li><b>TIE GUY 🎹</b> — [name as heard] Tie straight, chords crooked in exactly the right way.</li>
+<li><b>ALL FOUR ▦</b> — Curtain. Flash. Four frames, held gaze, blueberry dark.</li>
+</ul>
+<p class="small">Tap the sky anywhere to seed origami lantern fireflies — Conway gliders, folded light.</p></section>
+
+<section class="glass"><h2>◎ Glue rail</h2>
+<div class="rail">
+<a href="https://stevoblevo.github.io/hub/">◎ hub</a>
+<a href="https://stevoblevo.github.io/rain-fun/">☂ rain fun</a>
+<a href="https://stevoblevo.github.io/misty-table/">misty table</a>
+<a href="https://stevoblevo.github.io/just-ask-marcy-jam/">♪ Marcy jam</a>
+<a href="https://saelion.co/">saelion.co</a>
+</div>
+<p class="small">This page is staged, not live. Proposed door: stevoblevo.github.io/speckle-bonnie-twins/ — opens on Steven's go.</p></section>
+</main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const forced=matchMedia('(forced-colors: active)');
+/* six knobs state */
+const K={tempo:96,glow:55,swing:20,decay:45,lanterns:40,blueberry:65};
+let ac,master,delayFb;
+const KNOBS=[
+ ['tempo','tempo',60,140,v=>v+' bpm'],
+ ['glow','glow',0,100,v=>v+'%'],
+ ['swing','swing',0,60,v=>v+'%'],
+ ['decay','decay',0,100,v=>v+'%'],
+ ['lanterns','lanterns',0,100,v=>v+'%'],
+ ['blueberry','blueberry',0,100,v=>v+'%']];
+function applyKnobs(){
+ document.documentElement.style.setProperty('--glow',(K.glow/100).toFixed(2));
+ document.documentElement.style.setProperty('--berry',(K.blueberry/100).toFixed(2));
+ $('#knobSay').textContent='tempo '+K.tempo+' · glow '+K.glow+' · swing '+K.swing+' · decay '+K.decay+' · lanterns '+K.lanterns+' · blueberry '+K.blueberry;
+ if(delayFb)delayFb.gain.value=.08+.55*(K.decay/100);
+}
+const knobEls={};
+KNOBS.forEach(([id,label,min,max,fmt])=>{
+ const wrap=document.createElement('div');wrap.className='knobwrap';
+ wrap.innerHTML='<div class="knob" role="slider" tabindex="0" id="knob-'+id+'" aria-label="'+label+' knob" aria-valuemin="'+min+'" aria-valuemax="'+max+'" aria-valuenow="'+K[id]+'" aria-valuetext="'+fmt(K[id])+'"><span class="ptr"></span></div>'
+  +'<label for="knob-'+id+'">'+label+'</label><output id="out-'+id+'">'+fmt(K[id])+'</output><span class="ticks" aria-hidden="true">· | ·</span>';
+ $('#knobs').append(wrap);
+ const el=wrap.querySelector('.knob'),out=wrap.querySelector('output');
+ function set(v,announce){v=Math.max(min,Math.min(max,Math.round(v)));K[id]=v;
+  el.setAttribute('aria-valuenow',v);el.setAttribute('aria-valuetext',fmt(v));out.textContent=fmt(v);
+  el.style.setProperty('--rot',(-135+270*(v-min)/(max-min))+'deg');applyKnobs();
+  if(announce)$('#say').textContent='◎ '+label+' '+fmt(v);}
+ knobEls[id]={el,set};set(K[id],false);
+ let drag=null;
+ el.addEventListener('pointerdown',e=>{drag={y:e.clientY,v:K[id]};el.setPointerCapture(e.pointerId);e.preventDefault()});
+ el.addEventListener('pointermove',e=>{if(drag)set(drag.v+(drag.y-e.clientY)*(max-min)/140,true)});
+ el.addEventListener('pointerup',()=>{drag=null;tone(660,.35)});
+ el.addEventListener('pointercancel',()=>drag=null);
+ el.addEventListener('keydown',e=>{const step=(max-min)/20;let v=null;
+  if(e.key==='ArrowUp'||e.key==='ArrowRight')v=K[id]+step;
+  else if(e.key==='ArrowDown'||e.key==='ArrowLeft')v=K[id]-step;
+  else if(e.key==='PageUp')v=K[id]+step*4;else if(e.key==='PageDown')v=K[id]-step*4;
+  else if(e.key==='Home')v=min;else if(e.key==='End')v=max;
+  if(v!==null){e.preventDefault();set(v,true)}});
+});
+/* audio: synthesized only, decay = feedback delay */
+function audio(){try{if(!ac){ac=new(window.AudioContext||webkitAudioContext)();
+ master=ac.createGain();master.gain.value=.9;master.connect(ac.destination);
+ const dl=ac.createDelay(1);dl.delayTime.value=.28;delayFb=ac.createGain();
+ delayFb.gain.value=.08+.55*(K.decay/100);
+ const wet=ac.createGain();wet.gain.value=.35;
+ master.connect(dl);dl.connect(delayFb);delayFb.connect(dl);dl.connect(wet);wet.connect(ac.destination);}
+ if(ac.state==='suspended')ac.resume();return true}catch(e){return false}}
+function note(f,when,dur,type,cut,attack,peak){
+ const o=ac.createOscillator(),g=ac.createGain(),fl=ac.createBiquadFilter();
+ o.type=type;o.frequency.value=f;fl.type='lowpass';fl.frequency.value=cut;
+ const vib=ac.createOscillator(),vg=ac.createGain();vib.frequency.value=5.2;
+ vg.gain.setValueAtTime(0,when);vg.gain.linearRampToValueAtTime(f*.006,when+Math.min(.35,dur));
+ vib.connect(vg);vg.connect(o.frequency);
+ g.gain.setValueAtTime(0,when);g.gain.linearRampToValueAtTime(peak,when+attack);
+ g.gain.exponentialRampToValueAtTime(.001,when+dur);
+ o.connect(fl);fl.connect(g);g.connect(master);
+ o.start(when);vib.start(when);o.stop(when+dur+.1);vib.stop(when+dur+.1);}
+function tone(f,d=.6){if(!audio())return;note(f,ac.currentTime,d*(0.6+K.decay/60),'triangle',2400,.01,.14)}
+function shutter(){if(!audio())return;const t=ac.currentTime;
+ const n=ac.createBuffer(1,ac.sampleRate*.12,ac.sampleRate),ch=n.getChannelData(0);
+ for(let i=0;i<ch.length;i++)ch[i]=(Math.random()*2-1)*(1-i/ch.length);
+ const s=ac.createBufferSource();s.buffer=n;const f=ac.createBiquadFilter();
+ f.type='highpass';f.frequency.value=1800;const g=ac.createGain();g.gain.value=.5;
+ s.connect(f);f.connect(g);g.connect(master);s.start();
+ note(2400,t,.09,'square',5000,.002,.07);note(820,t+.07,.1,'square',4000,.002,.06);}
+/* cast: Bonnie twins + tie guy name-only as heard, no biography */
+const CAST=[
+ {glyph:'🎷',name:'Speckle',inst:'saxophone',note:'Blonde, low light, first note held.',type:'sawtooth',cut:1100,attack:.07,peak:.16,phrase:[233.08,293.66,349.23,466.16]},
+ {glyph:'🎻',name:'Bonnie twin one',inst:'violin',note:'As heard, name-only. Bow up, gaze steady.',type:'sawtooth',cut:2600,attack:.16,peak:.11,phrase:[440,554.37,659.25,880]},
+ {glyph:'🎺',name:'Bonnie twin two',inst:'trumpet',note:'As heard, name-only. Bright answer, chartreuse edge.',type:'square',cut:3200,attack:.03,peak:.09,phrase:[466.16,587.33,698.46,932.33]},
+ {glyph:'🎹',name:'Tie Guy',inst:'piano / keyboard',note:'As heard, name-only. Tie straight, chords crooked right.',type:'triangle',cut:3600,attack:.005,peak:.18,phrase:[174.61,220,261.63,349.23]}];
+let sel=0;const cards=[];
+function playPhrase(i){if(!audio())return;const c=CAST[i],beat=60/K.tempo,t0=ac.currentTime+.03;
+ c.phrase.forEach((f,n)=>{const swing=(n%2)?(K.swing/100)*beat*.5:0;
+  note(f,t0+n*beat*.62+swing,(0.55+K.decay/55)*beat*1.4,c.type,c.cut,c.attack,c.peak);
+  if(c.name==='Tie Guy')note(f*2,t0+n*beat*.62+swing,.5,'sine',4000,.004,.05);});
+ cards.forEach((el,j)=>el.classList.toggle('lit',j===i));
+ clearTimeout(playPhrase._t);playPhrase._t=setTimeout(()=>cards[i].classList.remove('lit'),beat*2600);}
+CAST.forEach((c,i)=>{const b=document.createElement('button');b.className='card';b.id='card-'+i;
+ b.setAttribute('aria-pressed',i===0);
+ b.setAttribute('aria-label',c.name+', '+c.inst+'. Tap to hear a phrase.');
+ b.innerHTML='<span class="glyph" aria-hidden="true">'+c.glyph+'</span><b>'+c.name+'</b><span class="inst">'+c.inst+'</span><span class="note">'+c.note+'</span>';
+ b.onclick=()=>{sel=i;cards.forEach((x,j)=>x.setAttribute('aria-pressed',j===i));
+  $('#say').textContent=c.glyph+' '+c.name+' — '+c.inst+', at tempo '+K.tempo+'. Next booth frame is theirs.';
+  playPhrase(i);seedSky(innerWidth*(.2+.2*i),innerHeight*.28)};
+ $('#cast').append(b);cards.push(b)});
+/* photo booth */
+const POSES=[['◡','chin up, easy smile'],['⌒','shoulder turn, held gaze'],['◎','straight to lens, unbothered'],['♡','laugh caught mid-note'],['◠','profile, blueberry dark']];
+let filled=0;const frames=[];
+for(let i=0;i<4;i++){const b=document.createElement('button');b.className='frame';
+ b.dataset.expr=0;b.dataset.filled='0';
+ b.setAttribute('aria-label','Booth frame '+(i+1)+', empty. Tap to shoot.');
+ b.innerHTML='<span class="flash"></span><span class="glyph">◌</span><span class="expr">·</span><span class="who">tap · frame '+(i+1)+'</span><span class="pose">curtain waiting</span>';
+ b.onclick=()=>{shutter();b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash');
+  if(b.dataset.filled!=='1'){const c=CAST[sel];b.dataset.filled='1';b.dataset.who=c.name;filled++;
+   b.querySelector('.glyph').textContent=c.glyph;b.querySelector('.who').textContent=c.name+' · '+c.inst;
+   b.classList.add('filled');playPhrase(sel);
+   sel=(sel+1)%CAST.length;cards.forEach((x,j)=>x.setAttribute('aria-pressed',j===sel));}
+  else{const e=(+b.dataset.expr+1)%POSES.length;b.dataset.expr=e;}
+  const e=+b.dataset.expr;
+  b.querySelector('.expr').textContent=POSES[e][0];b.querySelector('.pose').textContent=POSES[e][1];
+  b.setAttribute('aria-label','Booth frame '+(i+1)+': '+b.dataset.who+', '+POSES[e][1]+'. Tap to cycle expression and pose.');
+  $('#boothCount').textContent='Strip: '+filled+' / 4'+(filled===4?' — full strip. Hold that look. ♡':'');
+  $('#say').textContent=filled===4?'Four frames. Everybody in, nobody blinking. ♡':'Frame '+(i+1)+' shot — '+filled+' of 4.';
+  seedSky(innerWidth*(.2+.2*i),innerHeight*.3)};
+ $('#strip').append(b);frames.push(b)}
+$('#retake').onclick=()=>{filled=0;frames.forEach((b,i)=>{b.dataset.filled='0';b.dataset.expr=0;delete b.dataset.who;
+ b.classList.remove('filled');b.querySelector('.glyph').textContent='◌';b.querySelector('.expr').textContent='·';
+ b.querySelector('.who').textContent='tap · frame '+(i+1);b.querySelector('.pose').textContent='curtain waiting';
+ b.setAttribute('aria-label','Booth frame '+(i+1)+', empty. Tap to shoot.')});
+ $('#boothCount').textContent='Strip: 0 / 4';$('#say').textContent='Fresh strip. Curtain again, slower.';tone(330,.6)};
+/* lights, fullscreen, hush */
+const LIGHTS=['sun','dusk','night'];
+function setLight(l){document.body.dataset.light=l;
+ $$('nav [data-l]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===l));
+ try{localStorage.setItem('speckle-light',l)}catch(e){}
+ $('#say').textContent=(l==='sun'?'☀ daylight':l==='dusk'?'◐ dusk':'☾ night')+' — '+(l==='sun'?'Storeybrook paper':l==='dusk'?'Hypermetapunk chrome':'Depthfield deep')+'.';}
+$$('nav [data-l]').forEach(b=>b.onclick=()=>{setLight(b.dataset.l);tone(440,.4)});
+try{const saved=localStorage.getItem('speckle-light');if(LIGHTS.includes(saved))setLight(saved)}catch(e){}
+$('#fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+$('#hush').onclick=()=>{if(ac){ac.close();ac=null;master=null;delayFb=null}$('#say').textContent='hush — blue hour holds ♡'};
+addEventListener('keydown',e=>{
+ if(e.key==='Escape'){$('#hush').click();return}
+ if(/INPUT|TEXTAREA/.test(e.target.tagName)||e.target.classList.contains('knob'))return;
+ if(e.key.toLowerCase()==='f')$('#fs').click();
+ if(e.key==='['||e.key===']'){const i=LIGHTS.indexOf(document.body.dataset.light);
+  setLight(LIGHTS[(i+(e.key===']'?1:2))%3])}});
+/* Conway glider origami lantern fireflies */
+const cv=$('#sky'),cx=cv.getContext('2d');let W,H,cells=new Set();const S=18;
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;drawSky()}size();addEventListener('resize',size);
+function seedSky(x,y){const gx=Math.floor((x||W/2)/S),gy=Math.floor((y||H/3)/S);
+ const n=1+Math.round(K.lanterns/25);
+ for(let k=0;k<n;k++){const ox=gx+k*4,oy=gy+(k%2)*3;
+  [[0,1],[1,2],[2,0],[2,1],[2,2]].forEach(([a,b])=>cells.add((ox+a)+','+(oy+b)))}
+ drawSky()}
+function drawSky(){if(!cx)return;cx.clearRect(0,0,W,H);
+ cx.fillStyle=forced.matches?'Highlight':'rgba(255,196,96,'+(.35+.6*(K.glow/100)).toFixed(2)+')';
+ cells.forEach(k=>{const[x,y]=k.split(',').map(Number);cx.beginPath();
+  cx.moveTo(x*S,y*S+S);cx.lineTo(x*S+S/2,y*S);cx.lineTo(x*S+S,y*S+S);cx.closePath();cx.fill()})}
+seedSky();seedSky(W*.7,H*.25);
+cv.onclick=e=>{seedSky(e.clientX,e.clientY);tone(659.25,.6);
+ $('#say').textContent='⌂ lantern glider seeded — density '+K.lanterns+'%.'};
+let lastStep=0;
+function stepSky(ts){requestAnimationFrame(stepSky);if(reduced)return;
+ const interval=420-(K.tempo-60)*3.2; /* tempo knob drives the fireflies */
+ if(ts-lastStep<interval)return;lastStep=ts;
+ const n=new Map();cells.forEach(k=>{const[x,y]=k.split(',').map(Number);
+  for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){if(!a&&!b)continue;
+   const q=(x+a)+','+(y+b);n.set(q,(n.get(q)||0)+1)}});
+ const next=new Set();n.forEach((c,k)=>{if(c===3||(c===2&&cells.has(k)))next.add(k)});
+ cells=next;if(!cells.size)seedSky();drawSky()}
+requestAnimationFrame(stepSky);
+applyKnobs();
+</script></body></html>

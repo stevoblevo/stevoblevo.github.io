@@ -1,0 +1,238 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Saelion Booth · Pocket Packed</title><meta name="description" content="Saelion Booth, pocket packed: a four-frame booth strip, pack-the-pocket, pocket packet and hay pocket as heard, lapis canvas loop, script and table-read note. Staged.">
+<link rel="canonical" href="https://stevoblevo.github.io/saelion-booth/">
+<!-- Steven 2026-12-18: Saelion Booth pocket packed, Deer Bierkowski as heard unpinned name-only, script, table read, mini games, lapis GIF-like canvas. Addendum: pocket packet, hay pocket as heard unpinned name-only, picture awaited (empty frame, no faked picture). Real kits Storeybrook 1.5.1/Hypermetapunk 0.5.2/Depthfield 2.5.1. Staged, NOT published. -->
+<link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/bundle.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/bundle.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/bundle.css">
+<style>*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;overflow-x:hidden;transition:.6s}
+body[data-light=sun]{background:#eef6f0;color:#1d2b26}body[data-light=dusk]{background:#1d1430;color:#f2e9ff}body[data-light=night]{background:#071018;color:#dff4ff}
+.layer{position:fixed;inset:0;pointer-events:none;opacity:0;transition:.8s}body[data-light=sun] #d,body[data-light=dusk] #u,body[data-light=night] #n{opacity:1}
+#d .sb-washes{position:absolute;inset:0}#u .hmp-gridfloor{position:absolute;left:0;right:0;bottom:0;height:38%}#n canvas.df-world{position:absolute;inset:0;width:100%;height:100%}
+#sky{position:fixed;inset:0;cursor:pointer;z-index:1}
+nav{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:9;display:flex;gap:2px;background:rgba(10,30,34,.68);backdrop-filter:blur(14px);border-radius:999px;padding:5px}
+nav button{min-width:44px;min-height:44px;border:0;background:transparent;color:#fff;font-size:18px;border-radius:999px;cursor:pointer}nav button[aria-pressed=true]{background:rgba(120,240,220,.45)}
+main{position:relative;z-index:2;max-width:880px;margin:auto;padding:84px 18px 72px;pointer-events:none}main a,main button,main canvas{pointer-events:auto}
+.glass{background:rgba(255,255,255,.6);border:1px solid rgba(40,140,130,.45);backdrop-filter:blur(16px);border-radius:20px;padding:26px;margin:20px 0}
+body:not([data-light=sun]) .glass{background:rgba(180,240,255,.1)}
+h1{font-size:clamp(42px,11vw,84px);line-height:.95;margin:.1em 0}h2{font-size:clamp(24px,6vw,36px);margin:.1em 0 .4em}
+.era{letter-spacing:.3em;text-transform:uppercase;font-size:12px}p,li{font-size:18px;line-height:1.6}.small{font-size:15px;opacity:.85}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{min-height:44px;border-radius:999px;border:1px solid currentColor;background:rgba(255,255,255,.45);color:inherit;font:inherit;font-size:15px;padding:8px 14px;cursor:pointer}
+body:not([data-light=sun]) .chip{background:rgba(255,255,255,.08)}
+.chip[aria-pressed=true]{outline:3px solid currentColor;background:rgba(38,64,190,.28)}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.frame{position:relative;min-height:150px;border-radius:14px;border:2px dashed rgba(38,64,190,.65);background:linear-gradient(160deg,rgba(38,64,190,.16),rgba(255,210,120,.22));color:inherit;font:inherit;cursor:pointer;padding:10px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;overflow:hidden}
+.frame .glyph{font-size:38px;line-height:1}.frame .who{font-size:13px;line-height:1.25;overflow-wrap:anywhere}.frame .expr{font-size:22px;line-height:1}
+.frame.filled{border-style:solid;background:linear-gradient(160deg,rgba(38,64,190,.34),rgba(255,210,120,.38))}
+.frame .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.frame.flash .flash{animation:flash .45s ease-out}
+@keyframes flash{0%{opacity:.95}100%{opacity:0}}
+.btn{min-height:44px;border-radius:999px;border:1px solid currentColor;background:rgba(255,255,255,.45);color:inherit;font:inherit;padding:9px 18px;cursor:pointer}
+body:not([data-light=sun]) .btn{background:rgba(255,255,255,.08)}
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:12px;margin:14px 0}
+.item{min-height:104px;border-radius:16px;border:1px solid rgba(40,140,130,.55);background:rgba(255,255,255,.5);color:inherit;font:inherit;cursor:pointer;padding:14px}
+body:not([data-light=sun]) .item{background:rgba(255,255,255,.08)}
+.item b{font-size:30px;display:block}.item[aria-pressed=true]{outline:3px solid currentColor;background:rgba(38,64,190,.26)}
+#pocket{border:2px solid currentColor;border-top:0;border-radius:0 0 90px 90px/0 0 60px 60px;min-height:92px;display:grid;place-items:center;font-size:30px;letter-spacing:.25em;padding:16px 10px;background:rgba(38,64,190,.14);text-align:center;overflow-wrap:anywhere}
+.packet{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px;align-items:stretch}
+.packet-card{border-radius:16px;border:1px solid rgba(160,120,40,.7);padding:20px;color:#2b2110;
+background:repeating-linear-gradient(97deg,rgba(212,170,70,.55) 0 3px,rgba(240,214,140,.55) 3px 7px,rgba(190,145,55,.5) 7px 9px),linear-gradient(160deg,#f4e3ae,#e2c87e)}
+.packet-card .flap{border-bottom:2px dashed rgba(90,65,20,.6);padding-bottom:10px;margin-bottom:12px;font-size:30px}
+body:not([data-light=sun]) .packet-card{color:#241a08}
+.awaited{border:3px dashed rgba(38,64,190,.75);border-radius:16px;min-height:220px;display:grid;place-items:center;text-align:center;padding:22px;background:rgba(38,64,190,.08)}
+.awaited .glyph{font-size:52px;display:block}
+#lapis{width:100%;height:auto;display:block;border-radius:16px;border:2px solid rgba(212,175,55,.8);cursor:pointer;background:#16286e}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.script{list-style:none;padding:0}.script li{margin:10px 0}.script b{letter-spacing:.06em}
+.rail{display:flex;flex-wrap:wrap;gap:8px}.rail a{color:inherit;border:1px solid currentColor;border-radius:999px;padding:10px 16px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:480px){.glass{padding:20px 16px}.frame{min-height:128px}.frame .glyph{font-size:30px}}
+@media(forced-colors:active){.chip[aria-pressed=true],.item[aria-pressed=true],nav button[aria-pressed=true]{background:Highlight;color:HighlightText;outline:3px solid Highlight}.frame.filled{outline:3px solid Highlight}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body data-light="sun">
+<div class="layer" id="d"><div class="sb-washes"></div></div><div class="layer" id="u"><div class="hmp-gridfloor"></div></div><div class="layer" id="n"><canvas class="df-world"></canvas></div>
+<canvas id="sky" aria-label="Tap sky to seed origami lantern"></canvas>
+<nav><button data-l="sun" aria-pressed="true" aria-label="Daylight">☀</button><button data-l="dusk" aria-pressed="false" aria-label="Dusk">◐</button><button data-l="night" aria-pressed="false" aria-label="Night">☾</button><button id="fs" title="Fullscreen" aria-label="Fullscreen">⛶</button><button id="hush" title="Hush" aria-label="Hush">♡</button></nav>
+<main>
+<section class="glass"><div class="era">saelion booth · pocket packed · staged</div><h1>Saelion<br>Booth</h1>
+<p>Everybody in. Pocket packed, curtain half-drawn, four frames and no retakes promised. The Gen&nbsp;4 booth cast, shoulder to shoulder — tap a name, tap a frame, hear the shutter.</p>
+<div class="chips" id="cast" role="group" aria-label="Booth cast"></div>
+<p class="small">Deer Bierkowski — as heard, unpinned, name-only in the frame. Hay pocket and pocket packet below, as heard. Picture awaited — the empty frame is honest until a picture arrives.</p>
+<p id="say" aria-live="polite">☀ daylight in the booth. Pick a face, tap a frame.</p></section>
+
+<section class="glass" id="booth"><h2>▦ Four-frame strip</h2>
+<p class="small">Tap a frame to shoot it. Tap a filled frame again to cycle its expression. Fill all four.</p>
+<div class="strip" id="strip"></div>
+<div class="row"><p id="boothCount" aria-live="polite">Strip: 0 / 4</p><button class="btn" id="retake">↺ retake strip</button></div></section>
+
+<section class="glass" id="pocketGame"><h2>◡ Pack the pocket</h2>
+<p class="small">Five things, one pocket. Tap each thing in — tap again to take it out.</p>
+<div class="items" id="items"></div>
+<div id="pocket" aria-label="Pocket contents">· pocket ·</div>
+<p id="pocketCount" aria-live="polite">Pocket: 0 / 5</p></section>
+
+<section class="glass" id="packetSection"><h2>✉ Pocket packet · hay pocket</h2>
+<p class="small">Pocket packet, hay pocket — as heard, unpinned, name-only. A packet for the pocket, straw-gold, waiting on its picture.</p>
+<div class="packet">
+<div class="packet-card"><div class="flap">✉ ∿∿∿</div>
+<p><b>pocket packet</b><br>hay pocket <span class="small">(as heard)</span></p>
+<p class="small">Folded, straw-gold, pocket-sized. Nothing claimed inside until it opens.</p>
+<button class="btn" id="packetBtn" aria-pressed="false">✉ sealed — tap to open</button>
+<p id="packetSay" aria-live="polite">sealed</p></div>
+<div class="awaited" id="pictureAwaited" role="img" aria-label="Empty frame: picture awaited"><div><span class="glyph">▢</span><b>picture awaited</b><br><span class="small">empty frame — no picture received yet,<br>none faked here</span></div></div>
+</div></section>
+
+<section class="glass" id="lapisSection"><h2>◆ Lapis loop</h2>
+<p class="small">Lapis-blue, gold-flecked, looping — a GIF-like <b>canvas animation</b>, drawn live. Not a GIF file. Tap the lapis to seed a lantern.</p>
+<canvas id="lapis" width="640" height="360" aria-label="Animated lapis canvas. Tap to seed a lantern."></canvas>
+<div class="row"><button class="btn" id="lapisToggle" aria-pressed="true">⏸ pause loop</button>
+<p id="lapisFrame" aria-live="off">frame 0 · loop 48</p><p id="lapisSeeds">lanterns seeded: 0</p></div></section>
+
+<section class="glass" id="script"><h2>✎ Booth script</h2>
+<ul class="script">
+<li><b>SAELION ◎</b> — Curtain. Everybody breathe. Pocket packed?</li>
+<li><b>LyNDA ◐</b> — Packed. Lantern, ticket, peach. Count it twice, shoot once.</li>
+<li><b>LIVLOCH ◆</b> — Four frames. I take the light; the light behaves.</li>
+<li><b>JENS ⇄</b> — Between one face and the next, I translate the grin.</li>
+<li><b>SUDA ♡ + white tiger</b> — We fit. We always fit. Mind the whiskers.</li>
+<li><b>PAGE WASSERMAN ✎</b> — Frame one for the record, frame four for the truth.</li>
+<li><b>AINSLEY ⌒</b> — Then smile like the pocket is already full.</li>
+<li><b>[DEER BIERKOWSKI — name as heard, unpinned, in the frame]</b></li>
+<li><b>SAELION ◎</b> — Shutter. Hay pocket, pocket packet — picture awaited, and loved anyway.</li>
+</ul></section>
+
+<section class="glass" id="episodes"><h2>✎ Sherman · three episodes</h2>
+<p class="small">Sherman the painter leads — name-only, no biography claimed. “Mormon 14” kept as heard, unpinned. Fourteen is our lantern count here.</p>
+<div class="items" id="lanterns" aria-label="Fourteen lanterns"></div>
+<p id="lanternCount" aria-live="polite">Lanterns: 0 / 14</p>
+<ul class="script">
+<li><b>Ⅰ Fourteen Lanterns</b> — Sherman enters the booth and paints the first frame.</li>
+<li><b>Ⅱ Hey Yellow</b> — cyan, mellow fall; watermelon now, strawberry banana next; crooked at twenty-two degrees.</li>
+<li><b>Ⅲ Fourteenth Frame</b> — the strip completes, everything in its place, picture still awaited.</li>
+</ul></section>
+
+<section class="glass" id="tableRead"><h2>♪ Table reads</h2>
+<p>♡ Booth table read plus three Sherman episodes — <b>staged / private</b>. Audio is produced separately; this door opens when Steven says. No link faked here.</p></section>
+
+<section class="glass"><h2>◎ Glue rail</h2>
+<div class="rail">
+<a href="https://stevoblevo.github.io/hub/">◎ hub</a>
+<a href="https://stevoblevo.github.io/am/">AM · Ask Marcy</a>
+<a href="https://stevoblevo.github.io/just-ask-marcy-jam/">♪ Marcy jam</a>
+<a href="https://stevoblevo.github.io/misty-table/">misty table</a>
+<a href="https://stevoblevo.github.io/rain-fun/">☂ rain fun</a>
+<a href="https://saelion.co/">saelion.co</a>
+</div></section></main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];let ac;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tone(f,d=.9){try{ac=ac||new(window.AudioContext||webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+let o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;
+g.gain.setValueAtTime(.15,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);
+o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d+.1)}catch(e){}}
+function shutter(){try{ac=ac||new(window.AudioContext||webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+let n=ac.createBuffer(1,ac.sampleRate*.12,ac.sampleRate),ch=n.getChannelData(0);
+for(let i=0;i<ch.length;i++)ch[i]=(Math.random()*2-1)*(1-i/ch.length);
+let s=ac.createBufferSource();s.buffer=n;let f=ac.createBiquadFilter();f.type='highpass';f.frequency.value=1800;
+let g=ac.createGain();g.gain.value=.5;s.connect(f).connect(g).connect(ac.destination);s.start();
+let o=ac.createOscillator(),g2=ac.createGain();o.type='square';o.frequency.setValueAtTime(2400,ac.currentTime);
+o.frequency.exponentialRampToValueAtTime(700,ac.currentTime+.08);g2.gain.setValueAtTime(.12,ac.currentTime);
+g2.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.1);o.connect(g2).connect(ac.destination);o.start();o.stop(ac.currentTime+.12)}catch(e){}}
+/* cast + booth strip */
+const CAST=[["✎","Sherman the painter"],["◎","Saelion"],["◐","LyNDA"],["◆","Livloch"],["⇄","Jens"],["♡","Suda + white tiger"],["✎","Page Wasserman"],["⌒","Ainsley"],["▢","Deer Bierkowski"]];
+/* fourteen lanterns */
+let lit=0;for(let i=0;i<14;i++){let b=document.createElement('button');b.className='item';b.setAttribute('aria-pressed','false');
+b.setAttribute('aria-label','Lantern '+(i+1)+' of 14');b.innerHTML='<b>⌂</b>'+(i+1);
+b.onclick=()=>{let on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);lit+=on?1:-1;
+document.querySelector('#lanternCount').textContent='Lanterns: '+lit+' / 14'+(lit===14?' — fourteen lit, Sherman smiles ♡':'');
+tone(on?392+i*28:330,.6);if(on)seedSky()};document.querySelector('#lanterns').append(b)}
+const EXPR=["◡","◠","⌒","◎","♡"];let sel=0,filled=0;
+CAST.forEach(([g,n],i)=>{let b=document.createElement('button');b.className='chip';b.setAttribute('aria-pressed',i===0);
+b.textContent=g+' '+n;b.onclick=()=>{sel=i;$$('#cast .chip').forEach((x,j)=>x.setAttribute('aria-pressed',j===i));
+$('#say').textContent=g+' '+n+' — next frame is yours.';tone(392+i*55,.5)};$('#cast').append(b)});
+const frames=[];
+for(let i=0;i<4;i++){let b=document.createElement('button');b.className='frame';b.dataset.expr=0;b.dataset.filled='0';
+b.setAttribute('aria-label','Booth frame '+(i+1)+', empty. Tap to shoot.');
+b.innerHTML='<span class="flash"></span><span class="glyph">◌</span><span class="expr">·</span><span class="who">tap · frame '+(i+1)+'</span>';
+b.onclick=()=>{shutter();b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash');
+if(b.dataset.filled!=='1'){let[g,n]=CAST[sel];b.dataset.filled='1';filled++;
+b.querySelector('.glyph').textContent=g;b.querySelector('.who').textContent=n;
+b.classList.add('filled');b.setAttribute('aria-label','Booth frame '+(i+1)+': '+n+'. Tap to cycle expression.');
+sel=(sel+1)%CAST.length;$$('#cast .chip').forEach((x,j)=>x.setAttribute('aria-pressed',j===sel));}
+let e=(+b.dataset.expr+ (b.dataset.shot?1:0))%EXPR.length;b.dataset.expr=e;b.dataset.shot='1';
+b.querySelector('.expr').textContent=EXPR[e];
+$('#boothCount').textContent='Strip: '+filled+' / 4'+(filled===4?' — full strip, pocket packed ♡':'');
+$('#say').textContent=filled===4?'Four frames. Everybody in. ♡':'Frame '+(i+1)+' shot — '+filled+' of 4.';
+seedSky(innerWidth*(.2+.2*i),innerHeight*.3)};
+$('#strip').append(b);frames.push(b)}
+$('#retake').onclick=()=>{filled=0;frames.forEach((b,i)=>{b.dataset.filled='0';delete b.dataset.shot;b.dataset.expr=0;
+b.classList.remove('filled');b.querySelector('.glyph').textContent='◌';b.querySelector('.expr').textContent='·';
+b.querySelector('.who').textContent='tap · frame '+(i+1);
+b.setAttribute('aria-label','Booth frame '+(i+1)+', empty. Tap to shoot.')});
+$('#boothCount').textContent='Strip: 0 / 4';$('#say').textContent='Fresh strip. Curtain again.';tone(330,.6)};
+/* pack the pocket */
+const ITEMS=[["⌂","lantern"],["▭","ticket"],["●","peach"],["◎","macaron"],["○","white ball"]];let packed=0;
+ITEMS.forEach(([g,n],i)=>{let b=document.createElement('button');b.className='item';b.setAttribute('aria-pressed','false');
+b.innerHTML='<b>'+g+'</b>'+n;b.onclick=()=>{let on=b.getAttribute('aria-pressed')!=='true';
+b.setAttribute('aria-pressed',on);packed+=on?1:-1;
+let inside=$$('#items .item').filter(x=>x.getAttribute('aria-pressed')==='true')
+.map(x=>x.querySelector('b').textContent).join(' ');
+$('#pocket').textContent=inside||'· pocket ·';
+$('#pocketCount').textContent='Pocket: '+packed+' / 5'+(packed===5?' — pocket packed, booth-ready ♡':'');
+tone(on?523.25+i*65:330,.6);if(on)seedSky()};$('#items').append(b)});
+/* pocket packet / hay pocket */
+let packetOpen=false;
+$('#packetBtn').onclick=()=>{packetOpen=!packetOpen;let b=$('#packetBtn');
+b.setAttribute('aria-pressed',packetOpen);
+b.textContent=packetOpen?'✉ open — tap to seal':'✉ sealed — tap to open';
+$('#packetSay').textContent=packetOpen?'open — hay pocket, as heard · picture still awaited ▢':'sealed';
+tone(packetOpen?659.25:440,.7);if(packetOpen)seedSky()};
+/* lapis canvas loop (GIF-like, not a GIF) */
+const lc=$('#lapis'),lx=lc.getContext('2d');let lframe=0,lplaying=!reduced,lseeds=0,lastDraw=0;
+const flecks=Array.from({length:140},(_,i)=>({x:(i*197.3)%640,y:(i*113.7)%360,r:.8+(i%5)*.5,p:i}));
+const lanterns=Array.from({length:7},(_,i)=>({x:60+i*88,y:300-(i%3)*70,p:i*1.3}));
+function drawLapis(){let t=lframe/48*Math.PI*2;
+let gr=lx.createLinearGradient(0,0,640,360);gr.addColorStop(0,'#1b2f7d');gr.addColorStop(.55,'#16286e');gr.addColorStop(1,'#0d1a4d');
+lx.fillStyle=gr;lx.fillRect(0,0,640,360);
+for(let w=0;w<5;w++){lx.beginPath();lx.strokeStyle='rgba(90,140,255,'+(.35-w*.05)+')';lx.lineWidth=10-w;
+for(let x=0;x<=640;x+=16){let y=70+w*58+Math.sin(t+x/90+w)*18;x?lx.lineTo(x,y):lx.moveTo(x,y)}lx.stroke()}
+flecks.forEach(f=>{lx.fillStyle='rgba(232,196,92,'+(.45+.4*Math.sin(t*2+f.p))+')';
+lx.beginPath();lx.arc(f.x,f.y,f.r,0,7);lx.fill()});
+lanterns.forEach(L=>{let y=((L.y-lframe*2.2)%380+380)%380-10,x=L.x+Math.sin(t+L.p)*14;
+lx.fillStyle='rgba(255,190,90,.95)';lx.beginPath();
+lx.moveTo(x,y+16);lx.lineTo(x+11,y);lx.lineTo(x+22,y+16);lx.closePath();lx.fill();
+lx.fillStyle='rgba(255,230,170,.9)';lx.fillRect(x+9,y+16,4,7)});
+lx.fillStyle='rgba(255,255,255,.85)';lx.font='16px Georgia';lx.fillText('◆ lapis · canvas loop',16,338);
+$('#lapisFrame').textContent='frame '+lframe+' · loop 48'}
+function lapisTick(ts){if(lplaying&&ts-lastDraw>83){lastDraw=ts;lframe++;drawLapis()}requestAnimationFrame(lapisTick)}
+drawLapis();requestAnimationFrame(lapisTick);
+const lt=$('#lapisToggle');
+function syncLapis(){lt.textContent=lplaying?'⏸ pause loop':'▶ play loop';lt.setAttribute('aria-pressed',lplaying)}
+syncLapis();
+lt.onclick=()=>{lplaying=!lplaying;syncLapis();tone(lplaying?587.33:392,.5)};
+lc.onclick=e=>{let r=lc.getBoundingClientRect();
+lanterns.push({x:(e.clientX-r.left)/r.width*640,y:(e.clientY-r.top)/r.height*360,p:Math.random()*6});
+lseeds++;$('#lapisSeeds').textContent='lanterns seeded: '+lseeds;tone(783.99,.7);if(!lplaying)drawLapis()};
+/* lights, fullscreen, hush */
+$$('nav [data-l]').forEach(b=>b.onclick=()=>{document.body.dataset.light=b.dataset.l;
+$$('nav [data-l]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+$('#say').textContent=b.textContent+' '+(b.dataset.l==='sun'?'daylight':b.dataset.l)+' in the booth.';tone(440,.4)});
+$('#fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+$('#hush').onclick=()=>{if(ac){ac.close();ac=null}$('#say').textContent='hush — booth still holds ♡'};
+addEventListener('keydown',e=>{if(e.key==='Escape')$('#hush').click();
+if(e.key.toLowerCase()==='f'&&!/INPUT|TEXTAREA/.test(e.target.tagName))$('#fs').click()});
+/* Conway origami lantern fireflies */
+const cv=$('#sky'),cx=cv.getContext('2d');let W,H,cells=new Set();const S=18;
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight}size();addEventListener('resize',size);
+function seedSky(x,y){let gx=Math.floor((x||W/2)/S),gy=Math.floor((y||H/3)/S);
+[[0,1],[1,2],[2,0],[2,1],[2,2]].forEach(([a,b])=>cells.add((gx+a)+','+(gy+b)))}
+seedSky();seedSky(W*.7,H*.25);
+cv.onclick=e=>{seedSky(e.clientX,e.clientY);tone(659.25,.6)};
+setInterval(()=>{if(reduced)return;
+let n=new Map();cells.forEach(k=>{let[x,y]=k.split(',').map(Number);
+for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){if(!a&&!b)continue;let q=(x+a)+','+(y+b);n.set(q,(n.get(q)||0)+1)}});
+let next=new Set();n.forEach((c,k)=>{if(c===3||(c===2&&cells.has(k)))next.add(k)});cells=next;if(!cells.size)seedSky();
+cx.clearRect(0,0,W,H);cx.fillStyle='rgba(255,190,90,.85)';
+cells.forEach(k=>{let[x,y]=k.split(',').map(Number);cx.beginPath();
+cx.moveTo(x*S,y*S+S);cx.lineTo(x*S+S/2,y*S);cx.lineTo(x*S+S,y*S+S);cx.fill()})},220);
+</script></body></html>

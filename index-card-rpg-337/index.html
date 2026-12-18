@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Index Card RPG 3.3.7 · Saelion Table</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:#17130e;color:#fff8e7}main{max-width:1100px;margin:auto;padding:24px}h1{font-size:clamp(2.4rem,8vw,6rem);line-height:.9;margin:.2em 0}.sub{opacity:.85;font-size:1.2rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:24px 0}.card{background:#fff8e7;color:#211a12;border-radius:18px;padding:20px;min-height:210px;box-shadow:0 18px 40px #0008;transform:rotate(-1deg)}.card:nth-child(even){transform:rotate(1.2deg)}.big{font-size:4rem;font-weight:900}button{font:inherit;font-weight:800;border:0;border-radius:999px;padding:14px 20px;margin:6px;background:#ffb84d;color:#211a12;cursor:pointer}button:focus-visible{outline:4px solid #7ee8fa}.bar{display:flex;flex-wrap:wrap;gap:8px}.note{border:1px solid #fff5;border-radius:16px;padding:16px}@media print{body{background:#fff;color:#000}.bar,.note{display:none}.card{box-shadow:none;border:2px solid #000;break-inside:avoid}}
+</style></head><body><main>
+<p>SAELION TABLE · ORIGINAL HOMAGE · NOT OFFICIAL</p><h1>INDEX CARD<br>RPG 3.3.7</h1><p class="sub">One target. One timer. Hearts on the table. Marker drawings straight into play.</p>
+<div class="bar"><button id="roll">Roll d20</button><button id="effort">Roll effort</button><button id="loot">Draw loot card</button><button id="timer">Tick timer</button><button onclick="document.documentElement.requestFullscreen?.()">Fullscreen</button><button onclick="print()">Print cards</button></div>
+<section class="grid">
+<article class="card"><h2>ROOM TARGET</h2><div class="big" id="target">12</div><p>Beat this number. Everything in the room uses it.</p><button id="harder">Harder +1</button></article>
+<article class="card"><h2>D20</h2><div class="big" id="d20">—</div><p id="verdict">Roll when it matters.</p></article>
+<article class="card"><h2>EFFORT</h2><div class="big" id="eff">—</div><p>Work done toward a heart. Ten effort = one heart gone.</p><p>Hearts left: <b id="hearts">3</b> · Progress: <b id="prog">0</b>/10</p></article>
+<article class="card"><h2>TIMER</h2><div class="big" id="time">4</div><p>When it hits zero, the room changes.</p></article>
+<article class="card"><h2>LOOT CARD</h2><div class="big" style="font-size:2rem" id="lootcard">Draw one</div><p id="loottext">Loot is character growth you can hold.</p></article>
+<article class="card"><h2>WORLDS</h2><p><b>Alfheim</b> fantasy<br><b>Warp Shell</b> space opera<br><b>Ghost Mountain</b> weird west<br><b>Vigilante City</b> street supers<br><b>Blood and Snow</b> Ice Age</p></article>
+</section>
+<p class="note"><b>Honest version note:</b> no official Index Card RPG “3.3.7” edition was found in web search on 2026-12-18. The current book line is <b>Master Edition</b> by Runehammer Games. This 3.3.7 is Steven's Saelion table version — an original playable homage, staged/private, nothing published, no copied rules text or art.</p>
+</main><script>
+const $=id=>document.getElementById(id);let target=12,timer=4,prog=0,hearts=3;
+const loot=[["Copper Lantern","Light reveals one hidden thing per room."],["Flat Cap","Once per scene, look like you belong."],["Golden Woven Door","Open it. Seven advertised, nine fit."],["Dippp Sign","The last P points somewhere useful."],["Jambon","Share it. Everyone recovers nerve."],["Sidecar Key","A second sidecar appears. OwO."]];
+$("harder").onclick=()=>{target=Math.min(20,target+1);$("target").textContent=target};
+$("roll").onclick=()=>{let r=1+Math.floor(Math.random()*20);$("d20").textContent=r;$("verdict").textContent=r>=target?"Success. Tell us how.":"Miss. Timer pressure rises.";if(r<target&&timer>0){timer--;$("time").textContent=timer}};
+$("effort").onclick=()=>{let r=1+Math.floor(Math.random()*6);$("eff").textContent=r;prog+=r;while(prog>=10&&hearts>0){prog-=10;hearts--}$("prog").textContent=prog;$("hearts").textContent=hearts};
+$("timer").onclick=()=>{timer=Math.max(0,timer-1);$("time").textContent=timer;if(!timer)$("time").textContent="CHANGE!"};
+$("loot").onclick=()=>{let x=loot[Math.floor(Math.random()*loot.length)];$("lootcard").textContent=x[0];$("loottext").textContent=x[1]};
+addEventListener("keydown",e=>{if(e.key===" "){e.preventDefault();$("roll").click()}});
+</script></body></html>

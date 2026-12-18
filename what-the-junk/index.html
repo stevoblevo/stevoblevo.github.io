@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>What The Junk · WTJ</title><meta name="description" content="What the junk. Keep the WTJs together. Daylight origami, inversivo.">
+<link rel="canonical" href="https://stevoblevo.github.io/what-the-junk/">
+<!-- Steven 2026-12-18: "What the junk right? Keep the WTJs together. I need a saelion.co what the junk. All hyphens." Daylight optimized, meta daylight origami, inversivo, prepare for verso. Real kits Storeybrook 1.5.1/Hypermetapunk 0.5.2/Depthfield 2.5.1. -->
+<link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/bundle.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/bundle.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/bundle.css">
+<style>*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;overflow-x:hidden;transition:.6s}
+body[data-light=sun]{background:#f6efdd;color:#2b2118}body[data-light=dusk]{background:#1d1430;color:#f2e9ff}body[data-light=night]{background:#0a0714;color:#e6dcff}
+.layer{position:fixed;inset:0;pointer-events:none;opacity:0;transition:.8s}body[data-light=sun] #d,body[data-light=dusk] #u,body[data-light=night] #n{opacity:1}
+#d .sb-washes{position:absolute;inset:0}#u .hmp-gridfloor{position:absolute;left:0;right:0;bottom:0;height:38%}#n canvas.df-world{position:absolute;inset:0;width:100%;height:100%}
+#sky{position:fixed;inset:0;cursor:pointer}nav{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:9;display:flex;gap:2px;background:rgba(24,12,34,.65);backdrop-filter:blur(14px);border-radius:999px;padding:5px}
+nav button{min-width:44px;min-height:44px;border:0;background:transparent;color:#fff;font-size:18px;border-radius:999px;cursor:pointer}nav button[aria-pressed=true]{background:rgba(255,200,120,.4)}
+main{position:relative;z-index:2;max-width:860px;margin:auto;padding:96px 18px 72px;pointer-events:none}main a,main button{pointer-events:auto}
+.glass{background:rgba(255,255,255,.62);border:1px solid rgba(180,120,60,.4);backdrop-filter:blur(16px);border-radius:20px;padding:26px;margin:20px 0}
+body:not([data-light=sun]) .glass{background:rgba(255,220,240,.1)}
+h1{font-size:clamp(44px,11vw,88px);line-height:.95;margin:.1em 0}.era{letter-spacing:.3em;text-transform:uppercase;font-size:12px}p{font-size:19px;line-height:1.6}
+.wtjs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px}
+.wtj{min-height:110px;border-radius:16px;border:1px solid rgba(180,120,60,.5);background:rgba(255,255,255,.5);color:inherit;font:inherit;cursor:pointer;padding:16px;text-align:left}
+body:not([data-light=sun]) .wtj{background:rgba(255,255,255,.08)}.wtj b{font-size:26px;display:block}
+#verso{transition:transform .8s}body.inversivo #verso{transform:scaleX(-1)}
+.rail{display:flex;flex-wrap:wrap;gap:8px}.rail a{color:inherit;border:1px solid currentColor;border-radius:999px;padding:10px 16px;text-decoration:none}
+@media(forced-colors:active){.wtj[aria-pressed=true]{background:Highlight;color:HighlightText}}
+</style></head><body data-light="sun">
+<div class="layer" id="d"><div class="sb-washes"></div></div><div class="layer" id="u"><div class="hmp-gridfloor"></div></div><div class="layer" id="n"><canvas class="df-world"></canvas></div>
+<canvas id="sky" aria-label="Tap sky to seed origami lantern"></canvas>
+<nav><button data-l="sun" aria-pressed="true">☀</button><button data-l="dusk" aria-pressed="false">◐</button><button data-l="night" aria-pressed="false">☾</button><button id="inv" aria-pressed="false" title="Inversivo">⇋</button><button id="fs" title="Fullscreen">⛶</button><button id="hush" title="Hush">♡</button></nav>
+<main id="verso"><section class="glass"><div class="era">saelion.co · what-the-junk · all hyphens</div><h1>What<br>The Junk</h1><p>Keep the WTJs together.</p><p>Daylight origami, inversivo — prepared for when the verso comes. Tap the sky, fold a lantern. Flip ⇋ and the whole page turns verso.</p><p id="count">WTJs together: 0</p></section>
+<section class="glass"><h2>WTJ · together</h2><div class="wtjs" id="wtjs"></div><p id="say">101 · LOL · LOLO · OLO — no 404s here.</p></section>
+<section class="glass"><div class="rail"><a href="https://stevoblevo.github.io/hub/">◎ hub</a><a href="https://stevoblevo.github.io/am/">AM:MM Ask Marcy</a><a href="https://stevoblevo.github.io/just-ask-marcy-jam/">JAM</a><a href="https://saelion.co/">saelion.co</a></div></section></main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];let ac,together=0;
+const notes=[261.63,329.63,392,493.88,587.33,659.25];
+const items=[["WTJ","what the junk"],["101","not a 404"],["LOL","laughing light"],["LOLO","fold it again"],["OLO","verso side"],["◎","door, no handle"]];
+items.forEach(([t,d],i)=>{let b=document.createElement('button');b.className='wtj';b.setAttribute('aria-pressed','false');b.innerHTML='<b>'+t+'</b>'+d;b.onclick=()=>{let on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);together+=on?1:-1;$('#count').textContent='WTJs together: '+together+(together===6?' — all together, GG':'');$('#say').textContent=t+' — '+d;tone(notes[i]);seed()};$('#wtjs').append(b)});
+function tone(f){try{ac=ac||new(window.AudioContext||webkitAudioContext)();let o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.18,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+1.2);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+1.3)}catch(e){}}
+$$('nav [data-l]').forEach(b=>b.onclick=()=>{document.body.dataset.light=b.dataset.l;$$('nav [data-l]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('#inv').onclick=e=>{let on=document.body.classList.toggle('inversivo');e.currentTarget.setAttribute('aria-pressed',on);$('#say').textContent=on?'Inversivo. Verso side.':'Daylight side.';tone(on?196:392)};
+$('#fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+$('#hush').onclick=()=>{if(ac){ac.close();ac=null}$('#say').textContent='Hush. World still holds.'};
+addEventListener('keydown',e=>{if(e.key==='1')$$('nav [data-l]')[0].click();if(e.key==='2')$$('nav [data-l]')[1].click();if(e.key==='3')$$('nav [data-l]')[2].click();if(e.key==='f')$('#fs').click();if(e.key==='Escape')$('#hush').click()});
+const c=$('#sky'),x=c.getContext('2d');let birds=[];function size(){c.width=innerWidth;c.height=innerHeight}size();addEventListener('resize',size);
+function seed(px,py){birds.push({x:px==null?Math.random()*c.width:px,y:py==null?c.height*.7:py,vx:1+Math.random(),vy:-.6-Math.random(),a:1})}
+c.onclick=e=>{seed(e.clientX,e.clientY);tone(523.25)};
+(function loop(){x.clearRect(0,0,c.width,c.height);birds=birds.filter(b=>b.a>0);birds.forEach(b=>{b.x+=b.vx;b.y+=b.vy;b.a-=.004;x.save();x.translate(b.x,b.y);x.globalAlpha=Math.max(b.a,0);x.fillStyle='#ffb35c';x.beginPath();x.moveTo(0,-14);x.lineTo(12,10);x.lineTo(-12,10);x.closePath();x.fill();x.restore()});requestAnimationFrame(loop)})();
+for(let i=0;i<7;i++)seed();
+</script></body></html>

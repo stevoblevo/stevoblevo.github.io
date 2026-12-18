@@ -1,0 +1,203 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>New Photo Booth · Saelion</title><meta name="description" content="A new Saelion photo booth. Annika, Dan Dan, Stan the man, Suneva and Anonica — as heard, name-only. Four frames, Icy Love sky-trail, origami lantern fireflies. Staged.">
+<link rel="canonical" href="https://stevoblevo.github.io/new-photo-booth/">
+<!-- Steven 2026-12-18 evening: "I need a new photo booth. Add in Annika. Dan Dan. And Stan the man." Earlier: "Suneva's on it. We need Anonica in here." Cast five name-only as heard, unpinned, no biography/likeness invented, adult register. Icy Love door saelion.co/443 verified live 200. Real kits Storeybrook 1.5.1/Hypermetapunk 0.5.2/Depthfield 2.5.1. STAGED, NOT published. Proposed path stevoblevo.github.io/new-photo-booth/ ; saelion.co path would need separate Cloudflare route. -->
+<link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/bundle.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/bundle.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/bundle.css">
+<style>*{box-sizing:border-box}:root{--mint:#7ef0d4;--ice:#a5f3fc;--cyan:#22d3ee;--lapis:#2640be;--copper:#c97b4a;--chart:#a3e635}
+body{margin:0;font-family:Georgia,serif;overflow-x:hidden;transition:.6s}
+body[data-light=sun]{background:#eef7f4;color:#16222e}body[data-light=dusk]{background:#1a1633;color:#f2ecff}body[data-light=night]{background:#050e1a;color:#e0f4ff}
+.layer{position:fixed;inset:0;pointer-events:none;opacity:0;transition:.8s}body[data-light=sun] #d,body[data-light=dusk] #u,body[data-light=night] #n{opacity:1}
+#d .sb-washes{position:absolute;inset:0}#u .hmp-gridfloor{position:absolute;left:0;right:0;bottom:0;height:38%}#n canvas.df-world{position:absolute;inset:0;width:100%;height:100%}
+#sky{position:fixed;inset:0;cursor:pointer;z-index:1}
+nav{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:9;display:flex;gap:2px;background:rgba(8,24,40,.74);backdrop-filter:blur(14px);border-radius:999px;padding:5px}
+nav button{min-width:44px;min-height:44px;border:0;background:transparent;color:#fff;font-size:18px;border-radius:999px;cursor:pointer}
+nav button[aria-pressed=true]{background:rgba(126,240,212,.5);outline:2px solid #fff;outline-offset:-2px}
+main{position:relative;z-index:2;max-width:920px;margin:auto;padding:84px 18px 72px;pointer-events:none}
+main a,main button{pointer-events:auto}
+.glass{background:rgba(255,255,255,.62);border:1px solid rgba(38,64,190,.4);backdrop-filter:blur(16px);border-radius:22px;padding:26px;margin:20px 0;box-shadow:0 0 38px rgba(34,211,238,.28),inset 0 1px 0 rgba(255,255,255,.55)}
+body:not([data-light=sun]) .glass{background:rgba(165,243,252,.1)}
+h1{font-size:clamp(42px,11vw,84px);line-height:.95;margin:.12em 0}h1 .ice{color:var(--lapis)}body:not([data-light=sun]) h1 .ice{color:var(--ice)}
+h2{font-size:clamp(24px,6vw,36px);margin:.1em 0 .4em}.era{letter-spacing:.3em;text-transform:uppercase;font-size:12px}
+p,li{font-size:18px;line-height:1.6}.small{font-size:15px;opacity:.9}.lede{font-size:clamp(19px,4.6vw,24px);font-style:italic}
+.trail{width:100%;height:74px;display:block;margin:8px 0 2px}
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(158px,100%),1fr));gap:12px;margin:16px 0}
+.card{min-height:158px;border-radius:18px;border:1px solid rgba(201,123,74,.65);color:inherit;font:inherit;text-align:left;cursor:pointer;padding:16px;position:relative;overflow:hidden;background:linear-gradient(155deg,rgba(165,243,252,.42),rgba(38,64,190,.22) 60%,rgba(201,123,74,.3));backdrop-filter:blur(10px);transition:transform .25s,box-shadow .25s}
+.card b{font-size:20px;display:block;margin:10px 0 2px}.card .as{letter-spacing:.18em;text-transform:uppercase;font-size:11px}
+.card .note{font-size:14px;opacity:.9;display:block;margin-top:8px;line-height:1.45}
+.card[aria-pressed=true]{outline:3px solid currentColor;outline-offset:-3px}
+.card.lit{box-shadow:0 0 52px rgba(34,211,238,.9);transform:translateY(-3px)}
+.card.lit::after{content:"♪ sounding";position:absolute;top:10px;right:12px;font-size:12px;letter-spacing:.12em}
+.medal{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;letter-spacing:.04em;color:#081826;background:radial-gradient(circle at 34% 28%,#fff,var(--ice) 38%,var(--cyan) 72%,var(--lapis));border:2px solid var(--copper);box-shadow:0 6px 18px rgba(0,0,0,.28),inset 0 -10px 18px rgba(38,64,190,.45)}
+.strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+@media(min-width:640px){.strip{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.frame{position:relative;min-height:188px;border-radius:14px;border:2px dashed rgba(38,64,190,.75);color:inherit;font:inherit;cursor:pointer;padding:14px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;overflow:hidden;text-align:center;background:linear-gradient(160deg,rgba(165,243,252,.5),rgba(38,64,190,.24)),rgba(255,255,255,.35)}
+body:not([data-light=sun]) .frame{background:linear-gradient(160deg,rgba(34,211,238,.2),rgba(38,64,190,.34))}
+.frame .medal{width:72px;height:72px;font-size:24px;opacity:.92}
+.frame .who{font-size:15px;line-height:1.3;overflow-wrap:anywhere}.frame .expr{font-size:26px;line-height:1}.frame .pose{font-size:13px;font-style:italic;opacity:.92}
+.frame.filled{border-style:solid;box-shadow:0 0 34px rgba(163,230,53,.55)}
+.frame .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.frame.flash .flash{animation:flash .45s ease-out}@keyframes flash{0%{opacity:.95}100%{opacity:0}}
+.btn{min-height:44px;border-radius:999px;border:1px solid currentColor;background:rgba(255,255,255,.45);color:inherit;font:inherit;padding:9px 18px;cursor:pointer}
+body:not([data-light=sun]) .btn{background:rgba(255,255,255,.08)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.rail{display:flex;flex-wrap:wrap;gap:8px}.rail a{color:inherit;border:1px solid currentColor;border-radius:999px;padding:10px 16px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.door{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:12px 20px;border-radius:999px;border:1px solid var(--copper);color:inherit;text-decoration:none;font-size:18px;background:linear-gradient(120deg,rgba(165,243,252,.55),rgba(126,240,212,.3),rgba(201,123,74,.32));backdrop-filter:blur(10px)}
+.script{list-style:none;padding:0}.script li{margin:10px 0}
+@media(max-width:480px){.glass{padding:20px 16px}.card{min-height:142px}.frame{min-height:168px}}
+@media(forced-colors:active){
+ .glass,.card,.frame,.btn,.rail a,.door{border:1px solid CanvasText;background:Canvas;color:CanvasText;forced-color-adjust:none}
+ .card[aria-pressed=true],.frame.filled,nav button[aria-pressed=true]{background:Highlight;color:HighlightText;outline:3px solid Highlight}
+ .card.lit{outline:4px double Highlight}.medal{background:Canvas;color:CanvasText;border:3px solid CanvasText}h1 .ice{color:CanvasText}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.card.lit{transform:none}}
+</style></head><body data-light="sun">
+<div class="layer" id="d"><div class="sb-washes"></div></div><div class="layer" id="u"><div class="hmp-gridfloor"></div></div><div class="layer" id="n"><canvas class="df-world"></canvas></div>
+<canvas id="sky" aria-label="Tap sky to seed an origami lantern glider"></canvas>
+<nav><button data-l="sun" aria-pressed="true" aria-label="Daylight, Storeybrook">☀</button><button data-l="dusk" aria-pressed="false" aria-label="Dusk, Hypermetapunk">◐</button><button data-l="night" aria-pressed="false" aria-label="Night, Depthfield">☾</button><button id="fs" title="Fullscreen (F)" aria-label="Fullscreen">⛶</button><button id="hush" title="Hush (Esc)" aria-label="Hush">♡</button></nav>
+<main>
+<section class="glass"><div class="era">saelion · icy love · staged</div>
+<h1>New<br><span class="ice">Photo Booth</span></h1>
+<svg class="trail" viewBox="0 0 800 80" role="img" aria-label="Icy Love sky-trail, a bright arc with lantern points"><defs><linearGradient id="iceg" x1="0" x2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".55" stop-color="#a5f3fc"/><stop offset="1" stop-color="#c97b4a"/></linearGradient></defs><path d="M8 66 C 180 6, 330 74, 480 30 S 720 12, 792 44" fill="none" stroke="url(#iceg)" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 14"/><circle cx="120" cy="38" r="7" fill="#a5f3fc"/><circle cx="330" cy="52" r="5" fill="#7ef0d4"/><circle cx="560" cy="26" r="8" fill="#fff"/><circle cx="730" cy="30" r="5" fill="#c97b4a"/></svg>
+<p class="lede">Curtain up, ice in the light. Five names, as heard — Annika, Dan Dan, Stan the man, Suneva, Anonica — and four frames waiting for whoever steps in first.</p>
+<p>Adult, unhurried, sure of itself. A held look, a slow smile, mint over lapis and copper at the edge. Tap a name to hear their tone. Then shoot.</p>
+<p class="small">Name-only, as heard. No biography invented, no likeness claimed — the medallions are initials, the rest is yours to imagine.</p>
+<p id="say" aria-live="polite">☀ daylight. Choose who steps in first.</p>
+<p><a class="door" href="https://saelion.co/443">✦ Icy Love · 443 →</a></p></section>
+
+<section class="glass"><h2>♪ The five, as heard</h2>
+<p class="small">Tap a card — a short synthesized phrase, the card lights, and that name is next in the booth.</p>
+<div class="cast" id="cast" role="group" aria-label="Cast, name-only as heard"></div></section>
+
+<section class="glass" id="booth"><h2>▦ Photo booth</h2>
+<p class="small">Four frames. Tap to shoot — flash, shutter, pose held. Tap a filled frame again to cycle expression and pose.</p>
+<div class="strip" id="strip"></div>
+<div class="row"><p id="boothCount" aria-live="polite">Strip: 0 / 4</p><button class="btn" id="retake">↺ retake strip</button></div></section>
+
+<section class="glass"><h2>✎ Curtain script</h2>
+<ul class="script">
+<li><b>ANNIKA</b> — [as heard] First frame. Chin up, easy.</li>
+<li><b>DAN DAN</b> — [as heard] Second frame. Shoulder turn, held gaze.</li>
+<li><b>STAN THE MAN</b> — [as heard] Third frame. Straight to lens, unbothered.</li>
+<li><b>SUNEVA</b> — [as heard] On it. Fourth frame, laugh caught mid-light.</li>
+<li><b>ANONICA</b> — [as heard] In here. Curtain, flash, icy trail overhead.</li>
+</ul>
+<p class="small">Tap the sky anywhere to seed origami lantern fireflies — Conway gliders, folded light.</p></section>
+
+<section class="glass"><h2>◎ Glue rail</h2>
+<div class="rail">
+<a href="https://stevoblevo.github.io/hub/">◎ hub</a>
+<a href="https://stevoblevo.github.io/rain-fun/">☂ rain fun</a>
+<a href="https://stevoblevo.github.io/misty-table/">misty table</a>
+<a href="https://stevoblevo.github.io/just-ask-marcy-jam/">♪ Marcy jam</a>
+<a href="https://saelion.co/">saelion.co</a>
+<a href="https://saelion.co/443">✦ Icy Love 443</a>
+</div>
+<p class="small">This page is staged, not live. Proposed door: stevoblevo.github.io/new-photo-booth/ — opens on Steven's go. A saelion.co door would need its own Cloudflare route.</p></section>
+</main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const forced=matchMedia('(forced-colors: active)');
+let ac,master;
+function audio(){try{if(!ac){ac=new(window.AudioContext||webkitAudioContext)();
+ master=ac.createGain();master.gain.value=.85;
+ const dl=ac.createDelay(1);dl.delayTime.value=.27;const fb=ac.createGain();fb.gain.value=.32;
+ const wet=ac.createGain();wet.gain.value=.3;
+ master.connect(ac.destination);master.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(ac.destination);}
+ if(ac.state==='suspended')ac.resume();return true}catch(e){return false}}
+function note(f,when,dur,type,peak){const o=ac.createOscillator(),g=ac.createGain(),fl=ac.createBiquadFilter();
+ o.type=type;o.frequency.value=f;fl.type='lowpass';fl.frequency.value=2800;
+ g.gain.setValueAtTime(0,when);g.gain.linearRampToValueAtTime(peak,when+.02);
+ g.gain.exponentialRampToValueAtTime(.001,when+dur);
+ o.connect(fl);fl.connect(g);g.connect(master);o.start(when);o.stop(when+dur+.1)}
+function tone(f,d=.6){if(!audio())return;note(f,ac.currentTime,d,'triangle',.14)}
+function shutter(){if(!audio())return;const t=ac.currentTime;
+ const n=ac.createBuffer(1,ac.sampleRate*.12,ac.sampleRate),ch=n.getChannelData(0);
+ for(let i=0;i<ch.length;i++)ch[i]=(Math.random()*2-1)*(1-i/ch.length);
+ const s=ac.createBufferSource();s.buffer=n;const f=ac.createBiquadFilter();
+ f.type='highpass';f.frequency.value=1800;const g=ac.createGain();g.gain.value=.5;
+ s.connect(f);f.connect(g);g.connect(master);s.start();
+ note(2400,t,.09,'square',.07);note(820,t+.07,.1,'square',.06)}
+/* cast five: name-only as heard, initials medallions, no biography/likeness */
+const CAST=[
+ {ini:'A',name:'Annika',note:'As heard. First in, chin up.',type:'triangle',phrase:[523.25,659.25,783.99,1046.5]},
+ {ini:'DD',name:'Dan Dan',note:'As heard. Easy turn to lens.',type:'sine',phrase:[392,493.88,587.33,783.99]},
+ {ini:'S',name:'Stan the man',note:'As heard. Straight on, unbothered.',type:'triangle',phrase:[329.63,415.3,493.88,659.25]},
+ {ini:'Su',name:'Suneva',note:'As heard. On it, light held.',type:'sine',phrase:[587.33,739.99,880,1174.66]},
+ {ini:'An',name:'Anonica',note:'As heard. In here, icy trail.',type:'triangle',phrase:[466.16,587.33,698.46,932.33]}];
+let sel=0;const cards=[];
+function playPhrase(i){if(!audio())return;const c=CAST[i],t0=ac.currentTime+.03;
+ c.phrase.forEach((f,n)=>note(f,t0+n*.34,.85,c.type,.15));
+ cards.forEach((el,j)=>el.classList.toggle('lit',j===i));
+ clearTimeout(playPhrase._t);playPhrase._t=setTimeout(()=>cards[i].classList.remove('lit'),1900)}
+CAST.forEach((c,i)=>{const b=document.createElement('button');b.className='card';b.id='card-'+i;
+ b.setAttribute('aria-pressed',i===0);
+ b.setAttribute('aria-label',c.name+', as heard. Tap to hear a tone phrase.');
+ b.innerHTML='<span class="medal" aria-hidden="true">'+c.ini+'</span><b>'+c.name+'</b><span class="as">as heard · name-only</span><span class="note">'+c.note+'</span>';
+ b.onclick=()=>{sel=i;cards.forEach((x,j)=>x.setAttribute('aria-pressed',j===i));
+  $('#say').textContent='♪ '+c.name+' — as heard. Next booth frame is theirs.';
+  playPhrase(i);seedSky(innerWidth*(.14+.18*i),innerHeight*.28)};
+ $('#cast').append(b);cards.push(b)});
+const POSES=[['◡','chin up, easy smile'],['⌒','shoulder turn, held gaze'],['◎','straight to lens, unbothered'],['♡','laugh caught mid-light'],['◠','profile, icy dark']];
+let filled=0;const frames=[];
+for(let i=0;i<4;i++){const b=document.createElement('button');b.className='frame';
+ b.dataset.expr=0;b.dataset.filled='0';
+ b.setAttribute('aria-label','Booth frame '+(i+1)+', empty. Tap to shoot.');
+ b.innerHTML='<span class="flash"></span><span class="medal">◌</span><span class="expr">·</span><span class="who">tap · frame '+(i+1)+'</span><span class="pose">curtain waiting</span>';
+ b.onclick=()=>{shutter();b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash');
+  if(b.dataset.filled!=='1'){const c=CAST[sel];b.dataset.filled='1';b.dataset.who=c.name;filled++;
+   b.querySelector('.medal').textContent=c.ini;b.querySelector('.who').textContent=c.name+' · as heard';
+   b.classList.add('filled');playPhrase(sel);
+   sel=(sel+1)%CAST.length;cards.forEach((x,j)=>x.setAttribute('aria-pressed',j===sel))}
+  else{b.dataset.expr=(+b.dataset.expr+1)%POSES.length}
+  const e=+b.dataset.expr;
+  b.querySelector('.expr').textContent=POSES[e][0];b.querySelector('.pose').textContent=POSES[e][1];
+  b.setAttribute('aria-label','Booth frame '+(i+1)+': '+b.dataset.who+', '+POSES[e][1]+'. Tap to cycle expression and pose.');
+  $('#boothCount').textContent='Strip: '+filled+' / 4'+(filled===4?' — full strip. Hold that look. ♡':'');
+  $('#say').textContent=filled===4?'Four frames. Everybody in, nobody blinking. ♡':'Frame '+(i+1)+' shot — '+filled+' of 4.';
+  seedSky(innerWidth*(.2+.2*i),innerHeight*.3)};
+ $('#strip').append(b);frames.push(b)}
+$('#retake').onclick=()=>{filled=0;frames.forEach((b,i)=>{b.dataset.filled='0';b.dataset.expr=0;delete b.dataset.who;
+ b.classList.remove('filled');b.querySelector('.medal').textContent='◌';b.querySelector('.expr').textContent='·';
+ b.querySelector('.who').textContent='tap · frame '+(i+1);b.querySelector('.pose').textContent='curtain waiting';
+ b.setAttribute('aria-label','Booth frame '+(i+1)+', empty. Tap to shoot.')});
+ $('#boothCount').textContent='Strip: 0 / 4';$('#say').textContent='Fresh strip. Curtain again, slower.';tone(330,.6)};
+const LIGHTS=['sun','dusk','night'];
+function setLight(l){document.body.dataset.light=l;
+ $$('nav [data-l]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===l));
+ try{localStorage.setItem('new-photo-booth-light',l)}catch(e){}
+ $('#say').textContent=(l==='sun'?'☀ daylight':l==='dusk'?'◐ dusk':'☾ night')+' — '+(l==='sun'?'Storeybrook paper':l==='dusk'?'Hypermetapunk chrome':'Depthfield deep')+'.'}
+$$('nav [data-l]').forEach(b=>b.onclick=()=>{setLight(b.dataset.l);tone(440,.4)});
+try{const saved=localStorage.getItem('new-photo-booth-light');if(LIGHTS.includes(saved))setLight(saved)}catch(e){}
+$('#fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+$('#hush').onclick=()=>{if(ac){ac.close();ac=null;master=null}$('#say').textContent='hush — icy light holds ♡'};
+addEventListener('keydown',e=>{
+ if(e.key==='Escape'){$('#hush').click();return}
+ if(/INPUT|TEXTAREA/.test(e.target.tagName))return;
+ if(e.key.toLowerCase()==='f')$('#fs').click();
+ if(e.key==='['||e.key===']'){const i=LIGHTS.indexOf(document.body.dataset.light);
+  setLight(LIGHTS[(i+(e.key===']'?1:2))%3])}});
+/* Conway glider origami lantern fireflies */
+const cv=$('#sky'),cx=cv.getContext('2d');let W,H,cells=new Set();const S=18;
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;drawSky()}size();addEventListener('resize',size);
+function seedSky(x,y){const gx=Math.floor((x||W/2)/S),gy=Math.floor((y||H/3)/S);
+ for(let k=0;k<3;k++){const ox=gx+k*4,oy=gy+(k%2)*3;
+  [[0,1],[1,2],[2,0],[2,1],[2,2]].forEach(([a,b])=>cells.add((ox+a)+','+(oy+b)))}drawSky()}
+function drawSky(){if(!cx)return;cx.clearRect(0,0,W,H);
+ cx.fillStyle=forced.matches?'Highlight':'rgba(165,243,252,.85)';
+ cells.forEach(k=>{const[x,y]=k.split(',').map(Number);cx.beginPath();
+  cx.moveTo(x*S,y*S+S);cx.lineTo(x*S+S/2,y*S);cx.lineTo(x*S+S,y*S+S);cx.closePath();cx.fill()})}
+seedSky();seedSky(W*.7,H*.25);
+cv.onclick=e=>{seedSky(e.clientX,e.clientY);tone(659.25,.6);
+ $('#say').textContent='⌂ lantern glider seeded.'};
+let lastStep=0;
+function stepSky(ts){requestAnimationFrame(stepSky);if(reduced)return;
+ if(ts-lastStep<300)return;lastStep=ts;
+ const n=new Map();cells.forEach(k=>{const[x,y]=k.split(',').map(Number);
+  for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){if(!a&&!b)continue;
+   const q=(x+a)+','+(y+b);n.set(q,(n.get(q)||0)+1)}});
+ const next=new Set();n.forEach((c,k)=>{if(c===3||(c===2&&cells.has(k)))next.add(k)});
+ cells=next;if(!cells.size)seedSky();drawSky()}
+requestAnimationFrame(stepSky);
+</script></body></html>

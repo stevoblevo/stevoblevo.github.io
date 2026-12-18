@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GLEI-GLEI — Santorini culmination</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#120b06;color:#fff7e8;font-family:Georgia,serif}
+body{background:radial-gradient(90% 60% at 50% 0%,rgba(64,224,208,.35),transparent 60%),radial-gradient(80% 70% at 85% 100%,rgba(255,120,40,.45),transparent 60%),linear-gradient(180deg,#1a0f05,#120b06 55%,#061014)}
+.wrap{max-width:980px;margin:auto;padding:20px 16px 48px}
+.glass{background:rgba(255,248,230,.08);border:1px solid rgba(255,220,160,.35);backdrop-filter:blur(14px);border-radius:22px;padding:20px}
+h1{font-size:clamp(44px,11vw,96px);letter-spacing:.08em;margin:.1em 0;line-height:.95}
+h1 span{color:#ffd166}.tag{font-style:italic;font-size:clamp(18px,4vw,26px);color:#b8fff4}
+.heat{color:#ffb703;letter-spacing:.2em;text-transform:uppercase;font-size:13px}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+button{font:inherit;cursor:pointer;border-radius:999px;border:1px solid rgba(255,220,160,.6);background:rgba(0,0,0,.35);color:#fff7e8;padding:12px 20px;font-size:18px}
+button[aria-pressed=true]{background:#ffd166;color:#241203}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:rgba(255,248,230,.07);border:1px solid rgba(255,220,160,.28);border-radius:18px;padding:18px}
+.card b{font-size:24px}.card p{line-height:1.55;color:#ffe9c9}
+.num{font-size:40px;color:#40e0d0}.final{outline:2px solid #ffd166}
+[hidden]{display:none!important}.small{opacity:.75;font-size:14px}
+</style></head><body><main class="wrap">
+<p class="heat">🌶 pepper 8 · still sweet · Caribbean jerk</p>
+<h1>GLEI<span>—</span>GLEI</h1>
+<p class="tag">Alexa hosts. Ashton — boss, boyfriend unclear. One woman, many men, abandoned prisons, aliens &amp; monsters. Culmination: Santorini.</p>
+<nav>
+<button data-view="tour" aria-pressed="true">◉ Tour</button>
+<button data-view="doors" aria-pressed="false">▦ Doors</button>
+<button data-view="table" aria-pressed="false">✦ Table</button>
+<button id="sound">♪ glei-glei</button>
+<button id="fs">⛶</button>
+</nav>
+
+<section id="tour" class="grid">
+<article class="card"><div class="num">1</div><b>France</b><p>Coastal fort-prison at low tide. Something knocks from a sealed cell — in jerk rhythm.</p></article>
+<article class="card"><div class="num">2</div><b>Slovenia</b><p>Mountain lockup above clouds. Yard lights, no source. Ashton's shadow walks ahead.</p></article>
+<article class="card"><div class="num">3</div><b>Croatia</b><p>Beach light, then an island prison. Salt in every lock, a choir through stone.</p></article>
+<article class="card"><div class="num">4</div><b>Georgia</b><p>Shore break, watchtower, a monster story told sweetly, like a lullaby.</p></article>
+<article class="card"><div class="num">5</div><b>Sofia</b><p>The bad times, what they say about places. A cell door opens onto a garden not on any plan.</p></article>
+<article class="card final"><div class="num">6</div><b>Santorini ✦</b><p>Abandoned prisons, white walls, black sand. Last door, last cell — who walks out holding whose hand?</p></article>
+</section>
+
+<section id="doors" class="grid" hidden>
+<article class="card"><b>Alexa — host</b><p>Runs the door, the camera, the dare.</p></article>
+<article class="card"><b>Ashton — ?</b><p>Keys, light, second camera. Boss. Boyfriend unclear. Engine, never punchline.</p></article>
+<article class="card"><b>Persian / Brixton</b><p>1960s–70s Tehran sulfur morning, flat-cap Brixton. Mint, copper, golden woven, cyan-chartreuse aurora.</p></article>
+<article class="card"><b>Two sidecars</b><p>Outside every gate: woman driving, two men in each sidecar. Getaway becomes picnic.</p></article>
+</section>
+
+<section id="table" class="glass" hidden>
+<b style="font-size:26px">Every episode ends at a table.</b>
+<p style="line-height:1.6">Jerk smoke, jambon, whatever the town insists on. Monsters get fed. Prisons get thanked and left cleaner. Horror thrilling, never cruel.</p>
+<p class="tag">“I think we're alone now.”</p>
+</section>
+<p class="small">Staged/private treatment page · saelion.co/glei-glei not live yet · publish on Steven's go</p>
+</main>
+<script>
+const views=['tour','doors','table'];
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{
+ views.forEach(v=>document.getElementById(v).hidden=v!==b.dataset.view);
+ document.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+});
+document.getElementById('fs').onclick=()=>document.documentElement.requestFullscreen?.();
+let ctx;document.getElementById('sound').onclick=()=>{
+ ctx??=new (window.AudioContext||window.webkitAudioContext)();
+ [523.25,783.99,523.25,783.99].forEach((f,i)=>{
+  const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*.22;
+  o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.18,t);
+  g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.22);
+ });
+};
+</script></body></html>
