@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tea Pot · Beat Pass · Saelion</title><meta name="theme-color" content="#140a2e">
+<link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/tokens.css">
+<style>*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:linear-gradient(165deg,#140a2e,#3a1650 40%,#7a2a3a 72%,#b45a12);color:#fff6e5;min-height:100vh;overflow-x:hidden}
+.glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 50% -5%,rgba(255,209,102,.55),transparent 55%),radial-gradient(circle at 85% 90%,rgba(255,110,199,.3),transparent 50%)}
+nav{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:9;display:flex;gap:4px;background:rgba(20,10,46,.85);backdrop-filter:blur(14px);border:1px solid rgba(255,209,102,.55);border-radius:999px;padding:5px}
+nav button,nav a{min-width:44px;min-height:44px;border:0;border-radius:999px;background:transparent;color:#fff6e5;font-size:18px;cursor:pointer;text-decoration:none;display:grid;place-items:center}nav button[aria-pressed=true]{background:rgba(232,106,23,.55)}
+main{position:relative;max-width:920px;margin:auto;padding:92px 18px 80px;text-align:center}
+.kicker{letter-spacing:.3em;font-size:13px;color:#ffd166}h1{font-size:clamp(46px,13vw,100px);line-height:.95;margin:.06em 0}
+.sub{font-size:20px;color:#ffe3b3}.pot{font-size:clamp(90px,26vw,180px);line-height:1;filter:drop-shadow(0 0 34px rgba(255,209,102,.6))}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0;text-align:left}
+.card{background:rgba(255,246,229,.09);border:1px solid rgba(255,209,102,.4);backdrop-filter:blur(12px);border-radius:22px;padding:18px;min-height:132px;cursor:pointer;color:inherit;font:inherit}.card b{font-size:21px;display:block;color:#ffd166}
+.panel{display:none;background:rgba(255,246,229,.07);border:1px solid rgba(255,209,102,.35);border-radius:24px;padding:22px;text-align:left}.panel.on{display:block}
+.cap{display:inline-block;background:#e86a17;color:#fff;border-radius:999px;padding:4px 12px;font-weight:bold}
+.big{font-size:clamp(52px,14vw,96px);color:#ffd166}button.tap{font-size:22px;padding:16px 34px;border-radius:999px;border:1px solid #ffd166;background:rgba(232,106,23,.4);color:#fff6e5;cursor:pointer}
+</style></head><body><div class="glow"></div>
+<nav><button data-v="0" aria-pressed="true">🫖</button><button data-v="1" aria-pressed="false">♫</button><button data-v="2" aria-pressed="false">♥</button><a href="../hub/" aria-label="hub">⌂</a><button id="fs" aria-label="fullscreen">⛶</button></nav>
+<main><div class="kicker">BEAT PASS · HURRY · BRING UP</div><h1>Tea Pot</h1><div class="pot">🫖</div>
+<p class="sub">This beat pass — hurry, bring up tea pot. Steam on the downbeat, pour on the pass.</p>
+<p><span class="cap">No Cap · KNO—</span> &nbsp; 8·9 · pepper 8 still sweet · 437·443 · 111·411</p>
+<section class="panel on"><div class="cards">
+<button class="card"><b>🫖 Bring Up</b><span>Pot up, steam up, beat pass hurry — no waiting on the kettle.</span></button>
+<button class="card"><b>♫ Beat Pass</b><span>Pass the beat hand to hand, cup to cup, loud and clear.</span></button>
+<button class="card"><b>☕ Pour</b><span>One woman pours, many men hold the table. Advertises seven, fits nine, some twelve still goes.</span></button>
+<button class="card"><b>✦ Steam</b><span>Sunflower gold through purple metallic steam, cobalt dusk behind.</span></button>
+<button class="card"><b>♥ Hurry Sweet</b><span>Hurry, still sweet. Seasoned with love, all for free.</span></button>
+<button class="card"><b>⌂ Home Door</b><span>Santorini last door at sunrise — tea first, then home.</span></button>
+</div></section>
+<section class="panel"><div class="big" id="count">🫖 0</div><p>Tap the pot — four pours, fourth boom.</p><button class="tap" id="tap">TAP THE POT</button></section>
+<section class="panel"><p><b style="color:#ffd166">The pass:</b> beat → steam → pour → pass again. Mesoforte × Oneira, synthesized tones, never files.</p><p><i>“I think we're alone now.”</i></p></section>
+</main><script>
+let ctx,n=0;function tone(f){ctx=ctx||new (AudioContext)();let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;g.gain.setValueAtTime(.18,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.5);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.5)}
+document.querySelectorAll('nav button[data-v]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.panel').forEach((p,i)=>p.classList.toggle('on',i==b.dataset.v));document.querySelectorAll('nav button[data-v]').forEach(x=>x.setAttribute('aria-pressed',x==b));tone(440)});
+document.querySelectorAll('.card').forEach((c,i)=>c.onclick=()=>tone(392+i*44));
+tap.onclick=()=>{n=n%4+1;count.textContent='🫖 '+n+(n==4?' ✦ pour!':'');tone(n==4?880:330+n*110)};
+fs.onclick=()=>document.documentElement.requestFullscreen?.();
+</script></body></html>

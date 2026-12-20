@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Brochure — 4337 · 433 · Saelion</title><meta name="theme-color" content="#fdf6e3">
+<link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/storeybrook/v/1.5.1/bundle.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/hypermetapunk/v/0.5.2/bundle.css">
+<link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/tokens.css"><link rel="stylesheet" href="https://stevoblevo.github.io/depthfield/v/2.5.1/bundle.css">
+<style>*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:linear-gradient(165deg,#fff8dc,#ffd166 38%,#ff8fab 68%,#4361ee);color:#231942;overflow-x:hidden;min-height:100vh}
+nav{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:9;display:flex;gap:4px;background:rgba(255,255,255,.7);backdrop-filter:blur(14px);border:1px solid #fff;border-radius:999px;padding:5px}
+nav button,nav a{min-width:44px;min-height:44px;border:0;border-radius:999px;background:transparent;font-size:18px;cursor:pointer;text-decoration:none;display:grid;place-items:center;color:#231942}nav button[aria-pressed=true]{background:#e86a17;color:#fff}
+main{max-width:920px;margin:auto;padding:92px 18px 80px;text-align:center}.kicker{letter-spacing:.32em;font-size:13px}h1{font-size:clamp(52px,14vw,110px);line-height:.95;margin:.06em 0}.sub{font-size:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0;text-align:left}
+.card{background:rgba(255,255,255,.55);border:1px solid #fff;backdrop-filter:blur(12px);border-radius:22px;padding:18px;min-height:138px;cursor:pointer;font:inherit;color:inherit}.card b{font-size:21px;display:block}
+.panel{display:none;background:rgba(255,255,255,.5);border-radius:24px;padding:22px;text-align:left}.panel.on{display:block}
+.cap{display:inline-block;background:#e86a17;color:#fff;border-radius:999px;padding:4px 12px;font-weight:bold}
+.count{font-size:64px;margin:10px}.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pad button{min-height:72px;border-radius:18px;border:1px solid #fff;background:rgba(255,255,255,.6);font-size:22px;cursor:pointer}
+.bigbtn{background:#231942;color:#ffd166;border:0;border-radius:999px;padding:14px 28px;font-size:18px;cursor:pointer}
+</style></head><body>
+<nav><button data-v="0" aria-pressed="true">📄</button><button data-v="1" aria-pressed="false">♫</button><button data-v="2" aria-pressed="false">♥</button><a href="../hub/">⌂</a><button id="fs">⛶</button></nav>
+<main><div class="kicker">DAYLIGHT CO · BROCHURE · ALL FOR FREE</div><h1>4337<br>433</h1>
+<p class="sub">Pop pop pop. Bing bing bing on the pad.<br>Teenage energy engineering. Origami metafunk.</p>
+<p><span class="cap">No Cap · KNO—</span> &nbsp; 8·9 · pepper 8 still sweet · 111·411</p>
+<section class="panel on"><div class="cards">
+<button class="card"><b>4337</b><span>Four three three seven — pop pop pop, already happened, bring it in.</span></button>
+<button class="card"><b>433</b><span>Four three three — bing bing bing on the pad.</span></button>
+<button class="card"><b>Teenage Energy</b><span>Engineering, loud and clear, daylight co.</span></button>
+<button class="card"><b>Origami Metafunk</b><span>Crane · Boat · Fox · Lotus · Forte. Fold it, funk it.</span></button>
+<button class="card"><b>Daylight Co</b><span>Sunflower gold, cobalt mist, copper steam.</span></button>
+<button class="card"><b>Brochure</b><span>Advertises seven, fits nine, some twelve still goes.</span></button>
+</div></section>
+<section class="panel"><h2>♫ The Pad</h2><div class="count" id="c">♪ 0</div><div class="pad" id="pad"></div><p>Tap pop / bing — synthesized, Mesoforte × Oneira, never files.</p></section>
+<section class="panel"><h2>♥ Daylight</h2><p>One woman only, many men hold the table. She leads, daylight pours.</p><p><i>I think we're alone now.</i></p><button class="bigbtn" onclick="tone(880)">♪ daylight</button></section>
+<p>437 · 443 · RH3 coming · jam bone</p></main>
+<script>
+let ctx;function tone(f){ctx=ctx||new(window.AudioContext||webkitAudioContext)();let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.18,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.5);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.5)}
+document.querySelectorAll('nav button[data-v]').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button[data-v]').forEach(x=>x.setAttribute('aria-pressed',x==b));document.querySelectorAll('.panel').forEach((p,i)=>p.classList.toggle('on',i==b.dataset.v));tone(440+ +b.dataset.v*110)});
+let n=0;['pop','pop','pop','bing','bing','bing','4337','433','✦'].forEach((t,i)=>{let b=document.createElement('button');b.textContent=t;b.onclick=()=>{n++;document.getElementById('c').textContent='♪ '+n+(n%4==0?' ✦ boom':'');tone(300+i*70)};document.getElementById('pad').appendChild(b)});
+document.querySelectorAll('.card').forEach((c,i)=>c.onclick=()=>tone(400+i*60));
+document.getElementById('fs').onclick=()=>document.documentElement.requestFullscreen?.();
+</script></body></html>
